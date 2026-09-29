@@ -1,0 +1,88 @@
+# 🛠️ Solución Definitiva al Conflicto del Puerto 53 en Windows 11
+
+Este artículo documenta el procedimiento técnico de bajo nivel para resolver la colisión entre el servicio `SharedAccess` (ICS / Hyper-V) y los servidores DNS locales como **AdGuard Home**.
+
+---
+
+## 🔍 Descripción del Problema
+
+En Windows 11, el servicio del sistema `SharedAccess` (Conexión compartida a Internet) es iniciado de manera persistente por el **Servicio de Red de Host (`hns`)** o por el **Default Switch de Hyper-V** (`vEthernet (Default Switch)`).
+
+La biblioteca `C:\Windows\System32\ipnathlp.dll` inicia un servidor proxy DNS en `0.0.0.0:53 UDP` con la directiva `SO_EXCLUSIVEADDRUSE`.
+
+### Consecuencias
+1. AdGuard Home no puede abrir el puerto `53 UDP` en IPv4 (`127.0.0.1` o `0.0.0.0`), arrojando el error `WSAEACCES (10013)`.
+2. AdGuard Home solo logra escuchar en IPv6 (`[::]:53`).
+3. Las peticiones DNS de los navegadores (Brave, Chrome) caen en el proxy de `SharedAccess`, el cual no soporta consultas asíncronas ni registros `HTTPS` (Tipo 65), provocando en el navegador el estado de bloqueo:
+   ```text
+   DNS_PROBE_POSSIBLE
+   ```
+
+---
+
+## 💻 Procedimiento de Reparación Permanente
+
+Ejecuta los siguientes comandos en una consola de **PowerShell como Administrador**:
+
+### 1. Desactivación del Proxy DNS Interno en el Registro
+```powershell
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'IcsDnsEnabled' -Value 0 -Type DWord -Force
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'EnableDNS' -Value 0 -Type DWord -Force
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'EnableDNSMcast' -Value 0 -Type DWord -Force
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'DnsDoneNotification' -Value 1 -Type DWord -Force
+```
+
+### 2. Neutralización del Driver en Segundo Plano
+```powershell
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'ServiceDll' -Value 'C:\WINDOWS\System32\ipnathlp.dll.disabled' -Force
+```
+
+### 3. Eliminación de Desencadenadores Automáticos de Servicio
+```cmd
+sc.exe triggerinfo SharedAccess delete
+sc.exe failure SharedAccess reset= 0 actions= ""
+sc.exe config SharedAccess start= disabled
+```
+
+### 4. Terminación de Procesos Conflictivos
+```powershell
+Get-NetUDPEndpoint -LocalPort 53 | Where-Object { $_.OwningProcess } | ForEach-Object {
+    $proc = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
+    if ($proc.ProcessName -eq "svchost") {
+        Stop-Process -Id $proc.Id -Force
+    }
+}
+```
+
+### 5. Enlace Explícito en `AdGuardHome.yaml`
+Edita `C:\AdGuardHome\AdGuardHome.yaml`:
+```yaml
+dns:
+  bind_hosts:
+    - 127.0.0.1
+    - '::1'
+  port: 53
+```
+
+Reinicia el servicio:
+```powershell
+Restart-Service AdGuardHome -Force
+```
+
+---
+
+## ✅ Verificación del Resultado
+
+Ejecuta en PowerShell:
+```powershell
+Get-NetUDPEndpoint -LocalPort 53 | Select-Object LocalAddress, LocalPort, OwningProcess, @{N='Proceso'; E={(Get-Process -Id $_.OwningProcess).ProcessName}}
+```
+
+Salida esperada:
+```text
+LocalAddress LocalPort OwningProcess Proceso
+------------ --------- ------------- -------
+127.0.0.1           53          3628 AdGuardHome
+::1                 53          3628 AdGuardHome
+```
+El puerto `53` queda 100% liberado y en control exclusivo de AdGuard Home.
