@@ -302,7 +302,7 @@ Copy-Item "C:\AdGuardHome\AdGuardHome.yaml" "C:\AdGuardHome\AdGuardHome.backup.$
 
 | Síntoma Observado | Causa Raíz Probable | Solución Inmediata |
 | :--- | :--- | :--- |
-| El navegador muestra `DNS_PROBE_POSSIBLE` al abrir cualquier web. | El navegador tiene sockets residuales abiertos o `SharedAccess` ha tomado el puerto 53. | 1. Ejecuta `scripts\test_fortress.ps1`.<br/>2. Reinicia el navegador con `brave://restart`.<br/>3. Pesa la caché de Windows con `Clear-DnsClientCache`. |
+| El navegador muestra `DNS_PROBE_POSSIBLE` al abrir cualquier web. | El navegador tiene sockets residuales abiertos o `SharedAccess` ha tomado el puerto 53. | 1. Ejecuta `scripts\test_fortress.ps1`.<br/>2. Reinicia el navegador con `brave://restart`.<br/>3. Purga la caché de Windows con `Clear-DnsClientCache`. |
 | El puerto SOCKS5 `9050` da error de conexión. | El servicio de Tor se ha detenido o está actualizando sus consensos de red. | Ejecuta `Restart-Service tor -Force` y espera 5 segundos a que establezca los 3 saltos. |
 | AdGuard Home no inicia por "puerto en uso". | Otro proceso o servicio de Windows ha intentado abrir el puerto 53. | Ejecuta el paso 1 de `scripts\install_fortress.ps1` para reasignar el puerto exclusivamente a AdGuard Home. |
 | Las páginas cargan lentas en el primer acceso tras encender el PC. | La caché de AdGuard Home está fría y Tor está negociando los primeros circuitos DoH. | Normal durante los primeros 60 segundos tras el arranque. Una vez que la caché optimista se llena, las respuestas se entregan en 0 ms. |

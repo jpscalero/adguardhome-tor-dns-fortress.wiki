@@ -7,7 +7,7 @@ Bienvenido a la documentación oficial y completa del proyecto **`adguardhome-to
 ## 📚 Índice Temático de la Documentación
 
 ### 📖 [Manual Maestro de la Fortaleza (wiki-adguard)](wiki-adguard)
-El documento encyclopédico principal que consolida en un solo artículo: filosofía de diseño, modelo de amenazas, diagramas de topología, fórmulas matemáticas de detección DGA, optimización de caché, instalación y matriz de troubleshooting.
+El documento enciclopédico principal que consolida en un solo artículo: filosofía de diseño, modelo de amenazas, diagramas de topología, fórmulas matemáticas de detección DGA, optimización de caché, instalación y matriz de troubleshooting.
 
 ---
 
