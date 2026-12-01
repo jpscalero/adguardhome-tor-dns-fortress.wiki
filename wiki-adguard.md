@@ -96,7 +96,7 @@ flowchart TD
     end
 
     AGH -->|Consultas DoH cifradas vía SOCKS5| TorProxy
-    AGH -->|Consultas específicas [//onion//]| OnionDNS
+    AGH -->|Consultas específicas .onion| OnionDNS
     TorProxy --> GDPI
     GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
     OnionDNS --> OnionNet
