@@ -90,12 +90,12 @@ flowchart TD
         OnionDNS["🧅 Tor Native DNS Resolver (127.0.0.1:5350)"]
     end
 
-    subgraph Internet ["🌍 Red Neutral Externa (DNS-over-HTTPS)"]
-        Resolvers["🔒 Resolutores DoH en Jurisdicciones Neutrales<br/>🇨🇭 Digitale Gesellschaft (Suiza - Ley FADP)<br/>🇦🇹 Applied Privacy (Austria - Ley DSG / RGPD)<br/>🇸🇪 Mullvad Zero-Logs (Suecia)<br/>🇩🇪 DNS.SB (Alemania - Cero Logs)<br/>🇨🇭 Quad9 Foundation (Suiza - Ciberseguridad)"]
+    subgraph Internet ["🌍 Red Externa (DNS-over-HTTPS)"]
+        Resolvers["🔒 Quad9 primario + Cloudflare respaldo vía Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare fallback)<br/>• EDNS0 Padding + DNSSEC validado"]
         OnionNet["🧅 Servicios Ocultos (.onion Hidden Services)"]
     end
 
-    AGH -->|Consultas DoH cifradas vía SOCKS5| TorProxy
+    AGH -->|Puente local 5336| TorProxy
     AGH -->|Consultas específicas .onion| OnionDNS
     TorProxy --> GDPI
     GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
@@ -108,13 +108,13 @@ flowchart TD
 
 ### 4.1. AdGuard Home Core Engine
 AdGuard Home actúa como el cerebro coordinador de la arquitectura:
-* **Modo de Operación Paralela (`upstream_mode: parallel`):** Al recibir una consulta no almacenada en caché, AdGuard Home despacha simultáneamente la petición a todos los servidores DoH upstream a través del túnel SOCKS5. El primer resolvedor neutral que verifique la firma DNSSEC y entregue la respuesta válida gana la carrera. Las respuestas rezagadas se descartan.
+* **Perfil por defecto (`tor`) + perfiles conmutables:** AdGuard Home resuelve contra el puente local `127.0.0.1:5336` (`doh-tor-bridge.js`, HTTP/2 sobre Tor SOCKS5 hacia Quad9 primario y Cloudflare de respaldo, con *EDNS0 Padding* RFC 8467 y validación DNSSEC). Opcionalmente, `scripts/apply-dns-profile.ps1 -Profile privacy` cambia al resolutor recursivo propio **Unbound** (`127.0.0.1:5335`).
 * **Mutilación de Metadatos EDNS:** Con `edns_client_subnet.enabled = false`, la información geográfica del usuario nunca viaja hacia el upstream.
 * **Bloqueo AAAA Proactivo (`aaaa_disabled: true`):** En sistemas donde la conectividad IPv6 es manejada de forma inconsistente por el ISP o la VPN, deshabilitar respuestas AAAA neutraliza las fugas de DNS sobre IPv6 (*IPv6 Leak*).
 * **Bloqueo de TLDs de Alto Riesgo:** Se deniegan automáticamente mediante `$deny` los dominios terminados en `.zip` y `.mov` para prevenir ataques de *homograph phishing* y ejecución de archivos maliciosos.
 
-### 4.2. Pasarela Cifrada Tor (SOCKS5 + DNS .onion)
-* **Canalización SOCKS5 (`http_proxy: socks5://127.0.0.1:9050`):** Cada paquete HTTP/2 o HTTP/3 DoH que sale de AdGuard Home se encapsula a través del proxy SOCKS5 local provisto por el demonio de Tor.
+### 4.2. Puente DoH sobre Tor (SOCKS5 + DNS .onion)
+* **Por qué no `http_proxy` directo para DNS:** En AdGuard Home `http_proxy: socks5://127.0.0.1:9050` cubre únicamente el cliente HTTP de gestión (descarga de listas/actualizaciones); `dnsproxy` no soporta `socks5://` como upstream DNS. Por eso todas las consultas estándar viajan por **`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** con rotación `IsolateSOCKSAuth`.
 * **Resolución Nativa de Dominios `.onion`:** Mediante la directiva:
   ```yaml
   - '[/onion/]127.0.0.1:5350'
@@ -162,27 +162,24 @@ Esto genera dos problemas catastróficos para cualquier servidor DNS local:
 1. **Bloqueo de enlace para AdGuard Home:** AdGuard Home no puede abrir `127.0.0.1:53` ni `0.0.0.0:53` porque Windows le niega el acceso (`WSAEACCES` / Error 10013). AdGuard Home queda relegado a escuchar únicamente en IPv6 (`[::]:53`).
 2. **Caída del Navegador (`DNS_PROBE_POSSIBLE`):** Cuando el navegador (Brave, Chrome) envía consultas IPv4, caen en el proxy DNS de `SharedAccess`. Como este componente de Windows no entiende los registros modernos tipo `HTTPS` (Tipo 65) ni la resolución asíncrona de Chromium, las peticiones se cuelgan en silencio, provocando el error `DNS_PROBE_POSSIBLE`.
 
-### La Solución Quirúrgica de Ingeniería Inversa
-Mediante el análisis de cadenas del binario `ipnathlp.dll`, se identificó la clave de registro nativa de Windows 11: **`IcsDnsEnabled`**.
+### La Solución Segura sin Tocar Binarios de Windows (`ipnathlp.dll`)
+Mediante el análisis de cadenas del binario `ipnathlp.dll`, se identificó la clave de registro nativa de Windows 11: **`IcsDnsEnabled`**. No se modifica ni renombra `ServiceDll`.
 
-Al aplicar los siguientes comandos en PowerShell elevado, el proxy DNS de Windows se desactiva permanentemente sin afectar la conectividad del equipo:
+Al aplicar los siguientes comandos en PowerShell elevado, el proxy DNS de Windows se desactiva permanentemente sin afectar archivos protegidos del sistema:
 
 ```powershell
-# 1. Desactivar el proxy DNS interno de SharedAccess
+# 1. Desactivar el proxy DNS interno de SharedAccess (sin alterar ServiceDll)
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'IcsDnsEnabled' -Value 0 -Type DWord -Force
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'EnableDNS' -Value 0 -Type DWord -Force
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'EnableDNSMcast' -Value 0 -Type DWord -Force
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'DnsDoneNotification' -Value 1 -Type DWord -Force
 
-# 2. Desviar la llamada del driver en el registro para blindar el puerto
-Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'ServiceDll' -Value 'C:\WINDOWS\System32\ipnathlp.dll.disabled' -Force
-
-# 3. Eliminar los desencadenadores RPC que reactivaban el servicio
+# 2. Eliminar los desencadenadores RPC que reactivaban el servicio
 sc.exe triggerinfo SharedAccess delete
 sc.exe failure SharedAccess reset= 0 actions= ""
 sc.exe config SharedAccess start= disabled
 
-# 4. Finalizar cualquier proceso svchost que retenga el puerto 53
+# 3. Finalizar cualquier proceso svchost (SharedAccess) que retenga el puerto 53 (nunca Dnscache)
 Get-NetUDPEndpoint -LocalPort 53 | Where-Object { $_.OwningProcess } | ForEach-Object {
     $proc = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
     if ($proc.ProcessName -eq "svchost") {
@@ -271,8 +268,9 @@ powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scr
 [9] Generador de tráfico señuelo anti-fingerprinting (decoy_dns.js)... OK
 [10] Neutralización de secuestro de puerto 53 (SharedAccess/ICS)... OK
 
+La suite completa actual incluye **28 comprobaciones** (puente DoH `5336`, `CookieAuthentication`, bloqueo DoQ/DoH, ACL `.env`, integridad Authenticode, etc.):
 ==========================================================
-   ✅ TODAS LAS PRUEBAS SUPERADAS (10/10): FORTALEZA ACTIVA
+   ✅ SUITE COMPLETADA (28/28): FORTALEZA 100% ACTIVA
 ==========================================================
 ```
 

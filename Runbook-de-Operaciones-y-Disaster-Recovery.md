@@ -84,16 +84,19 @@ Restart-Service AdGuardHome -Force
 Get-NetUDPEndpoint -LocalPort 53 | Format-Table
 ```
 Si aparece `svchost.exe` en lugar de `AdGuardHome.exe`:
-**Recuperación Inmediata:**
-Ejecuta el script unificado de arbitraje:
+**Recuperación Inmediata (no destructiva; nunca modifica `ServiceDll`):**
 ```powershell
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'IcsDnsEnabled' -Value 0 -Type DWord -Force
-Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'ServiceDll' -Value 'C:\WINDOWS\System32\ipnathlp.dll.disabled' -Force
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'EnableDNS' -Value 0 -Type DWord -Force
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'EnableDNSMcast' -Value 0 -Type DWord -Force
 sc.exe config SharedAccess start= disabled
+
+# Restaura ServiceDll original si una version antigua lo altero
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'ServiceDll' -Value '%SystemRoot%\System32\ipnathlp.dll' -Type ExpandString -Force
 
 Get-NetUDPEndpoint -LocalPort 53 | Where-Object { $_.OwningProcess } | ForEach-Object {
     $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
-    if ($p.ProcessName -eq "svchost") { Stop-Process -Id $p.Id -Force }
+    if ($p -and $p.ProcessName -eq "svchost") { Stop-Process -Id $p.Id -Force }
 }
 
 Restart-Service AdGuardHome -Force

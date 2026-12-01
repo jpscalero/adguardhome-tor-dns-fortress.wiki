@@ -32,29 +32,25 @@ Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Par
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'DnsDoneNotification' -Value 1 -Type DWord -Force
 ```
 
-### 2. Neutralización del Driver en Segundo Plano
+### 2. Neutralización del Servicio sin Alterar DLLs Protegidas
+*(Nota: no se modifica `ServiceDll`. Si una versión temprana la cambió a `ipnathlp.dll.disabled`, restáurala con `%SystemRoot%\System32\ipnathlp.dll`)*:
 ```powershell
-Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters' -Name 'ServiceDll' -Value 'C:\WINDOWS\System32\ipnathlp.dll.disabled' -Force
-```
-
-### 3. Eliminación de Desencadenadores Automáticos de Servicio
-```cmd
 sc.exe triggerinfo SharedAccess delete
 sc.exe failure SharedAccess reset= 0 actions= ""
 sc.exe config SharedAccess start= disabled
 ```
 
-### 4. Terminación de Procesos Conflictivos
+### 3. Terminación de Procesos Conflictivos
 ```powershell
 Get-NetUDPEndpoint -LocalPort 53 | Where-Object { $_.OwningProcess } | ForEach-Object {
     $proc = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue
-    if ($proc.ProcessName -eq "svchost") {
+    if ($proc -and $proc.ProcessName -eq "svchost") {
         Stop-Process -Id $proc.Id -Force
     }
 }
 ```
 
-### 5. Enlace Explícito en `AdGuardHome.yaml`
+### 4. Enlace Explícito en `AdGuardHome.yaml`
 Edita `C:\AdGuardHome\AdGuardHome.yaml`:
 ```yaml
 dns:
