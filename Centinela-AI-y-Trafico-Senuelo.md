@@ -30,7 +30,7 @@ El Centinela registra los sellos de tiempo de cada dominio no benigno en un hist
 
 ### C. Arbitraje Contextual con Gemini AI
 Cuando un dominio es catalogado como sospechoso por alta entropía o balizamiento periódico:
-1. **No se bloquea a ciegas**: El dominio se envía junto con sus métricas a la API de **Gemini AI** con un prompt de analista forense de amenazas.
+1. **No se bloquea a ciegas**: El dominio se envía junto con sus métricas a la API de **Gemini AI** (enrutada a través de Tor SOCKS5 cuando `AI_USE_TOR=1`, con API key cifrable vía DPAPI en `config/.env`) usando un prompt de analista forense de amenazas.
 2. **Consciencia de Infraestructura Cloud**: El modelo distingue entre hashes legítimos de despliegue en la nube (Cloud Run, Azure, AWS, CDNs) y dominios genuinos de malware.
 3. **Bloqueo Quirúrgico**: Únicamente si el modelo confirma el veredicto como `MALICIOUS`, se inyecta la regla de bloqueo en caliente (`||dominio^`) en AdGuard Home mediante su API.
 4. **Exclusión de Red Tor (`.onion`)**: Los dominios Tor v3 (hashes aleatorios de 56 caracteres) son omitidos por diseño para evitar falsos positivos al navegar por la Dark Web.

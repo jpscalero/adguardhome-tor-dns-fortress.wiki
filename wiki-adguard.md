@@ -19,6 +19,7 @@
    * 4.4. Centinela AI (`ai_dns_guard.js`)
    * 4.5. Generador de Ruido Señuelo (`decoy_dns.js`)
    * 4.6. Watchdog de Autorreparación (`watchdog.ps1`)
+   * 4.7. IDS Pasivo y Alertas Seguras (`Snort 2.9.x Win64 + Npcap`)
 5. [La Solución al Secuestro del Puerto 53 en Windows 11 (`ipnathlp.dll`)](#5-la-solución-al-secuestro-del-puerto-53-en-windows-11-ipnathlpdll)
 6. [Guía de Despliegue e Instalación Paso a Paso](#6-guía-de-despliegue-e-instalación-paso-a-paso)
 7. [Configuración de Clientes y Navegadores (Brave, Chrome, Firefox)](#7-configuración-de-clientes-y-navegadores-brave-chrome-firefox)
@@ -35,7 +36,7 @@ El sistema **AdGuard Home + Tor DNS Privacy Fortress** es una estación de defen
 
 A diferencia de las configuraciones DNS tradicionales donde las peticiones se delegan ciegamente a resolvedores públicos de grandes corporaciones (Cloudflare, Google) o al propio operador de telecomunicaciones (ISP):
 * **Cero Confianza en el Operador:** El ISP solo observa tráfico TCP/UDP indistinguible y cifrado hacia la red Tor. No puede leer qué nombres de dominio consultas, a qué hora ni con qué frecuencia.
-* **Cero Perfilado por el Resolvedor Upstream:** Los servidores DNS finales (Suiza, Austria, Suecia, Alemania) reciben peticiones que emergen de nodos de salida Tor aleatorios. Ninguno conoce tu dirección IP real.
+* **Cero Perfilado por el Resolvedor Upstream:** Los servidores DNS finales (Quad9, Cloudflare o resolución recursiva vía Unbound) reciben peticiones que emergen de nodos de salida Tor aleatorios o aisladas por circuito. Ninguno conoce tu dirección IP real.
 * **Cero Fugas por Metadatos (ECS):** La cabecera *EDNS Client Subnet* (ECS) está terminantemente mutilada. Tu subred jamás se incluye en la consulta.
 * **Resiliencia Extrema en 0 ms:** Gracias a una caché optimista en memoria RAM (32 MB / >100.000 registros), el usuario navega a velocidad instantánea (0 ms) en consultas repetidas, mientras la fortaleza actualiza los registros en segundo plano.
 
@@ -70,7 +71,8 @@ flowchart TD
 
         subgraph LocalDefense ["🧠 Módulos de Defensa Local"]
             Centinela["🤖 Centinela AI (ai_dns_guard.js)<br/>• Entropía de Shannon DGA<br/>• Detección de Balizas C2<br/>• Inyección de Reglas NXDOMAIN"]
-            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI)<br/>• Arbitraje Puerto 53"]
+            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Escaneos Nmap, SSH, RDP<br/>• Fugas DNS/DoT, WPAD, mDNS"]
+            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI, SnortIDS)<br/>• Arbitraje Puerto 53"]
             Cache["⚡ RAM Optimistic Cache<br/>• 32 MB de RAM (~100k registros)<br/>• TTL Optimista 1m - 24h"]
         end
 
@@ -79,6 +81,8 @@ flowchart TD
         Watchdog -.->|Supervisa y Auto-Repara| AGH
         Watchdog -.->|Supervisa y Auto-Repara| TorProxy
         Watchdog -.->|Supervisa y Auto-Repara| GDPI
+        Watchdog -.->|Supervisa y Auto-Repara| Snort
+        Snort -->|Alertas DPAPI vía SOCKS5| TorProxy
     end
 
     subgraph EvasionLayer ["🛡️ Capa Anti-Inspección (Kernel Space)"]
@@ -147,7 +151,12 @@ Un proceso supervisor en bucle continuo ejecutado bajo la cuenta `NT AUTHORITY\S
 1. Comprueba cada 15 segundos la receptividad del puerto SOCKS5 de Tor (`127.0.0.1:9050`). Si se detectan 2 fallos consecutivos, reinicia el servicio `tor` de forma forzada.
 2. Ejecuta una consulta de prueba viva contra AdGuard Home (`Resolve-DnsName -Server 127.0.0.1`). Si no obtiene respuesta, reinicia `AdGuardHome`.
 3. Vigila activamente el puerto `53 UDP`. Si detecta que `svchost.exe` u otro proceso del sistema ha intentado tomar el puerto 53, neutraliza el proceso infractor y reasegura el socket para AdGuard Home.
-4. Mantiene activos los servicios `GoodbyeDPI`, `Centinela AI` y `Decoy Traffic`.
+4. Mantiene activos los servicios `GoodbyeDPI`, `Centinela AI`, `Decoy Traffic` y, si Snort está instalado, supervisa el servicio NSSM `SnortIDS`, el crecimiento/existencia de `C:\Snort\log\alert.ids` y el watcher `Snort_Notify_Watcher`.
+
+### 4.7. IDS Pasivo y Alertas Seguras (`Snort 2.9.x Win64 + Npcap`)
+* **Convivencia nativa:** `scripts/setup-snort.ps1` despliega **Snort 2.9.x Win64** en modo pasivo sobre el adaptador físico LAN mediante **Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), coexistiendo sin conflicto con `WinDivert64.sys` (`GoodbyeDPI`) y apartando automáticamente las DLLs WinPcap x86 a `legacy-x86-winpcap-bak\`.
+* **27 reglas locales (`config/local.rules`):** Detectan accesos a dominios monitorizados, pings ICMP en LAN, escaneos Nmap (SYN/FIN/XMAS/NULL/Payload), intentos SSH (`:22`) y RDP (`:3389`), fugas DNS (`:53`) / DoT (`:853`), tráfico `mDNS`/`LLMNR`/`NBT-NS` y ataques `WPAD`.
+* **Notificaciones `ntfy` DPAPI vía Tor (`scripts/snort-notify.ps1`) y rotación (`scripts/snort-logrotate.ps1`):** Vigila `alert.ids` bajo privilegios mínimos (`S-1-5-19`), cifra la URL/topic con DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`), sanitiza IPs internas y rota los logs comprimidos en `C:\Snort\log\archive\`. Guía completa en [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11).
 
 ---
 
@@ -205,15 +214,17 @@ cd C:\adguardhome-tor-dns-fortress
 
 ### Paso 2: Ejecutar el Instalador Automatizado
 ```powershell
+# Instalación 1-Click para equipos nuevos: doble clic en INSTALAR.cmd
+# O mediante PowerShell avanzado (añade -IncludeSnort para desplegar también Snort IDS):
 powershell.exe -ExecutionPolicy Bypass -File scripts\install_fortress.ps1
 ```
 El instalador ejecutará de forma secuencial:
-1. Neutralización de `SharedAccess` en el registro.
+1. Neutralización de `SharedAccess` en el registro (sin alterar `ServiceDll`).
 2. Copia de la configuración blindada a `C:\AdGuardHome\AdGuardHome.yaml`.
-3. Despliegue de los scripts `watchdog.ps1`, `ai_dns_guard.js` y `decoy_dns.js`.
-4. Vinculación del adaptador de red activo hacia `127.0.0.1`.
-5. Registro de la tarea programada `AdGuardHome_Fortress_Watchdog` en el Programador de Tareas de Windows.
-6. Purgado de la caché DNS del sistema (`Clear-DnsClientCache`).
+3. Despliegue de los scripts `watchdog.ps1`, `fortress-analyzer.ps1`, `doh-tor-bridge.js`, `ai_dns_guard.js` y `decoy_dns.js`.
+4. Vinculación de los adaptadores no-loopback activos hacia `127.0.0.1` (`::1` solo si IPv6 está activo) y cifrado DPAPI de `config\.env`.
+5. Registro de las tareas programadas (`Watchdog`, `Analyzer`, `Watchdog_Guard`, `Failsafe`) y, si se indica `-IncludeSnort`, integración completa de **Snort IDS** (`scripts\setup-snort.ps1`).
+6. Purgado de la caché DNS del sistema (`Clear-DnsClientCache`) y ejecución de las **28 comprobaciones**.
 
 ---
 
@@ -297,6 +308,11 @@ Copy-Item "C:\AdGuardHome\AdGuardHome.yaml" "C:\AdGuardHome\AdGuardHome.backup.$
   ```powershell
   Get-Content "C:\AdGuardHome\decoy.log" -Tail 20 -Wait
   ```
+* **Alertas de Snort IDS y Watcher push:**
+  ```powershell
+  Get-Content "C:\Snort\log\alert.ids" -Tail 20 -Wait
+  Get-Content "C:\Snort\log\notify\snort-notify.log" -Tail 20
+  ```
 
 ---
 
@@ -308,6 +324,8 @@ Copy-Item "C:\AdGuardHome\AdGuardHome.yaml" "C:\AdGuardHome\AdGuardHome.backup.$
 | El puerto SOCKS5 `9050` da error de conexión. | El servicio de Tor se ha detenido o está actualizando sus consensos de red. | Ejecuta `Restart-Service tor -Force` y espera 5 segundos a que establezca los 3 saltos. |
 | AdGuard Home no inicia por "puerto en uso". | Otro proceso o servicio de Windows ha intentado abrir el puerto 53. | Ejecuta el paso 1 de `scripts\install_fortress.ps1` para reasignar el puerto exclusivamente a AdGuard Home. |
 | Las páginas cargan lentas en el primer acceso tras encender el PC. | La caché de AdGuard Home está fría y Tor está negociando los primeros circuitos DoH. | Normal durante los primeros 60 segundos tras el arranque. Una vez que la caché optimista se llena, las respuestas se entregan en 0 ms. |
+| El navegador muestra `ERR_ADDRESS_INVALID` en un servicio concreto (p. ej. `netflix.com`). | Snort es pasivo y no bloquea tráfico; AdGuard Home devuelve `0.0.0.0` vía `filtering.blocked_services.ids` o una regla local. | Revisa `filtering.blocked_services.ids` en `C:\AdGuardHome\AdGuardHome.yaml` (o el panel web) y ejecuta `Clear-DnsClientCache`. |
+| `snort.exe -V` o `SnortIDS` falla por DLLs WinPcap x86 o driver Npcap. | El instalador de Snort Win64 deja DLLs x86 en `C:\Snort\bin\`. | Ejecuta `scripts\setup-snort.ps1` (aparta DLLs x86 y antepone `C:\Windows\System32\Npcap` en `PATH` sin tocar `WinDivert`) y valida con `COMPROBAR_SNORT.cmd`. |
 
 ---
 

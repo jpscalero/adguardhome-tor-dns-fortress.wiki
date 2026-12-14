@@ -85,37 +85,18 @@ Firefox utiliza una pila de red independiente (Necko) con opciones de seguridad 
 
 ---
 
-## 4. Script de Hardening Automatizado para Windows
+## 4. Automatización del Hardening y Auditoría Pasiva (Snort IDS)
 
-Puedes ejecutar este script unificado en PowerShell como Administrador para aplicar todas las directivas de blindaje del cliente de una sola vez:
+El instalador de la fortaleza automatiza todas estas medidas sin necesidad de aplicar cambios manuales uno por uno:
+
+* `scripts\harden-network-protocols.ps1`: desactiva **LLMNR**, **NetBIOS sobre TCP/IP**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1`) y **SMBv1** en todas las interfaces activas.
+* `scripts\harden-browser-doh.ps1`: bloquea mediante políticas del Registro el DoH interno de **Chrome**, **Edge** y **Brave** para impedir el *bypass* de AdGuard Home + Tor.
+* `scripts\harden-browser-privacy.ps1`: normaliza *fingerprinting*, telemetría y políticas de aislamiento en navegadores.
+* **Auditoría pasiva en red con Snort 2.9.x IDS (`config/local.rules`):** Aunque el host tenga LLMNR/NBT-NS/WPAD desactivados, otros dispositivos de la LAN pueden emitir peticiones `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137`/`138`) o sondeos `wpad`. Snort registra esos eventos en `C:\Snort\log\alert.ids` (`SID 1000060`–`1000071`) para confirmar en tiempo real que no existen fugas ni suplantaciones activas en la red local.
+
+Si prefieres reaplicar únicamente el endurecimiento de protocolos de Windows desde PowerShell como Administrador:
 
 ```powershell
-<#
-.SYNOPSIS
-    Script de Hardening de Red y Antifugas para Windows 11/10
-#>
-
-Write-Host "🛡️ Aplicando directivas de Hardening de Red en Windows..." -ForegroundColor Cyan
-
-# 1. Desactivar LLMNR
-$dnsClientKey = "HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient"
-if (-not (Test-Path $dnsClientKey)) { New-Item -Path $dnsClientKey -Force | Out-Null }
-Set-ItemProperty -Path $dnsClientKey -Name "EnableMulticast" -Value 0 -Type DWord -Force
-
-# 2. Desactivar NetBIOS sobre TCP/IP
-Get-CimInstance Win32_NetworkAdapterConfiguration | Where-Object { $_.IPEnabled -eq $true } | ForEach-Object {
-    $_.SetTcpipNetbios(2) | Out-Null
-}
-
-# 3. Desactivar Autodetect WPAD
-Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -Name 'AutoDetect' -Value 0 -Type DWord -Force
-
-# 4. Desactivar WPAD en WinHTTP
-Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\WinHttp' -Name 'DisableWpad' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
-
-# 5. Purgar caché y reiniciar cliente DNS
-Clear-DnsClientCache
-Restart-Service Dnscache -Force -ErrorAction SilentlyContinue
-
-Write-Host "✅ Hardening de cliente completado con éxito." -ForegroundColor Green
+powershell.exe -ExecutionPolicy Bypass -File scripts\harden-network-protocols.ps1
+powershell.exe -ExecutionPolicy Bypass -File scripts\harden-browser-doh.ps1
 ```

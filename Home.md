@@ -12,7 +12,8 @@ El documento enciclopédico principal que consolida en un solo artículo: filoso
 ---
 
 ### 🏛️ Arquitectura y Seguridad
-* **[Arquitectura y Flujo de Datos](Arquitectura-y-Flujo-de-Datos):** Diagrama de secuencia temporal (Mermaid) con el recorrido del paquete desde la aplicación hasta el circuito Tor en 3 saltos y los servidores DoH neutrales.
+* **[Arquitectura y Flujo de Datos](Arquitectura-y-Flujo-de-Datos):** Diagrama de secuencia temporal (Mermaid) con el recorrido del paquete desde la aplicación hasta el puente DoH/Tor, Unbound recursivo y la capa pasiva Snort IDS.
+* **[Snort 2.9.x IDS Nativo en Windows 11](Snort-IDS-Nativo-Windows-11):** Integración pasiva con **Npcap** coexistiendo con `WinDivert` (GoodbyeDPI), 27 reglas locales (`config/local.rules`), alertas `ntfy` DPAPI vía Tor y reversión limpia (`revert_snort.ps1`).
 * **[Criptografía DNSSEC & Bogus NXDOMAIN](Criptografia-DNSSEC-y-Seguridad-Criptografica):** Cadena de confianza criptográfica (KSK, ZSK, RRSIG) y neutralización del secuestro comercial de dominios inexistentes por parte de ISPs.
 * **[Solución Definitiva al Puerto 53 en Windows 11](Solucion-Puerto-53-Windows-11):** Procedimiento forense de bajo nivel e ingeniería inversa de `ipnathlp.dll` para resolver el secuestro de `SharedAccess` (ICS / Hyper-V).
 
@@ -25,8 +26,8 @@ El documento enciclopédico principal que consolida en un solo artículo: filoso
 ---
 
 ### 🚀 Despliegue y Hardening
-* **[Guía de Instalación Rápida (1-Click)](Guia-de-Instalacion):** Despliegue en 3 pasos con `install_fortress.ps1`.
-* **[Hardening de Navegadores y Sistemas](Hardening-Navegadores-y-Sistemas):** Configuración óptima de Brave, Chrome, Edge y Firefox; Encrypted Client Hello (ECH); desactivación de LLMNR, NetBIOS y WPAD en Windows.
+* **[Guía de Instalación Rápida (1-Click)](Guia-de-Instalacion):** Despliegue 1-Click con `INSTALAR.cmd` o `install_fortress.ps1` (incluye `-IncludeSnort`, perfiles DNS y suite de 28 comprobaciones).
+* **[Hardening de Navegadores y Sistemas](Hardening-Navegadores-y-Sistemas):** Configuración óptima de Brave, Chrome, Edge y Firefox; Encrypted Client Hello (ECH); desactivación automatizada de LLMNR, NetBIOS y WPAD en Windows.
 * **[Integración en Router y Dispositivos Móviles](Integracion-en-Router-y-Dispositivos-Moviles):** Cómo proteger toda tu red doméstica (Smart TVs, consolas, móviles Android e iOS) y configuración de túneles móviles con WireGuard/Tailscale.
 
 ---

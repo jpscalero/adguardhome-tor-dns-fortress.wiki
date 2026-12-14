@@ -105,12 +105,61 @@ Clear-DnsClientCache
 
 ---
 
-### Escenario C: Tor SOCKS5 Bloqueado o Agotamiento de Sockets
-**Síntoma:** AdGuard Home está activo pero las consultas no resuelven (SERVFAIL continuo).
+### Escenario C: Tor SOCKS5 Bloqueado, Censura o Agotamiento de Sockets
+**Síntoma:** AdGuard Home está activo pero las consultas no resuelven (`SERVFAIL` continuo) o Tor no consigue salida.
 **Recuperación:**
-El Watchdog (`watchdog.ps1`) resuelve esto automáticamente en 15 segundos. Para intervención manual:
+El Watchdog (`watchdog.ps1`) y `fortress-analyzer.ps1` reinician servicios y cambian al fallback configurado si es necesario. Para intervención manual:
 ```powershell
+# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
+powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
+
 Restart-Service tor -Force
 Restart-Service AdGuardHome -Force
-powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
+powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
+```
+
+---
+
+### Escenario D: El Navegador Muestra `ERR_ADDRESS_INVALID` en un Sitio Legítimo (p. ej. Netflix)
+**Síntoma:** Al abrir una web concreta aparece `ERR_ADDRESS_INVALID` aunque otros sitios cargan con normalidad y el servicio `SnortIDS` está activo.
+**Diagnóstico y solución:**
+**Snort opera en modo IDS pasivo y nunca bloquea tráfico web.** Ese error ocurre cuando AdGuard Home responde `0.0.0.0` porque el servicio está bloqueado en `filtering.blocked_services.ids` o en una regla personalizada de `C:\AdGuardHome\AdGuardHome.yaml`:
+1. Comprueba `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) o el panel web `http://127.0.0.1` > **Filtros** > **Servicios bloqueados**.
+2. Desactiva el servicio correspondiente o añade excepción en **Reglas personalizadas**, y ejecuta `Clear-DnsClientCache`.
+
+---
+
+## 🔎 4. Runbook de Snort 2.9.x IDS (`C:\Snort`)
+
+### Comprobación en 1 Clic y Estado del Servicio
+```powershell
+# Verificación completa 28/28 de The Fortress + SnortIDS + Npcap + alert.ids + Watcher
+.\COMPROBAR_SNORT.cmd
+
+# Validar sintaxis de C:\Snort\etc\snort.conf y sus 27 reglas locales
+C:\Snort\bin\snort.exe -T -c C:\Snort\etc\snort.conf
+```
+
+### Gestión Segura de Notificaciones Push (`ntfy` + DPAPI vía Tor)
+```powershell
+# Ver URL/topic privado actual (requiere Administrador)
+powershell.exe -ExecutionPolicy Bypass -File C:\Snort\snort-notify.ps1 -ShowTopic
+
+# Rotar el topic criptográficamente (128 bits) y reiniciar el watcher
+powershell.exe -ExecutionPolicy Bypass -File C:\Snort\snort-notify.ps1 -RotateTopic
+Stop-ScheduledTask -TaskName Snort_Notify_Watcher
+Start-ScheduledTask -TaskName Snort_Notify_Watcher
+
+# Enviar alerta manual de prueba
+powershell.exe -ExecutionPolicy Bypass -File C:\Snort\snort-notify.ps1 -Test
+```
+
+### Rotación Manual de `alert.ids` y Reversión Segura de Snort
+```powershell
+# Forzar rotación y compresión en C:\Snort\log\archive\alert-*.ids.zip
+powershell.exe -ExecutionPolicy Bypass -File C:\Snort\snort-logrotate.ps1 -Force
+
+# Retirar solo Snort (SnortIDS, tareas, PATH, C:\Snort) manteniendo AdGuard Home, Tor y GoodbyeDPI intactos
+powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 ```

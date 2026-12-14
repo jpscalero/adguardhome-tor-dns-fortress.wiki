@@ -4,6 +4,7 @@
 
 ### 🏛️ Arquitectura y Seguridad
 * **[Arquitectura y Flujo de Datos](Arquitectura-y-Flujo-de-Datos)**
+* **[Snort 2.9.x IDS Nativo](Snort-IDS-Nativo-Windows-11)**
 * **[Criptografía DNSSEC & Bogus NXDOMAIN](Criptografia-DNSSEC-y-Seguridad-Criptografica)**
 * **[Solución Puerto 53 Windows 11](Solucion-Puerto-53-Windows-11)**
 

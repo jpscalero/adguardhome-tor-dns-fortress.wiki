@@ -57,12 +57,14 @@ La arquitectura está diseñada para operar de forma imperceptible en segundo pl
 | Componente | Uso de Memoria RAM | Uso de CPU (Reposo) | Uso de CPU (Ráfagas DNS) |
 | :--- | :---: | :---: | :---: |
 | **AdGuard Home Core** | ~55 MB - 75 MB | 0.0% | 0.4% - 1.2% |
+| **Puente DoH/Tor (`doh-tor-bridge.js`)** | ~15 MB - 22 MB | 0.0% | 0.2% |
 | **Tor Win32 Service** | ~25 MB - 35 MB | 0.0% | 0.2% - 0.8% |
 | **GoodbyeDPI Driver (WinDivert)** | ~12 MB - 18 MB | 0.0% | 0.1% |
 | **Centinela AI (`ai_dns_guard.js`)** | ~30 MB - 40 MB | 0.1% | 0.5% |
 | **Tráfico Señuelo (`decoy_dns.js`)** | ~20 MB - 28 MB | 0.0% | 0.1% |
-| **Watchdog (`watchdog.ps1`)** | ~28 MB - 35 MB | 0.0% | 0.2% |
-| **TOTAL FORTALEZA COMBINADA** | **~170 MB - 230 MB** | **< 0.2%** | **< 2.5%** |
+| **Watchdog + Analizador (`watchdog.ps1`)** | ~28 MB - 35 MB | 0.0% | 0.2% |
+| **Snort 2.9.x IDS + Watcher (opcional)** | ~25 MB - 45 MB | 0.1% | 0.5% |
+| **TOTAL FORTALEZA COMBINADA** | **~185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
 
 > [!TIP]
 > El consumo total de memoria de toda la suite de defensa equivale aproximadamente al consumo de **una sola pestaña de navegador web**, haciendo la suite perfectamente viable incluso en equipos con hardware modesto (4 GB o 8 GB de RAM).
