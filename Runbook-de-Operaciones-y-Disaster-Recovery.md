@@ -130,6 +130,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 
 ---
 
+### Escenario E: Corte de Internet en Universidad, Portal Cautivo o usando VPN + DNS
+Si el portátil pierde la red en una universidad (*eduroam*, portal cautivo, firewall bloqueando Tor) o al activar una VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *ProtonVPN*, *Mullvad*) porque `failsafe-dns.ps1` / `fortress-analyzer.ps1` fuerzan `127.0.0.1` en la interfaz VPN y las reglas WFP bloquean `:53` / NRPT o `HaGeZi filter_52` bloquea el servidor VPN, consulta el playbook completo de convivencia y pausa temporal limpia en **[Redes-Universitarias-VPN-y-Cortes-de-Red](Redes-Universitarias-VPN-y-Cortes-de-Red)**.
+
+---
+
 ## 🔎 4. Runbook de Snort 2.9.x IDS (`C:\Snort`)
 
 ### Comprobación en 1 Clic y Estado del Servicio

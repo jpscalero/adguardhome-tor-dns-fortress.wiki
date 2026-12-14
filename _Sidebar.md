@@ -20,6 +20,7 @@
 ### 📊 Operaciones y Métricas
 * **[Benchmarks & Pruebas de Latencia](Benchmarks-y-Pruebas-de-Rendimiento)**
 * **[Runbook & Disaster Recovery](Runbook-de-Operaciones-y-Disaster-Recovery)**
+* **[Redes Universitarias, VPN & Cortes](Redes-Universitarias-VPN-y-Cortes-de-Red)**
 
 ---
 * 📂 [Repositorio GitHub](https://github.com/jpscalero/adguardhome-tor-dns-fortress)
