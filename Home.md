@@ -36,6 +36,7 @@ El documento enciclopédico principal que consolida en un solo artículo: filoso
 * **[Benchmarks y Pruebas de Latencia](Benchmarks-y-Pruebas-de-Rendimiento):** Mediciones empíricas de tiempo de respuesta (0 ms en caché RAM), impacto en memoria (< 180 MB para toda la suite) y script de benchmark automatizado.
 * **[Runbook de Operaciones y Disaster Recovery](Runbook-de-Operaciones-y-Disaster-Recovery):** Procedimientos operativos estándar (SOP), actualización sin pérdida de datos, rotación de circuitos Tor y playbooks de recuperación ante incidentes.
 * **[Redes Universitarias, VPN y Cortes de Conexión](Redes-Universitarias-VPN-y-Cortes-de-Red):** Diagnóstico completo en campus (*eduroam*), portales cautivos, choque de VPN *Split-DNS*/*Kill-Switch* con el DNS de la fortaleza y otros cortes de Internet.
+* **[Verificación Cero Confianza (Cero Fe)](Verificacion-Cero-Confianza-y-Auditorias):** 8 pruebas empíricas externas y destructivas (`8.8.8.8`/`853`, `dnssec-failed.org`, salida Tor, `alert.ids`, `Stop-Service` Watchdog, SHA-256) para comprobar que nada es simulado.
 
 ---
 

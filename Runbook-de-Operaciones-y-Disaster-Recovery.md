@@ -168,3 +168,9 @@ powershell.exe -ExecutionPolicy Bypass -File C:\Snort\snort-logrotate.ps1 -Force
 # Retirar solo Snort (SnortIDS, tareas, PATH, C:\Snort) manteniendo AdGuard Home, Tor y GoodbyeDPI intactos
 powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 ```
+
+---
+
+## 🔍 5. Verificación Cero Confianza (Comprobar que Nada es Falso)
+
+Para validar desde fuera de las suites internas que todo bloquea, anonimiza, detecta en `alert.ids` y autorrecupera ante fallos reales, consulta las 8 pruebas empíricas y destructivas en **[Verificacion-Cero-Confianza-y-Auditorias](Verificacion-Cero-Confianza-y-Auditorias)**.

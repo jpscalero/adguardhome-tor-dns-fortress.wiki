@@ -285,6 +285,8 @@ La suite completa actual incluye **28 comprobaciones** (puente DoH `5336`, `Cook
 ==========================================================
 ```
 
+Para validar de forma independiente que no hay fugas, cachés engañosas ni servicios parados (pruebas negativas contra `8.8.8.8`/`853`, `dnssec-failed.org`, IP real Tor, crecimiento en bytes de `alert.ids`, recuperación destructiva `Stop-Service` e integridad SHA-256), consulta **[Verificacion-Cero-Confianza-y-Auditorias](Verificacion-Cero-Confianza-y-Auditorias)**.
+
 ---
 
 ## 10. Mantenimiento, Copias de Seguridad y Recuperación
