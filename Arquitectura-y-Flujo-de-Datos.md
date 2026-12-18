@@ -1,6 +1,8 @@
 # 🏛️ Arquitectura y Flujo de Datos
 
-> **Actualizado v2.2.9 (2026-12-18):** `snort-notify.ps1` fail-closed vía Tor, failsafe con sonda UDP real tolerante (6,5 s + reintentos), 55 reglas Snort, mutex watchdog/`Snort_Health` y defensa en profundidad con verificación SHA-256 en el instalador. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Arquitectura-y-Flujo-de-Datos) · [English](Arquitectura-y-Flujo-de-Datos-en) · [Français](Arquitectura-y-Flujo-de-Datos-fr) · [Deutsch](Arquitectura-y-Flujo-de-Datos-de) · [Português](Arquitectura-y-Flujo-de-Datos-pt) · [Italiano](Arquitectura-y-Flujo-de-Datos-it) · [Polski](Arquitectura-y-Flujo-de-Datos-pl) · [Русский](Arquitectura-y-Flujo-de-Datos-ru) · [中文](Arquitectura-y-Flujo-de-Datos-zh) · [العربية](Arquitectura-y-Flujo-de-Datos-ar) · [Ελληνικά](Arquitectura-y-Flujo-de-Datos-el) · [Svenska](Arquitectura-y-Flujo-de-Datos-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** `snort-notify.ps1` fail-closed vía Tor, failsafe con sonda UDP real tolerante (6,5 s + reintentos), 55 reglas Snort, mutex watchdog/`Snort_Health` y defensa en profundidad con verificación SHA-256 en el instalador. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Esta sección desglosa minuciosamente el ciclo de vida de una consulta DNS y cómo los paquetes de red atraviesan cada una de las capas defensivas de la fortaleza.
@@ -95,4 +97,4 @@ sequenceDiagram
 * **Anti-bypass WFP / Firewall:** Bloqueo explícito de DoT (`853/TCP`), DoQ (`853/UDP`), mDNS (`5353`) e IPs públicas DoH (`443`), coordinado con Linux `nftables-fortress.sh`.
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

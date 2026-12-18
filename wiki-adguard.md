@@ -1,6 +1,8 @@
 # 🛡️ Manual Maestro de la Fortaleza DNS: AdGuard Home + Tor + Anti-DPI + Centinela AI
 
-> **Actualizado v2.2.9 (2026-12-18):** instalador verificado SHA-256/Authenticode, `INSTALAR-TODO.cmd`, `snort-notify.ps1` fail-closed vía Tor, failsafe tolerante con sonda UDP real, 55 reglas Snort + `GESTOR_SNORT.cmd`, secretos sin CLI y 12 idiomas. · [Idiomas](Idiomas) · [Guía de instalación](Guia-de-Instalacion)
+[Español](wiki-adguard) · [English](wiki-adguard-en) · [Français](wiki-adguard-fr) · [Deutsch](wiki-adguard-de) · [Português](wiki-adguard-pt) · [Italiano](wiki-adguard-it) · [Polski](wiki-adguard-pl) · [Русский](wiki-adguard-ru) · [中文](wiki-adguard-zh) · [العربية](wiki-adguard-ar) · [Ελληνικά](wiki-adguard-el) · [Svenska](wiki-adguard-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** instalador verificado SHA-256/Authenticode, `INSTALAR-TODO.cmd`, `snort-notify.ps1` fail-closed vía Tor, failsafe tolerante con sonda UDP real, 55 reglas Snort + `GESTOR_SNORT.cmd`, secretos sin CLI y 12 idiomas. · [Idiomas](Idiomas) · [Guía de instalación](Guia-de-Instalacion)
 
 
 > **Guía Técnica de Referencia y Operación de Alta Seguridad**  

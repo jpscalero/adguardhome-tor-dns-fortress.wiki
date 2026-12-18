@@ -1,6 +1,8 @@
 # 🏫 Redes Universitarias, VPN y Cortes de Conexión a Internet
 
-> **Actualizado v2.2.9 (2026-12-18):** el failsafe DNS ya no entra en emergencia por un circuito Tor lento: sonda UDP real con 6,5 s de timeout, varias rondas (`ProbeAttempts`/`ProbeDelaySeconds`) y ronda extra si el servicio está Running con SOCKS 9050 abierto. Restauración explícita con `scripts\failsafe-dns.ps1 -Restore`. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Redes-Universitarias-VPN-y-Cortes-de-Red) · [English](Redes-Universitarias-VPN-y-Cortes-de-Red-en) · [Français](Redes-Universitarias-VPN-y-Cortes-de-Red-fr) · [Deutsch](Redes-Universitarias-VPN-y-Cortes-de-Red-de) · [Português](Redes-Universitarias-VPN-y-Cortes-de-Red-pt) · [Italiano](Redes-Universitarias-VPN-y-Cortes-de-Red-it) · [Polski](Redes-Universitarias-VPN-y-Cortes-de-Red-pl) · [Русский](Redes-Universitarias-VPN-y-Cortes-de-Red-ru) · [中文](Redes-Universitarias-VPN-y-Cortes-de-Red-zh) · [العربية](Redes-Universitarias-VPN-y-Cortes-de-Red-ar) · [Ελληνικά](Redes-Universitarias-VPN-y-Cortes-de-Red-el) · [Svenska](Redes-Universitarias-VPN-y-Cortes-de-Red-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** el failsafe DNS ya no entra en emergencia por un circuito Tor lento: sonda UDP real con 6,5 s de timeout, varias rondas (`ProbeAttempts`/`ProbeDelaySeconds`) y ronda extra si el servicio está Running con SOCKS 9050 abierto. Restauración explícita con `scripts\failsafe-dns.ps1 -Restore`. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 > **Análisis técnico capa por capa de por qué puede cortarse Internet en una universidad, centro de trabajo o red pública —tanto usando solo el DNS de The Fortress como combinándolo con una VPN— junto con todos los demás escenarios posibles de caída y cómo solucionarlos.**
@@ -160,4 +162,4 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 Consulta también el detalle completo en [docs/TROUBLESHOOTING.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.md).
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

@@ -1,6 +1,8 @@
 # 🚨 Runbook de Operaciones y Disaster Recovery (DR)
 
-> **Actualizado v2.2.9 (2026-12-18):** `snort-notify` fail-closed (revisar `[WARN]` en `C:\Snort\log\notify\snort-notify.log`), failsafe tolerante (`scripts\failsafe-dns.ps1 -DryRun -Trace`, `-Restore`), `verify_snort.ps1`, `GESTOR_SNORT.cmd` (12 opciones), `integrity-check.ps1 -Create/-Verify` y respaldos externos antes de tocar `C:\AdGuardHome` o `C:\Snort`. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Runbook-de-Operaciones-y-Disaster-Recovery) · [English](Runbook-de-Operaciones-y-Disaster-Recovery-en) · [Français](Runbook-de-Operaciones-y-Disaster-Recovery-fr) · [Deutsch](Runbook-de-Operaciones-y-Disaster-Recovery-de) · [Português](Runbook-de-Operaciones-y-Disaster-Recovery-pt) · [Italiano](Runbook-de-Operaciones-y-Disaster-Recovery-it) · [Polski](Runbook-de-Operaciones-y-Disaster-Recovery-pl) · [Русский](Runbook-de-Operaciones-y-Disaster-Recovery-ru) · [中文](Runbook-de-Operaciones-y-Disaster-Recovery-zh) · [العربية](Runbook-de-Operaciones-y-Disaster-Recovery-ar) · [Ελληνικά](Runbook-de-Operaciones-y-Disaster-Recovery-el) · [Svenska](Runbook-de-Operaciones-y-Disaster-Recovery-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** `snort-notify` fail-closed (revisar `[WARN]` en `C:\Snort\log\notify\snort-notify.log`), failsafe tolerante (`scripts\failsafe-dns.ps1 -DryRun -Trace`, `-Restore`), `verify_snort.ps1`, `GESTOR_SNORT.cmd` (12 opciones), `integrity-check.ps1 -Create/-Verify` y respaldos externos antes de tocar `C:\AdGuardHome` o `C:\Snort`. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Este documento describe los procedimientos operativos estándar (SOP) para el mantenimiento diario, rotación criptográfica, actualización de binarios y recuperación ante desastres de la fortaleza.
@@ -179,4 +181,4 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 Para validar desde fuera de las suites internas que todo bloquea, anonimiza, detecta en `alert.ids` y autorrecupera ante fallos reales, consulta las 8 pruebas empíricas y destructivas en **[Verificacion-Cero-Confianza-y-Auditorias](Verificacion-Cero-Confianza-y-Auditorias)**.
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

@@ -1,8 +1,8 @@
 # 🚀 Guía de Instalación Rápida (1-Click)
 
-[Español](Home) · [English](Home-en) · [Français](Home-fr) · [Deutsch](Home-de) · [Português](Home-pt) · [Italiano](Home-it) · [Polski](Home-pl) · [Русский](Home-ru) · [中文](Home-zh) · [العربية](Home-ar) · [Ελληνικά](Home-el) · [Svenska](Home-sv)
+[Español](Guia-de-Instalacion) · [English](Guia-de-Instalacion-en) · [Français](Guia-de-Instalacion-fr) · [Deutsch](Guia-de-Instalacion-de) · [Português](Guia-de-Instalacion-pt) · [Italiano](Guia-de-Instalacion-it) · [Polski](Guia-de-Instalacion-pl) · [Русский](Guia-de-Instalacion-ru) · [中文](Guia-de-Instalacion-zh) · [العربية](Guia-de-Instalacion-ar) · [Ελληνικά](Guia-de-Instalacion-el) · [Svenska](Guia-de-Instalacion-sv)
 
-> Actualizado para **v2.2.9** · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> Actualizado para **v2.2.10** · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 Esta guía describe el procedimiento para desplegar la fortaleza DNS en una estación Windows 11 o Windows 10 desde cero.
 
@@ -23,10 +23,10 @@ Esta guía describe el procedimiento para desplegar la fortaleza DNS en una esta
 
 ## ⚡ Instalación Automatizada
 
-### Opción A — Instalación en un paso (Equipos Nuevos, recomendada v2.2.9)
+### Opción A — Instalación en un paso (Equipos Nuevos, recomendada v2.2.10)
 Haz doble clic en **`INSTALAR-TODO.cmd`** en la raíz del repositorio: eleva privilegios, descarga **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.0.4** y **GoodbyeDPI 0.2.2** con **SHA-256 fijado y Authenticode** verificado (aborta con código 1 si no coinciden), completa el asistente de AdGuard Home por API sin abrir el navegador y sin pasar contraseñas por la línea de comandos (fichero efímero con ACL `SYSTEM`/`Administradores`), aplica la fortaleza y comprueba el resultado. Snort es opcional y se pregunta al final.
 
-> **Novedades de seguridad v2.2.9:** `PANEL-CREDENCIALES.txt` y `config\.env` nacen con ACL restringida; `failsafe-dns.ps1` usa sonda UDP real con 6,5 s de timeout y reintentos; `snort-notify.ps1` es fail-closed vía Tor; el manifiesto SHA-256 se regenera al final. La vía manual con `INSTALAR.cmd` sigue disponible como Opción B.
+> **Novedades de seguridad v2.2.10:** `asistente-adguard.ps1` escribe la contraseña real (`$panelSecret`) en `PANEL-CREDENCIALES.txt` con ACL blindada y limpia la variable de memoria; `snort-notify.ps1` crea el `.curlcfg` vacío, valida la ACL con SIDs reales y `$LASTEXITCODE` y solo entonces escribe credenciales; hashes SHA-256 idénticos repo↔`C:\Snort` (CRLF) y `VER_SNORT.exe` sin firma retirado; `failsafe-dns.ps1` usa sonda UDP real con 6,5 s de timeout y reintentos; `test_fortress.ps1` admite `-Pause`; el manifiesto SHA-256 se regenera al final. La vía manual con `INSTALAR.cmd` sigue disponible como Opción B.
 
 ### Opción B — PowerShell avanzado (instalación manual)
 1. Abre **PowerShell como Administrador** (clic derecho en el menú Inicio > *Terminal (Administrador)* o *Windows PowerShell (Administrador)*).

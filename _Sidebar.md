@@ -27,4 +27,4 @@
 ---
 * 📂 [Repositorio GitHub](https://github.com/jpscalero/adguardhome-tor-dns-fortress)
 * 🧪 [Suite de Tests (`test_fortress.ps1`)](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/scripts/test_fortress.ps1)
-* 🏷️ **Versión documentada: v2.2.9**
+* 🏷️ **Versión documentada: v2.2.10**

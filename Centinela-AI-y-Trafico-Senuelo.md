@@ -1,6 +1,8 @@
 # 🤖 Centinela AI y Motor de Tráfico Señuelo
 
-> **Actualizado v2.2.9 (2026-12-18):** gestión de secretos endurecida (sin contraseñas/tokens en la línea de comandos, ficheros efímeros con ACL exclusiva, `.env` protegido) y transparencia de `AI_MODE=off` cuando no hay Gemini/Ollama configurado. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Centinela-AI-y-Trafico-Senuelo) · [English](Centinela-AI-y-Trafico-Senuelo-en) · [Français](Centinela-AI-y-Trafico-Senuelo-fr) · [Deutsch](Centinela-AI-y-Trafico-Senuelo-de) · [Português](Centinela-AI-y-Trafico-Senuelo-pt) · [Italiano](Centinela-AI-y-Trafico-Senuelo-it) · [Polski](Centinela-AI-y-Trafico-Senuelo-pl) · [Русский](Centinela-AI-y-Trafico-Senuelo-ru) · [中文](Centinela-AI-y-Trafico-Senuelo-zh) · [العربية](Centinela-AI-y-Trafico-Senuelo-ar) · [Ελληνικά](Centinela-AI-y-Trafico-Senuelo-el) · [Svenska](Centinela-AI-y-Trafico-Senuelo-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** gestión de secretos endurecida (sin contraseñas/tokens en la línea de comandos, ficheros efímeros con ACL exclusiva, `.env` protegido) y transparencia de `AI_MODE=off` cuando no hay Gemini/Ollama configurado. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 La fortaleza incorpora dos módulos autónomos diseñados para proporcionar defensa activa inteligente mediante Inteligencia Artificial y ofuscación estadística de navegación.
@@ -61,4 +63,4 @@ Ambos módulos son supervisados continuamente por el **Watchdog de Autorreparaci
 * Elimina automáticamente cualquier instancia duplicada para optimizar los recursos del sistema.
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

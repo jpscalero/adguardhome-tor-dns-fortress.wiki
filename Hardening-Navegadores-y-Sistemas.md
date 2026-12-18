@@ -1,6 +1,8 @@
 # 🌐 Hardening Avanzado de Navegadores y Sistema Operativo
 
-> **Actualizado v2.2.9 (2026-12-18):** el hardening de red del host está verificado: `EnableMulticast=0` (LLMNR), `AutoDetect=0`/WPAD y `NetbiosOptions=2` en adaptadores activos; las alertas Snort `1000060`–`1000062`/`1000070` provienen de sondas sintéticas de `verify_snort.ps1` y de mDNS de otros equipos de la LAN, se muestran sin ocultarse y tienen filtro `threshold.conf` (300 s/120 s). · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Hardening-Navegadores-y-Sistemas) · [English](Hardening-Navegadores-y-Sistemas-en) · [Français](Hardening-Navegadores-y-Sistemas-fr) · [Deutsch](Hardening-Navegadores-y-Sistemas-de) · [Português](Hardening-Navegadores-y-Sistemas-pt) · [Italiano](Hardening-Navegadores-y-Sistemas-it) · [Polski](Hardening-Navegadores-y-Sistemas-pl) · [Русский](Hardening-Navegadores-y-Sistemas-ru) · [中文](Hardening-Navegadores-y-Sistemas-zh) · [العربية](Hardening-Navegadores-y-Sistemas-ar) · [Ελληνικά](Hardening-Navegadores-y-Sistemas-el) · [Svenska](Hardening-Navegadores-y-Sistemas-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** el hardening de red del host está verificado: `EnableMulticast=0` (LLMNR), `AutoDetect=0`/WPAD y `NetbiosOptions=2` en adaptadores activos; las alertas Snort `1000060`–`1000062`/`1000070` provienen de sondas sintéticas de `verify_snort.ps1` y de mDNS de otros equipos de la LAN, se muestran sin ocultarse y tienen filtro `threshold.conf` (300 s/120 s). · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Para que una arquitectura DNS como **AdGuard Home + Tor** alcance su máximo potencial de privacidad y seguridad, es imprescindible que los clientes locales (el sistema operativo y los navegadores web) estén debidamente configurados para evitar canales secundarios de fuga (*side-channel leaks*).
@@ -105,4 +107,4 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\harden-browser-doh.ps1
 ```
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

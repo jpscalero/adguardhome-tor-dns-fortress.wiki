@@ -1,8 +1,8 @@
 # 🌍 Idiomas de la Wiki / Wiki Languages (12)
 
-[English](Home-en) · [Español](Home) · [Français](Home-fr) · [Deutsch](Home-de) · [Português](Home-pt) · [Italiano](Home-it) · [Polski](Home-pl) · [Русский](Home-ru) · [中文](Home-zh) · [العربية](Home-ar) · [Ελληνικά](Home-el) · [Svenska](Home-sv)
+[Español](Idiomas) · [English](Idiomas-en) · [Français](Idiomas-fr) · [Deutsch](Idiomas-de) · [Português](Idiomas-pt) · [Italiano](Idiomas-it) · [Polski](Idiomas-pl) · [Русский](Idiomas-ru) · [中文](Idiomas-zh) · [العربية](Idiomas-ar) · [Ελληνικά](Idiomas-el) · [Svenska](Idiomas-sv)
 
-La documentación del repositorio está completa en **12 idiomas** (21 familias documentales, barra selectora en cada documento): `es`, `en`, `fr`, `zh`, `ru`, `pt`, `pl`, `it`, `ar`, `el`, `sv`, `de`. La Wiki mantiene las páginas técnicas principales en español y una portada por idioma con enlaces directos a los documentos traducidos del repositorio.
+La documentación del repositorio está completa en **12 idiomas** (21 familias documentales, barra selectora en cada documento): `es`, `en`, `fr`, `zh`, `ru`, `pt`, `pl`, `it`, `ar`, `el`, `sv`, `de`. La Wiki está traducida íntegramente en los **12 idiomas**: la portada y las 14 páginas técnicas tienen variante por idioma (`-en`, `-fr`, `-de`, `-pt`, `-it`, `-pl`, `-ru`, `-zh`, `-ar`, `-el`, `-sv`), con barra selectora y enlaces cruzados sin roturas.
 
 | Idioma | Portada Wiki | Documentos traducidos en el repositorio |
 | :--- | :--- | :--- |
@@ -19,4 +19,4 @@ La documentación del repositorio está completa en **12 idiomas** (21 familias 
 | Ελληνικά | [Home-el](Home-el) | [README](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/README.el.md) · [Instalación](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/INSTALACION-FACIL.el.md) · [Troubleshooting](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.el.md) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.el.md) |
 | Svenska | [Home-sv](Home-sv) | [README](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/README.sv.md) · [Instalación](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/INSTALACION-FACIL.sv.md) · [Troubleshooting](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.sv.md) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.sv.md) |
 
-> Verificación automática: `python tools/check-i18n.py` (21/21 familias con 12 idiomas) y `python tools/check-links.py` (0 enlaces rotos).
+> Verificación automática: `python tools/check-i18n.py` (21/21 familias con 12 idiomas completos, sin stubs y con paridad ≥80 % de secciones), `python tools/check-links.py` (0 enlaces rotos), Mermaid y markdownlint en verde.

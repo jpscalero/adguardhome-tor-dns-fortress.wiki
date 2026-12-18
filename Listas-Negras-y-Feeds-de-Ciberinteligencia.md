@@ -1,6 +1,8 @@
 # 🎯 Listas Negras y Feeds de Ciberinteligencia
 
-> **Actualizado v2.2.9 (2026-12-18):** documentación actualizada a v2.2.9 y cobertura en 12 idiomas; las reglas Snort ampliadas (55) refuerzan la detección de descargas y C2. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Listas-Negras-y-Feeds-de-Ciberinteligencia) · [English](Listas-Negras-y-Feeds-de-Ciberinteligencia-en) · [Français](Listas-Negras-y-Feeds-de-Ciberinteligencia-fr) · [Deutsch](Listas-Negras-y-Feeds-de-Ciberinteligencia-de) · [Português](Listas-Negras-y-Feeds-de-Ciberinteligencia-pt) · [Italiano](Listas-Negras-y-Feeds-de-Ciberinteligencia-it) · [Polski](Listas-Negras-y-Feeds-de-Ciberinteligencia-pl) · [Русский](Listas-Negras-y-Feeds-de-Ciberinteligencia-ru) · [中文](Listas-Negras-y-Feeds-de-Ciberinteligencia-zh) · [العربية](Listas-Negras-y-Feeds-de-Ciberinteligencia-ar) · [Ελληνικά](Listas-Negras-y-Feeds-de-Ciberinteligencia-el) · [Svenska](Listas-Negras-y-Feeds-de-Ciberinteligencia-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** documentación actualizada a v2.2.10 y cobertura en 12 idiomas; las reglas Snort ampliadas (55) refuerzan la detección de descargas y C2. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 La fortaleza incluye una selección curada de filtros de bloqueo que combinan protección contra publicidad intrusiva, rastreadores biométricos/telemetría y, fundamentalmente, **feeds de inteligencia de amenazas activas** (malware, phishing, botnets C2).
@@ -88,4 +90,4 @@ Para entornos corporativos o de alta seguridad, es posible suscribir AdGuard Hom
 4. Introduce el nombre y la URL del feed. AdGuard Home descargará y compilará la lista automáticamente en la memoria RAM, actualizándola en intervalos programados.
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

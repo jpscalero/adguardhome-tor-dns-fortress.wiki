@@ -2,7 +2,7 @@
 
 [Español](Home) · [English](Home-en) · [Français](Home-fr) · [Deutsch](Home-de) · [Português](Home-pt) · [Italiano](Home-it) · [Polski](Home-pl) · [Русский](Home-ru) · [中文](Home-zh) · [العربية](Home-ar) · [Ελληνικά](Home-el) · [Svenska](Home-sv)
 
-> **Versión documentada: v2.2.9 (2026-12-18)** · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md) · [Guía de instalación](Guia-de-Instalacion)
+> **Versión documentada: v2.2.10 (2026-12-18)** · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md) · [Guía de instalación](Guia-de-Instalacion)
 
 Bienvenido a la documentación oficial y completa del proyecto **`adguardhome-tor-dns-fortress`**, una arquitectura de máxima privacidad, elusión de censura, mitigación anti-fugas y blindaje perimetral para estaciones de trabajo y redes Windows 11 y 10.
 
@@ -51,7 +51,14 @@ El documento enciclopédico principal que consolida en un solo artículo: filoso
 
 ---
 
-## 🆕 Novedades v2.2.9 (auditoría completa)
+## 🆕 Novedades v2.2.10 (cierre de auditoría)
+
+* **Asistente de credenciales:** `asistente-adguard.ps1` escribe la contraseña real del panel (`$panelSecret`) en `PANEL-CREDENCIALES.txt` tras blindar la ACL, limpia la variable de memoria y verifica `$LASTEXITCODE`.
+* **ACL fail-closed en notificaciones:** `snort-notify.ps1` crea el `.curlcfg` vacío, aplica `icacls` con SIDs válidos (`S-1-5-18`, `S-1-5-32-544`, `S-1-5-19`), comprueba `$LASTEXITCODE` y solo entonces escribe credenciales; si falla devuelve `acl-failed-<código>`.
+* **Paridad y limpieza en `C:\Snort`:** EOL CRLF fijado en `.gitattributes`, hashes SHA-256 idénticos en los 9 ficheros compartidos, `VER_SNORT.exe` (visor sin firma) retirado y respaldado, y `AdGuardHome.exe` v1.0.2 firmado documentado frente al pin v1.0.0.
+* **UX y lint:** `test_fortress.ps1` añade `-Pause` y pausa interactiva; lint/PSSA excluyen `.git`, `node_modules` y `dist`; `tools/check-i18n.py` bloquea stubs, exige paridad ≥80 % de secciones y versión actual; traducción completa en 12 idiomas del repositorio y de la Wiki.
+
+### v2.2.9 — base heredada (auditoría anterior)
 
 * **Privacidad fail-closed:** `snort-notify.ps1` no hace fallback silencioso a `https-direct` con Tor activo; solo con `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1`. Reintento acotado, credencial SOCKS rotativa, backoff de 60 s y `[WARN]` siempre registrado.
 * **Instalador verificado:** `descargar-componentes.ps1` fija versión y SHA-256 (AdGuard Home v1.0.0, Tor 16.0.4, GoodbyeDPI 0.2.2) y valida Authenticode de `AdGuardHome.exe`; aborta con código 1 si algo no coincide.

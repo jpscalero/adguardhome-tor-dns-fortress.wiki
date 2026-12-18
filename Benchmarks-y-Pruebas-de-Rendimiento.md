@@ -1,6 +1,8 @@
 # ⚡ Benchmarks y Pruebas de Rendimiento
 
-> **Actualizado v2.2.9 (2026-12-18):** suite unitaria de 32 pruebas sin red (`npm test`) y suite en vivo de 28 comprobaciones (`test_fortress.ps1`); `snort-notify.ps1` acota cada intento Tor a 8 s y aplica backoff de 60 s. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Benchmarks-y-Pruebas-de-Rendimiento) · [English](Benchmarks-y-Pruebas-de-Rendimiento-en) · [Français](Benchmarks-y-Pruebas-de-Rendimiento-fr) · [Deutsch](Benchmarks-y-Pruebas-de-Rendimiento-de) · [Português](Benchmarks-y-Pruebas-de-Rendimiento-pt) · [Italiano](Benchmarks-y-Pruebas-de-Rendimiento-it) · [Polski](Benchmarks-y-Pruebas-de-Rendimiento-pl) · [Русский](Benchmarks-y-Pruebas-de-Rendimiento-ru) · [中文](Benchmarks-y-Pruebas-de-Rendimiento-zh) · [العربية](Benchmarks-y-Pruebas-de-Rendimiento-ar) · [Ελληνικά](Benchmarks-y-Pruebas-de-Rendimiento-el) · [Svenska](Benchmarks-y-Pruebas-de-Rendimiento-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** suite unitaria de 32 pruebas sin red (`npm test`) y suite en vivo de 28 comprobaciones (`test_fortress.ps1`); `snort-notify.ps1` acota cada intento Tor a 8 s y aplica backoff de 60 s. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 A menudo se asume erróneamente que enrutar DNS a través de la red Tor degrada la experiencia de navegación web. Este documento expone las métricas reales de rendimiento, el consumo de recursos de hardware y la técnica de **Caché Optimista Asíncrona** que permite obtener respuestas en **0 ms**.
@@ -124,4 +126,4 @@ Write-Host "🚀 Latencia Media en Caché RAM: $avgCache ms" -ForegroundColor Gr
 ```
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

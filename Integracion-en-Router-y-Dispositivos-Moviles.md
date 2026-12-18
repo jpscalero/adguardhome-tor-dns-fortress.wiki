@@ -1,6 +1,8 @@
 # 📡 Integración en Router y Dispositivos Móviles (Toda la Red)
 
-> **Actualizado v2.2.9 (2026-12-18):** documentación alineada con v2.2.9 (instalador verificado, 12 idiomas y guía de solución de problemas actualizada). · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+[Español](Integracion-en-Router-y-Dispositivos-Moviles) · [English](Integracion-en-Router-y-Dispositivos-Moviles-en) · [Français](Integracion-en-Router-y-Dispositivos-Moviles-fr) · [Deutsch](Integracion-en-Router-y-Dispositivos-Moviles-de) · [Português](Integracion-en-Router-y-Dispositivos-Moviles-pt) · [Italiano](Integracion-en-Router-y-Dispositivos-Moviles-it) · [Polski](Integracion-en-Router-y-Dispositivos-Moviles-pl) · [Русский](Integracion-en-Router-y-Dispositivos-Moviles-ru) · [中文](Integracion-en-Router-y-Dispositivos-Moviles-zh) · [العربية](Integracion-en-Router-y-Dispositivos-Moviles-ar) · [Ελληνικά](Integracion-en-Router-y-Dispositivos-Moviles-el) · [Svenska](Integracion-en-Router-y-Dispositivos-Moviles-sv)
+
+> **Actualizado v2.2.10 (2026-12-18):** documentación alineada con v2.2.10 (instalador verificado, 12 idiomas y guía de solución de problemas actualizada). · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Aunque la fortaleza esté instalada en tu equipo principal Windows 11 (`192.168.1.50`), puedes extender su protección perimetral, túnel Tor y Centinela AI a **todos los dispositivos de tu hogar o pequeña oficina** (smartphones Android/iOS, televisores inteligentes, consolas de videojuegos y dispositivos IoT).
@@ -84,4 +86,4 @@ flowchart LR
 4. **Resultado:** Todo tu tráfico DNS móvil fuera de casa viajará cifrado hasta tu PC y saldrá por la red Tor a través de AdGuard Home.
 
 ---
-*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
+*Documentación actualizada a v2.2.10; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
