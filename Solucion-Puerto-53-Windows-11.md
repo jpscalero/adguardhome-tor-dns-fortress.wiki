@@ -1,5 +1,8 @@
 # 🛠️ Solución Definitiva al Conflicto del Puerto 53 en Windows 11
 
+> **Actualizado v2.2.9 (2026-12-18):** documentación alineada con v2.2.9; el failsafe con sonda UDP real y la verificación de integridad refuerzan la recuperación del puerto 53 sin tocar `ServiceDll`. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 Este artículo documenta el procedimiento técnico de bajo nivel para resolver la colisión entre el servicio `SharedAccess` (ICS / Hyper-V) y los servidores DNS locales como **AdGuard Home**.
 
 ---
@@ -82,3 +85,6 @@ LocalAddress LocalPort OwningProcess Proceso
 ::1                 53          3628 AdGuardHome
 ```
 El puerto `53` queda 100% liberado y en control exclusivo de AdGuard Home.
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

@@ -1,5 +1,8 @@
 # ⚡ Benchmarks y Pruebas de Rendimiento
 
+> **Actualizado v2.2.9 (2026-12-18):** suite unitaria de 32 pruebas sin red (`npm test`) y suite en vivo de 28 comprobaciones (`test_fortress.ps1`); `snort-notify.ps1` acota cada intento Tor a 8 s y aplica backoff de 60 s. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 A menudo se asume erróneamente que enrutar DNS a través de la red Tor degrada la experiencia de navegación web. Este documento expone las métricas reales de rendimiento, el consumo de recursos de hardware y la técnica de **Caché Optimista Asíncrona** que permite obtener respuestas en **0 ms**.
 
 ---
@@ -119,3 +122,6 @@ $results | Format-Table -AutoSize
 $avgCache = ($results | Measure-Object -Property "Caché RAM (ms)" -Average).Average
 Write-Host "🚀 Latencia Media en Caché RAM: $avgCache ms" -ForegroundColor Green
 ```
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

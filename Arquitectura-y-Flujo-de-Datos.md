@@ -1,5 +1,8 @@
 # 🏛️ Arquitectura y Flujo de Datos
 
+> **Actualizado v2.2.9 (2026-12-18):** `snort-notify.ps1` fail-closed vía Tor, failsafe con sonda UDP real tolerante (6,5 s + reintentos), 55 reglas Snort, mutex watchdog/`Snort_Health` y defensa en profundidad con verificación SHA-256 en el instalador. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 Esta sección desglosa minuciosamente el ciclo de vida de una consulta DNS y cómo los paquetes de red atraviesan cada una de las capas defensivas de la fortaleza.
 
 ---
@@ -83,10 +86,13 @@ sequenceDiagram
 
 ### 5. Capa Pasiva IDS y Push Seguro (`Snort 2.9.x Win64`)
 * Servicio NSSM `SnortIDS` en modo pasivo sobre el adaptador LAN físico mediante **Npcap** (`checksum_mode: none`), conviviendo con `WinDivert64.sys` sin interferir en el puerto `53`.
-* Evalúa **27 reglas locales** (`config/local.rules`, `SID 1000001`–`1000081`: dominios monitorizados, pings ICMP LAN, escaneos Nmap, SSH `:22`, RDP `:3389`, fugas DNS `:53` / DoT `:853`, mDNS/LLMNR/NBT-NS y ataques WPAD).
+* Evalúa **55 reglas locales** (`config/local.rules`, `SID 1000001`–`1000112`: dominios monitorizados, pings ICMP LAN, escaneos Nmap, SSH `:22`, RDP `:3389`, fugas DNS `:53` / DoT `:853`, mDNS/LLMNR/NBT-NS y ataques WPAD).
 * `scripts/snort-notify.ps1` vigila `C:\Snort\log\alert.ids` bajo cuenta `SERVICIO LOCAL` (`S-1-5-19`), cifra la URL/topic `ntfy` de alta entropía con **DPAPI (`LocalMachine`)**, sanitiza IPs internas y despacha notificaciones rate-limited vía Tor SOCKS5.
 
 ### 6. Capa Anti-Tampering, Watchdog y Analizador (`v2.2.x`)
 * **Secretos DPAPI y manifiesto:** `protect-env-secrets.ps1` cifra las claves sensibles de `config/.env`; `integrity-check.ps1` verifica hashes SHA-256 y firmas Authenticode.
 * **Supervisión multinivel:** `watchdog.ps1`, `watchdog-guard.ps1` y `fortress-analyzer.ps1` (ciclo de 1 minuto con rotación automática y comprobación de `SnortIDS` + `alert.ids`).
 * **Anti-bypass WFP / Firewall:** Bloqueo explícito de DoT (`853/TCP`), DoQ (`853/UDP`), mDNS (`5353`) e IPs públicas DoH (`443`), coordinado con Linux `nftables-fortress.sh`.
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

@@ -1,5 +1,8 @@
 # 🚨 Runbook de Operaciones y Disaster Recovery (DR)
 
+> **Actualizado v2.2.9 (2026-12-18):** `snort-notify` fail-closed (revisar `[WARN]` en `C:\Snort\log\notify\snort-notify.log`), failsafe tolerante (`scripts\failsafe-dns.ps1 -DryRun -Trace`, `-Restore`), `verify_snort.ps1`, `GESTOR_SNORT.cmd` (12 opciones), `integrity-check.ps1 -Create/-Verify` y respaldos externos antes de tocar `C:\AdGuardHome` o `C:\Snort`. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 Este documento describe los procedimientos operativos estándar (SOP) para el mantenimiento diario, rotación criptográfica, actualización de binarios y recuperación ante desastres de la fortaleza.
 
 ---
@@ -142,7 +145,7 @@ Si el portátil pierde la red en una universidad (*eduroam*, portal cautivo, fir
 # Verificación completa 28/28 de The Fortress + SnortIDS + Npcap + alert.ids + Watcher
 .\COMPROBAR_SNORT.cmd
 
-# Validar sintaxis de C:\Snort\etc\snort.conf y sus 27 reglas locales
+# Validar sintaxis de C:\Snort\etc\snort.conf y sus 55 reglas locales
 C:\Snort\bin\snort.exe -T -c C:\Snort\etc\snort.conf
 ```
 
@@ -174,3 +177,6 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 ## 🔍 5. Verificación Cero Confianza (Comprobar que Nada es Falso)
 
 Para validar desde fuera de las suites internas que todo bloquea, anonimiza, detecta en `alert.ids` y autorrecupera ante fallos reales, consulta las 8 pruebas empíricas y destructivas en **[Verificacion-Cero-Confianza-y-Auditorias](Verificacion-Cero-Confianza-y-Auditorias)**.
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

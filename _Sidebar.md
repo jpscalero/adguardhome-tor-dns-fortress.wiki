@@ -1,6 +1,7 @@
 ### 🛡️ Fortaleza DNS
 * **[Inicio / Portada](Home)**
 * **[Manual Maestro Integral](wiki-adguard)**
+* 🌍 **[Idiomas / Languages (12)](Idiomas)**
 
 ### 🏛️ Arquitectura y Seguridad
 * **[Arquitectura y Flujo de Datos](Arquitectura-y-Flujo-de-Datos)**
@@ -26,3 +27,4 @@
 ---
 * 📂 [Repositorio GitHub](https://github.com/jpscalero/adguardhome-tor-dns-fortress)
 * 🧪 [Suite de Tests (`test_fortress.ps1`)](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/scripts/test_fortress.ps1)
+* 🏷️ **Versión documentada: v2.2.9**

@@ -1,5 +1,8 @@
 # 🛡️ Manual Maestro de la Fortaleza DNS: AdGuard Home + Tor + Anti-DPI + Centinela AI
 
+> **Actualizado v2.2.9 (2026-12-18):** instalador verificado SHA-256/Authenticode, `INSTALAR-TODO.cmd`, `snort-notify.ps1` fail-closed vía Tor, failsafe tolerante con sonda UDP real, 55 reglas Snort + `GESTOR_SNORT.cmd`, secretos sin CLI y 12 idiomas. · [Idiomas](Idiomas) · [Guía de instalación](Guia-de-Instalacion)
+
+
 > **Guía Técnica de Referencia y Operación de Alta Seguridad**  
 > **Proyecto:** `adguardhome-tor-dns-fortress`  
 > **Autor:** [jpscalero](https://github.com/jpscalero)  
@@ -155,7 +158,7 @@ Un proceso supervisor en bucle continuo ejecutado bajo la cuenta `NT AUTHORITY\S
 
 ### 4.7. IDS Pasivo y Alertas Seguras (`Snort 2.9.x Win64 + Npcap`)
 * **Convivencia nativa:** `scripts/setup-snort.ps1` despliega **Snort 2.9.x Win64** en modo pasivo sobre el adaptador físico LAN mediante **Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), coexistiendo sin conflicto con `WinDivert64.sys` (`GoodbyeDPI`) y apartando automáticamente las DLLs WinPcap x86 a `legacy-x86-winpcap-bak\`.
-* **27 reglas locales (`config/local.rules`):** Detectan accesos a dominios monitorizados, pings ICMP en LAN, escaneos Nmap (SYN/FIN/XMAS/NULL/Payload), intentos SSH (`:22`) y RDP (`:3389`), fugas DNS (`:53`) / DoT (`:853`), tráfico `mDNS`/`LLMNR`/`NBT-NS` y ataques `WPAD`.
+* **55 reglas locales (`config/local.rules`):** Detectan accesos a dominios monitorizados, pings ICMP en LAN, escaneos Nmap (SYN/FIN/XMAS/NULL/Payload), intentos SSH (`:22`) y RDP (`:3389`), fugas DNS (`:53`) / DoT (`:853`), tráfico `mDNS`/`LLMNR`/`NBT-NS` y ataques `WPAD`.
 * **Notificaciones `ntfy` DPAPI vía Tor (`scripts/snort-notify.ps1`) y rotación (`scripts/snort-logrotate.ps1`):** Vigila `alert.ids` bajo privilegios mínimos (`S-1-5-19`), cifra la URL/topic con DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`), sanitiza IPs internas y rota los logs comprimidos en `C:\Snort\log\archive\`. Guía completa en [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11).
 
 ---
@@ -214,7 +217,7 @@ cd C:\adguardhome-tor-dns-fortress
 
 ### Paso 2: Ejecutar el Instalador Automatizado
 ```powershell
-# Instalación 1-Click para equipos nuevos: doble clic en INSTALAR.cmd
+# Instalación 1-Click para equipos nuevos: doble clic en INSTALAR-TODO.cmd
 # O mediante PowerShell avanzado (añade -IncludeSnort para desplegar también Snort IDS):
 powershell.exe -ExecutionPolicy Bypass -File scripts\install_fortress.ps1
 ```

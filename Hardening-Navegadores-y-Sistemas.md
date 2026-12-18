@@ -1,5 +1,8 @@
 # 🌐 Hardening Avanzado de Navegadores y Sistema Operativo
 
+> **Actualizado v2.2.9 (2026-12-18):** el hardening de red del host está verificado: `EnableMulticast=0` (LLMNR), `AutoDetect=0`/WPAD y `NetbiosOptions=2` en adaptadores activos; las alertas Snort `1000060`–`1000062`/`1000070` provienen de sondas sintéticas de `verify_snort.ps1` y de mDNS de otros equipos de la LAN, se muestran sin ocultarse y tienen filtro `threshold.conf` (300 s/120 s). · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 Para que una arquitectura DNS como **AdGuard Home + Tor** alcance su máximo potencial de privacidad y seguridad, es imprescindible que los clientes locales (el sistema operativo y los navegadores web) estén debidamente configurados para evitar canales secundarios de fuga (*side-channel leaks*).
 
 ---
@@ -100,3 +103,6 @@ Si prefieres reaplicar únicamente el endurecimiento de protocolos de Windows de
 powershell.exe -ExecutionPolicy Bypass -File scripts\harden-network-protocols.ps1
 powershell.exe -ExecutionPolicy Bypass -File scripts\harden-browser-doh.ps1
 ```
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

@@ -1,5 +1,8 @@
 # 📡 Integración en Router y Dispositivos Móviles (Toda la Red)
 
+> **Actualizado v2.2.9 (2026-12-18):** documentación alineada con v2.2.9 (instalador verificado, 12 idiomas y guía de solución de problemas actualizada). · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 Aunque la fortaleza esté instalada en tu equipo principal Windows 11 (`192.168.1.50`), puedes extender su protección perimetral, túnel Tor y Centinela AI a **todos los dispositivos de tu hogar o pequeña oficina** (smartphones Android/iOS, televisores inteligentes, consolas de videojuegos y dispositivos IoT).
 
 ---
@@ -79,3 +82,6 @@ flowchart LR
 2. Configura AdGuard Home para que escuche en la interfaz virtual de la VPN (añadiendo la IP asignada por Tailscale a `bind_hosts` en `AdGuardHome.yaml`).
 3. En la app móvil de Tailscale, selecciona la máquina de la fortaleza como tu **Global Nameserver** y activa la opción **Override local DNS**.
 4. **Resultado:** Todo tu tráfico DNS móvil fuera de casa viajará cifrado hasta tu PC y saldrá por la red Tor a través de AdGuard Home.
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

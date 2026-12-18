@@ -1,5 +1,8 @@
 # 🤖 Centinela AI y Motor de Tráfico Señuelo
 
+> **Actualizado v2.2.9 (2026-12-18):** gestión de secretos endurecida (sin contraseñas/tokens en la línea de comandos, ficheros efímeros con ACL exclusiva, `.env` protegido) y transparencia de `AI_MODE=off` cuando no hay Gemini/Ollama configurado. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 La fortaleza incorpora dos módulos autónomos diseñados para proporcionar defensa activa inteligente mediante Inteligencia Artificial y ofuscación estadística de navegación.
 
 ---
@@ -56,3 +59,6 @@ Ambos módulos son supervisados continuamente por el **Watchdog de Autorreparaci
 * Comprueba que los procesos `node.exe` correspondientes a `ai_dns_guard.js` y `decoy_dns.js` permanezcan activos.
 * Los relanza de forma invisible en segundo plano si son terminados.
 * Elimina automáticamente cualquier instancia duplicada para optimizar los recursos del sistema.
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

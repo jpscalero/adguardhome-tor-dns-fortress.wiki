@@ -1,5 +1,9 @@
 # 🚀 Guía de Instalación Rápida (1-Click)
 
+[Español](Home) · [English](Home-en) · [Français](Home-fr) · [Deutsch](Home-de) · [Português](Home-pt) · [Italiano](Home-it) · [Polski](Home-pl) · [Русский](Home-ru) · [中文](Home-zh) · [العربية](Home-ar) · [Ελληνικά](Home-el) · [Svenska](Home-sv)
+
+> Actualizado para **v2.2.9** · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
 Esta guía describe el procedimiento para desplegar la fortaleza DNS en una estación Windows 11 o Windows 10 desde cero.
 
 ---
@@ -9,7 +13,7 @@ Esta guía describe el procedimiento para desplegar la fortaleza DNS en una esta
 1. **Sistema Operativo:** Windows 11 o 10 (64 bits).
 2. **PowerShell:** Versión 5.1 (incluida en Windows) o PowerShell 7+.
 3. **Software Base Recomendado:**
-   * **[AdGuard Home](https://github.com/AdguardTeam/AdguardHome/releases):** Extraer en `C:\AdGuardHome` (descargado y verificado automáticamente por `INSTALAR.cmd` si falta).
+   * **[AdGuard Home](https://github.com/AdguardTeam/AdguardHome/releases):** Extraer en `C:\AdGuardHome` (descargado y verificado automáticamente (SHA-256 + Authenticode) por `INSTALAR-TODO.cmd` si falta).
    * **[Tor Expert Bundle](https://www.torproject.org/download/tor/):** Instalar como servicio (`tor.exe --service install`).
    * **[GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI):** Instalar como servicio (`WinDivert64.sys`).
    * **[Node.js](https://nodejs.org/):** Para el puente DoH/Tor (`5336`), Centinela AI y Tráfico Señuelo.
@@ -19,10 +23,12 @@ Esta guía describe el procedimiento para desplegar la fortaleza DNS en una esta
 
 ## ⚡ Instalación Automatizada
 
-### Opción A — Lanzador GUI 1-Click (Equipos Nuevos)
-Haz doble clic en **`INSTALAR.cmd`** en la raíz del repositorio: eleva privilegios, descarga los binarios base verificando sus hashes SHA-256, crea credenciales y despliega la fortaleza completa.
+### Opción A — Instalación en un paso (Equipos Nuevos, recomendada v2.2.9)
+Haz doble clic en **`INSTALAR-TODO.cmd`** en la raíz del repositorio: eleva privilegios, descarga **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.0.4** y **GoodbyeDPI 0.2.2** con **SHA-256 fijado y Authenticode** verificado (aborta con código 1 si no coinciden), completa el asistente de AdGuard Home por API sin abrir el navegador y sin pasar contraseñas por la línea de comandos (fichero efímero con ACL `SYSTEM`/`Administradores`), aplica la fortaleza y comprueba el resultado. Snort es opcional y se pregunta al final.
 
-### Opción B — PowerShell Avanzado
+> **Novedades de seguridad v2.2.9:** `PANEL-CREDENCIALES.txt` y `config\.env` nacen con ACL restringida; `failsafe-dns.ps1` usa sonda UDP real con 6,5 s de timeout y reintentos; `snort-notify.ps1` es fail-closed vía Tor; el manifiesto SHA-256 se regenera al final. La vía manual con `INSTALAR.cmd` sigue disponible como Opción B.
+
+### Opción B — PowerShell avanzado (instalación manual)
 1. Abre **PowerShell como Administrador** (clic derecho en el menú Inicio > *Terminal (Administrador)* o *Windows PowerShell (Administrador)*).
 2. Clona el repositorio oficial:
    ```powershell
@@ -42,7 +48,7 @@ El script se encargará automáticamente de:
 * Crear las tareas programadas (`Watchdog`, `Analyzer`, `Watchdog_Guard`, `Failsafe`, rotación opt-in) y opcionalmente integrar **Snort IDS** (`scripts\setup-snort.ps1`).
 * Lanzar la suite de diagnóstico `test_fortress.ps1` (**28 comprobaciones**).
 
-### Opción C — Añadir o Actualizar Snort 2.9.x IDS Independientemente
+### Opción C — Añadir o actualizar Snort 2.9.x IDS (55 reglas) de forma independiente
 Si The Fortress ya está instalado y deseas sumar la capa pasiva de Snort:
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1 -DryRun
@@ -57,7 +63,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-* **Snort 2.9.x IDS + Fortaleza en 1 clic:** Doble clic en **`COMPROBAR_SNORT.cmd`** o ejecuta:
+* **Snort 2.9.x IDS + Fortaleza en 1 clic:** Doble clic en **`COMPROBAR_SNORT.cmd`** (o `GESTOR_SNORT.cmd` para las 12 opciones de gestión) o ejecuta:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

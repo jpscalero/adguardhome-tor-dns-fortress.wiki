@@ -1,5 +1,8 @@
 # 🔒 Criptografía DNSSEC y Seguridad Criptográfica
 
+> **Actualizado v2.2.9 (2026-12-18):** verificación criptográfica del instalador (SHA-256 fijado y Authenticode de `AdGuardHome.exe`), manifiesto de integridad SHA-256 de 49 ficheros en `C:\AdGuardHome` y generación DPAPI del topic ntfy. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 En la arquitectura de la fortaleza, el cifrado del canal de transporte (DoH sobre Tor) resuelve la **confidencialidad** y el **anonimato**, pero no la **autenticidad** del dato en su origen. 
 
 Para garantizar que nadie pueda adulterar la respuesta DNS, el sistema implementa **DNSSEC (Domain Name System Security Extensions)** y un módulo de detección de **Bogus NXDOMAIN**.
@@ -82,3 +85,6 @@ dns:
 | **DNS-over-TLS (DoT 853)** | ✅ TLS | ⚠️ Solo si hay DNSSEC | ❌ No (IP expuesta al servidor) | ⚠️ Pobre (puerto 853 fácilmente bloqueable) |
 | **DNS-over-HTTPS (DoH 443)**| ✅ TLS | ⚠️ Solo si hay DNSSEC | ❌ No (IP expuesta al servidor) | 🟡 Media (mezclado con tráfico web 443) |
 | **Fortaleza (DoH + Tor + DNSSEC + GDPI)** | ✅ TLS + Tor | ✅ **Criptografía DNSSEC** | ✅ **100% Anónimo (IP de Nodo de Salida Tor)** | ✅ **Máxima (WinDivert fragmentación TCP)** |
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*

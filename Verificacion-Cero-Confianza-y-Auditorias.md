@@ -1,5 +1,8 @@
 # 🔍 Comprobación Cero Confianza: Verificar que Nada es Falso
 
+> **Actualizado v2.2.9 (2026-12-18):** `npm test` (32 pruebas unitarias sin red), BOM/AST de los 47 `.ps1`, PSSA con 0 avisos bloqueantes, validador de enlaces (0 rotos), i18n (21/21 familias en 12 idiomas), versión coherente 2.2.9, `test_fortress.ps1` 28/28, `integrity-check.ps1 -Verify` 49/49, `snort -T` OK y `verify_snort.ps1` 28 OK / 0 fallos. · [Idiomas](Idiomas) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+
+
 > **Cómo demostrar con pruebas externas, negativas y destructivas que cada capa de The Fortress protege paquetes reales y no devuelve falsos «OK».**
 
 ---
@@ -127,3 +130,6 @@ Get-Content C:\AdGuardHome\watchdog.log -Tail 10 -Wait
 ```
 
 * En menos de **30–40 segundos**, `watchdog.log` debe reflejar el reinicio automático (`SNORT_RESTART`) sin intervención humana (`Ctrl+C` para salir de `-Wait`). Consulta también [docs/VERIFICACION-CERO-CONFIANZA.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/VERIFICACION-CERO-CONFIANZA.md).
+
+---
+*Documentación actualizada a v2.2.9; consulta [Idiomas](Idiomas) para las 12 portadas y los documentos traducidos del repositorio.*
