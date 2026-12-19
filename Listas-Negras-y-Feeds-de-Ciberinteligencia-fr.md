@@ -2,7 +2,7 @@
 
 [Español](Listas-Negras-y-Feeds-de-Ciberinteligencia) · [English](Listas-Negras-y-Feeds-de-Ciberinteligencia-en) · [Français](Listas-Negras-y-Feeds-de-Ciberinteligencia-fr) · [Deutsch](Listas-Negras-y-Feeds-de-Ciberinteligencia-de) · [Português](Listas-Negras-y-Feeds-de-Ciberinteligencia-pt) · [Italiano](Listas-Negras-y-Feeds-de-Ciberinteligencia-it) · [Polski](Listas-Negras-y-Feeds-de-Ciberinteligencia-pl) · [Русский](Listas-Negras-y-Feeds-de-Ciberinteligencia-ru) · [中文](Listas-Negras-y-Feeds-de-Ciberinteligencia-zh) · [العربية](Listas-Negras-y-Feeds-de-Ciberinteligencia-ar) · [Ελληνικά](Listas-Negras-y-Feeds-de-Ciberinteligencia-el) · [Svenska](Listas-Negras-y-Feeds-de-Ciberinteligencia-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18):** documentation à jour à la v2.2.10 et couverture en 12 langues Les règles élargies Snort (55) renforcent la détection des téléchargements et C2. Langues [](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18):** documentation à jour à la v2.2.10 et couverture en 12 langues Les règles élargies Snort (55) renforcent la détection des téléchargements et C2. Langues [Langues](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Le fort comprend une sélection incurvée de filtres de blocs qui combinent protection contre la publicité intrusive, traceurs biométriques / télémétrie et, principalement, **Active Threat Intelligence Fees** (malware, phying, botnets C2).
@@ -15,11 +15,11 @@ Le fort comprend une sélection incurvée de filtres de blocs qui combinent prot
 | :--- | :--- | :--- | :---: |
 | **AdGuard Filtre DNS** | Équipe AdGuard | Annonces, bannières de télémétrie et analyse web globale. | ~60.000 |
 | **Liste de blocs par défaut AdWay** | Communauté Source ouverte | Domaines de publicité et de télémétrie spécifiques aux écosystèmes mobiles et aux applications. | ~15.000 |
-| **Blocklist OISD Petite** | Stephan Schilders (OISD) | Liste de retrait avec **zéro faux** positif. Il bloque la voie sans briser la navigation légitime. | ~45.000 |
+| **Blocklist OISD Petite**| Stephan Schilders (OISD) | Liste de retrait avec**zéro faux** positif. Il bloque la voie sans briser la navigation légitime. | ~45.000 |
 | **Le grand blocklist** | Épouvantable | Consolidation complète des serveurs métriques, télémétriques et publicitaires envahissants. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Adresses et domaines avec une activité confirmée de distribution des exploits et Trojan. | ~1.500 |
 | **Armée de Phying** | Projet de l'Armée de terre de Phying | Campagnes actives avec le vol de crédit, la transplantation bancaire et les logiciels malveillants bancaires. | ~35.000 |
-| Liste des blocs de numérisation **** | Dandelion Sprout | Fraudes de soutien technique faked, générateurs illégitimes et portails frauduleux. | ~12.000 |
+| Liste des blocs de numérisation  | Dandelion Sprout | Fraudes de soutien technique faked, générateurs illégitimes et portails frauduleux. | ~12.000 |
 | **WindowsSpyBlocker (Règles espionnes)** | Fou | Télémétries, diagnostic de fond et serveurs de diagnostic de Microsoft Windows. | ~800 |
 
 ---
@@ -85,9 +85,9 @@ Exportation d'impulsions de menace en format liste d'hôte.
 
 ### Comment les ajouter:
 1. Entrez le panneau AdGuard Home à `http://127.0.0.1`.
-2. Filtres **** > **Zacking Lists**.
-3. Cliquez sur **Ajouter** > **Ajouter une liste personnalisée de**.
+2. Allez dans **Filtres** > **Listes de blocage DNS**.
+3. Cliquez sur **Ajouter**>**Ajouter une liste personnalisée de**.
 4. Saisissez le nom et l'URL du flux. AdGuard Home téléchargera et compilera la liste automatiquement dans la mémoire RAM et la mettra à jour à intervalles réguliers.
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

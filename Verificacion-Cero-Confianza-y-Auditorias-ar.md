@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-ثم تحقق من كل واحد **رداء من الخارج** التالي: **8 فعلية** اختبارات:
+ثم تحقق من كل واحد **رداء من الخارج**التالي:**8 فعلية** اختبارات:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5 تأكد من أن المصفح لا يقفز مع نفسه DoH
 
-* افتح **`chrome://policy`**, **`edge://policy`** أو **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* افتح **`chrome://policy`**,**`edge://policy`**أو**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * في فايفوكس`about:config`): `network.trr.mode` في الساعة `0` أو `5`.
 
 ---

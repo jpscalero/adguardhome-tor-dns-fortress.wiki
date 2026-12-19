@@ -56,14 +56,14 @@ Clear-DnsClientCache
 基于铬的浏览器有一个先进的同步网络堆积器(`BuiltInDnsClient`)来协调本地的要塞.
 
 ### A类. 浏览器上的安全 DNS 优化设置
-* 转到: ****配置(`brave://settings/security`或`chrome://settings/security`).
+* 转到: **配置**(`brave://settings/security`或`chrome://settings/security`).
 * 在**部分,使用DNS安全**:
-  * **建议的备选办法:** 选择 **"与你目前的服务供应商"**.
+  * **建议的备选办法:**选择**"与你目前的服务供应商"**.
 *为什么?* 将决议委托给操作系统`127.0.0.1:53`),使用 AdGuard Home,乐观的RAM内存(0ms),Tor隧道和AI Sentinel.
   * **邪恶:** 手动配置 `https://127.0.0.1/dns-query` 在浏览器中,除非本地 SSL 证书中有一个扩展 SAN 专用 `127.0.0.1` 已发行和导入 IP。 Fold DoH 输入没有 SAN 证明原因的数字 IP `DNS_PROBE_POSSIBLE` 封锁
 
 ### B类. 加密客户端 Hello(ECH)
-ECH在*握手时将域名(SNI)计算为*初始TLS 1.3,使中间人无法知道您连接到的服务器.
+ECH 在初始 TLS 1.3 *握手*期间加密域名（SNI），防止物理网络中的中间人得知您连接的是哪台服务器。
 * 要检查您的浏览器是否有活动 ECH: 导航到 `https://crypto.cloudflare.com/cdn-cgi/trace` 获取 `sni=encrypted` 线条。
 * 在要塞,AdGuard Home解析并交付了ECH谈判所需的DNS **65型(HTTPS / SVCB)**,而不影响加密.
 
@@ -94,9 +94,9 @@ Firefox使用独立的网络堆积(Necko),在`about:config`有先进的安全选
 
 堡垒安装器在不采用手动修改的情况下将所有这些措施自动化:
 
-*  `scripts\harden-network-protocols.ps1`: 已失效 **LLMNR**, **TCP / IP 网络BIOS**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1` 和 **SMBv1 数据** 在所有活动接口中。
-*  `scripts\harden-browser-doh.ps1` 政策: DoH 和 **颜色**, **边缘** 和 **勇敢点** 预防 *绕行* 页:1 AdGuard Home + Tor. 组合键
-* `scripts\harden-browser-privacy.ps1`常规 *指纹*,浏览器中的遥测和隔离政策.
+* `scripts\harden-network-protocols.ps1`: 在所有活动接口上禁用 **LLMNR**、**NetBIOS over TCP/IP**、**WPAD**（`AutoDetect=0` + `DisableWpad=1`）和 **SMBv1**。
+* `scripts\harden-browser-doh.ps1`: 通过注册表策略阻止 **Chrome**、**Edge** 和 **Brave** 的内置 DoH，防止绕过 AdGuard Home + Tor。
+* `scripts\harden-browser-privacy.ps1`: 统一浏览器中的*指纹识别*、遥测和隔离策略。
 * **用 Snort 2.9.x ids 进行被动网络审计(`config/local.rules`):** 即使主机已经 LLMNR / NBT-NS / WPAD 禁用,其他局域网设备可发布 `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137` / `138`)或(或) `wpad` 民意调查 斯诺特记录这些事件 `C:\Snort\log\alert.ids` (`SID 1000060` - `1000071`(d) 实时确认当地网络没有漏水或主动倾斜。
 
 如果您喜欢只重新应用 Windows 协议的收紧 PowerShell 作为管理员:

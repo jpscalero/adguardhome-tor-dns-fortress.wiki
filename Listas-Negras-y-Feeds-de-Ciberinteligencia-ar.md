@@ -15,7 +15,7 @@
 | :--- | :--- | :--- | :---: |
 | **AdGuard DNS Filter** | فريق جوارد | Ads, telemetry banners and global web analytics. | ~60.000 |
 | **AdWay Default Blocklist** | المصدر المفتوح | مجالات الإعلان والتقدير عن بعد الخاصة بالنظم الإيكولوجية المتنقلة والتطبيقية. | ~15.000 |
-| **OISD Blocklist Small** | ستيفان شيلدون (OISD) | قائمة المتقاعدين **صفر** ايجابي، انه يحجب المسار دون كسر الملاحة المشروعة | ~45.000 |
+| **OISD Blocklist Small**| ستيفان شيلدون (OISD) | قائمة المتقاعدين**صفر** ايجابي، انه يحجب المسار دون كسر الملاحة المشروعة | ~45.000 |
 | **The Big Blocklist** | الخياطة | توحيد شامل لخواديم الإعلانات المتخصصة والمتقاة من بُعد والتدفئة. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Addresses and domains with confirmed activity of distribution of exploits and Trojan. | ~1.500 |
 | **Phying Army** | Phying Army Project | تنظيم حملات نشطة بسرقة الائتمان والزرع المصرفي والبرمجيات المصرفية. | ~35.000 |
@@ -85,8 +85,8 @@ Export of threat pulses in host list format.
 
 ### كيفية إضافتها:
 1. أدخل AdGuard Home الفريق `http://127.0.0.1`.
-2. **** Filters. **Zacking Lists**.
-3. Click **مضاف** > **لإضافة عادة** القائمة
+2. انتقل إلى **عوامل التصفية** > **قوائم حظر DNS**.
+3. Click **مضاف**>**لإضافة عادة** القائمة
 4. أدخلي اسم و URL وسوف تقوم AdGuard Home بتحميل وتجميع القائمة آلياً في ذاكرة إدارة السجلات والمحفوظات وتحديثها على فترات زمنية محددة.
 
 ---

@@ -15,7 +15,7 @@ Fortet innehåller ett böjt urval av blockfilter som kombinerar skydd mot påtr
 | :--- | :--- | :--- | :---: |
 | **AdGuard DNS Filter** | AdGuard Team | Annonser, telemetribanners och global webbanalys. | ~60.000 |
 | **AdWay Default Blocklist** | Community Open Source | Reklam- och telemetridomäner som är specifika för ekosystem för mobila och applikationer. | ~15.000 |
-| **OISD Blocklist Small** | Stephan Schilders (OISD) | Avgå lista med **noll falsk** positiv. Det blockerar spår utan att bryta legitim navigering. | ~45.000 |
+| **OISD Blocklist Small**| Stephan Schilders (OISD) | Avgå lista med**noll falsk** positiv. Det blockerar spår utan att bryta legitim navigering. | ~45.000 |
 | **Den stora blocklistan** | Dreadwing | Omfattande konsolidering av metriska, telemetri och invasiva reklamservrar. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Adresser och domäner med bekräftad aktivitet för distribution av exploateringar och Trojan. | ~1.500 |
 | **Phying Army** | Fying Army Project | Aktiva kampanjer med kreditstöld, banksuplantation och bankmalware. | ~35.000 |
@@ -85,8 +85,8 @@ Export av hotpulser i värdlistaformat.
 
 ### Hur man lägger till dem:
 1. Ange AdGuard Home-panelen på `http://127.0.0.1`.
-2. **** Filters > **Zacking Lists**.
-3. Klicka på **Lägg till** > **För att lägga till en anpassad**-lista.
+2. Gå till **Filter** > **DNS-blocklistor**.
+3. Klicka på **Lägg till**>**För att lägga till en anpassad**-lista.
 4. Ange namn och URL av fodret. AdGuard Home kommer att ladda ner och sammanställa listan automatiskt till RAM-minne och uppdatera den med schemalagda intervall.
 
 ---

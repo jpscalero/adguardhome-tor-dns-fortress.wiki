@@ -11,7 +11,7 @@
 
 ## Περιγραφή προβλήματος 🔍
 
-Στα Windows 11, η υπηρεσία `SharedAccess` (Internet Sharing) ενεργοποιείται με συνέπεια από την **Host Network Service (`hns`)** ή από το **Default Switch από το Hyper-V** (`vEthernet (Default Switch)`).
+Στα Windows 11, η υπηρεσία `SharedAccess` (Internet Sharing) ενεργοποιείται με συνέπεια από την **Host Network Service (`hns`)**ή από το**Default Switch από το Hyper-V** (`vEthernet (Default Switch)`).
 
 Η βιβλιοθήκη `C:\Windows\System32\ipnathlp.dll` ξεκινά έναν διακομιστή DNS μεσολάβησης στο `0.0.0.0:53 UDP` με την οδηγία `SO_EXCLUSIVEADDRUSE`.
 

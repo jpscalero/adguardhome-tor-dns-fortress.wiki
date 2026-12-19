@@ -56,14 +56,14 @@ Clear-DnsClientCache
 Chromium-based browsers have an advanced asynchronous network pile (`BuiltInDnsClient`) to coordinate with local fortress.
 
 ### A. Secure DNS Optimal Setup at the Browser
-* Go to: **** configuration (`brave://settings/security` or `chrome://settings/security`).
+* Go to:  **configuration** (`brave://settings/security` or `chrome://settings/security`).
 * In Section **Use DNS secure**:
-  * **Recommended Option:** Select **"with your current service provider"**.
+  * **Recommended Option:**Select**"with your current service provider"**.
 *Why?* That delegate the resolution to the operating system (`127.0.0.1:53`), using AdGuard Home, the optimistic RAM memory (0 ms), the Tor tunnel and the AI Sentinel.
   * **EVITAR:** manually configure `https://127.0.0.1/dns-query` in the browser unless a local SSL certificate with an extension SAN specific to the `127.0.0.1` IP has been issued and imported. Fold DoH into a numerical IP without SAN attested cause `DNS_PROBE_POSSIBLE` blockade.
 
 ### B. Encrypt Client Hello (ECH)
-ECH figure the domain name (SNI) during the *handshake* initial TLS 1.3, preventing intermediaries from knowing what server you connect to.
+ECH encrypts the domain name (SNI) during the initial TLS 1.3 *handshake*, preventing intermediaries on the physical network from learning which server you connect to.
 * To check if your browser has an active ECH: navigate to `https://crypto.cloudflare.com/cdn-cgi/trace` and get the `sni=encrypted` line.
 * At the fortress, AdGuard Home resolves and delivers DNS **Type 65 (HTTPS / SVCB)** required for ECH negotiation without interfering with encryption.
 
@@ -94,8 +94,8 @@ Firefox uses an independent network pile (Necko) with advanced security options 
 
 The fort installer automates all these measures without applying manual changes one by one:
 
-*  `scripts\harden-network-protocols.ps1`: deactivated **LLMNR**, **TCP / IP NetBIOS**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1`) and **SMBv1** at all active interfaces.
-*  `scripts\harden-browser-doh.ps1`: with policies of the DoH and **Chrome**, **Edge** and **Brave** to prevent *bypass* of AdGuard Home + Tor.
+* `scripts\harden-network-protocols.ps1`: disables **LLMNR**, **NetBIOS over TCP/IP**, **WPAD** (`AutoDetect=0` + `DisableWpad=1`) and **SMBv1** on all active interfaces.
+* `scripts\harden-browser-doh.ps1`: blocks the built-in DoH of **Chrome**, **Edge** and **Brave** through Registry policies to prevent bypassing AdGuard Home + Tor.
 * `scripts\harden-browser-privacy.ps1`: normalizes *fingerprinting*, telemetry and isolation policies in browsers.
 * **passive network audit with Snort 2.9.x ids (`config/local.rules`):** Even if the host has LLMNR / NBT-NS / WPAD disabled, other LAN devices can issue `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137` / `138`) or `wpad` polls. Snort records these events at `C:\Snort\log\alert.ids` (`SID 1000060` - `1000071`) to confirm in real time that there are no leaks or active suplantations on the local network.
 

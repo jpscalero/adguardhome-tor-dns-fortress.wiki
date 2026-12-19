@@ -17,7 +17,7 @@ The main encyclopedic document that consolidates into a single article::: الف
 
 ### 🏛️ Architecture and Security
 * **[Architecture and Data Flow](Arquitectura-y-Flujo-de-Datos-ar):** Temporary sequence diagram (Mermaid) with package path from application to DoH / Tor bridge, Unbound recursive and passive phase Snort ids.
-* **[Snort 2.9.x IDS Native to Windows 11](Snort-IDS-Nativo-Windows-11-ar):** الإدماج السلبي **Npcap** التعايش مع `WinDivert` (GoodbyeDPI55 قاعدة محلية`config/local.rules`), `ntfy` DPAPI تنبيهات عبر تور وإعادة التحويل النظيف`revert_snort.ps1`).
+* **[Snort 2.9.x IDS Native to Windows 11](Snort-IDS-Nativo-Windows-11-ar):**الإدماج السلبي**Npcap** التعايش مع `WinDivert` (GoodbyeDPI55 قاعدة محلية`config/local.rules`), `ntfy` DPAPI تنبيهات عبر تور وإعادة التحويل النظيف`revert_snort.ps1`).
 * **[Riptography DNSSEC &quot; Bogus NXDOMAIN](Criptografia-DNSSEC-y-Seguridad-Criptografica-ar):** Cryptographic confidence chain (KSK, ZSK, RRSIG) and neutralisation of commercial hijacking of nonexistent domains by ISPs.
 * **[الحل النهائي للميناء 53 بشأن النوافذ 11](Solucion-Puerto-53-Windows-11-ar):** إجراءات الطب الشرعي المنخفضة المستوى والهندسة العكسية `ipnathlp.dll` حل اختطاف `SharedAccess` (ICS / Hyper-V).
 
@@ -30,7 +30,7 @@ The main encyclopedic document that consolidates into a single article::: الف
 ---
 
 ### 🚀 Deployment and Hardening
-* **[دليل التركيب السريع (1-Click)](Guia-de-Instalacion-ar):** النشر 1-Click with **`INSTALAR-TODO.cmd`**)SHA-256(Authenticode تحقق AdGuard Home مساعدة بدون بروزر وكلمات سر في خط القيادة، وموجزات النظم الوطنية لسواتل الملاحة، والشخير الاختياري، و 28 جناحاً للتفتيش.
+* **[دليل التركيب السريع (1-Click)](Guia-de-Instalacion-ar):**النشر 1-Click with**`INSTALAR-TODO.cmd`**)SHA-256(Authenticode تحقق AdGuard Home مساعدة بدون بروزر وكلمات سر في خط القيادة، وموجزات النظم الوطنية لسواتل الملاحة، والشخير الاختياري، و 28 جناحاً للتفتيش.
 * **[Hardening Sailors and](Hardening-Navegadores-y-Sistemas-ar) Systems:** Optimal formation of Brave, Chrome, Edge and Firefox Encrypted Clientello (ECH) Automatic deactivation of LLMNR, NetBIOS and WPAD with Windows.
 * **[Integration into Router and](Integracion-en-Router-y-Dispositivos-Moviles-ar) Mobile Devices:** How to protect your whole domestic network (Smart TVs, consoles, Android mobile and iOS) and mobile harmony formation with WireGuard / Tailscale.
 
@@ -53,16 +53,16 @@ The main encyclopedic document that consolidates into a single article::: الف
 
 ## 🆕 News v2.2.10 (audit closure)
 
-* مساعد لوثائق تفويض **:** `asistente-adguard.ps1` writes the actual Panel Password (`$panelSecret`) to `PANEL-CREDENCIALES.txt` after shielding ACL, cleans the memory changing and verifies `$LASTEXITCODE`.
+* **مساعد لوثائق تفويض:** `asistente-adguard.ps1` writes the actual Panel Password (`$panelSecret`) to `PANEL-CREDENCIALES.txt` after shielding ACL, cleans the memory changing and verifies `$LASTEXITCODE`.
 * **ACL failed-los in notifications:** `snort-notify.ps1` يخلق فارغا `.curlcfg`تطبيق `icacls` (ب) مصحوبة بملحقات سارية`S-1-5-18`, `S-1-5-32-544`, `S-1-5-19`شيكات `$LASTEXITCODE` وبعد ذلك فقط يكتب وثائق التفويض. إذا فوت العودة `acl-failed-<código>`.
-* **Parity and clean at `C:\Snort`:** EOL CRLF set at `.gitattributes`, similar SHA-256 hashes on 9 shared files, `VER_SNORT.exe` (without sign) removed and supported and `AdGuardHome.exe` v1.0.2 signed documented versuspin v1.0.0.
+* **Parity and clean at `C:\Snort`:** EOL CRLF set at `.gitattributes`, similar SHA-256 hashes on 9 shared files, `VER_SNORT.exe` (without sign) removed and supported and `AdGuardHome.exe` v1.0.2 signed documented versuspin v1.0.2.
 * **UX and lint:** `test_fortress.ps1` إضافة `-Pause` ويستثنى من ذلك الاسترخاء التفاعلي للتصفيق/نظام تقييم الأداء `.git`, `node_modules` و `dist` `tools/check-i18n.py` وتقتضي اللبنات، تعادل 80 في المائة من الأبواب والصيغة الحالية. ترجمة كاملة إلى 12 لغة من لغات المستودعات والويكي.
 
-### 2.2.9 - الأساس الموروث (مراجعة الحسابات السابقة)
+### v2.2.9 — الأساس الموروث (تدقيق سابق)
 
 * **السرية المغلقة:** `snort-notify.ps1` ليس لديه عوده صامته `https-direct` (مع (تور فقط `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1`. المتقاعدون يرتدون البقايا الدوارة الخلاقة `[WARN]`.
-* **المقاتل المسيطر** `descargar-componentes.ps1` SHA-256AdGuard Home 0,1,0,0.4 GoodbyeDPI 0.2.2.2 و Authenticode صالحة من `AdGuardHome.exe` ألغي الرمز 1 إذا لم يتطابق شيء
+* **المثبّت المتحقق منه:** يثبّت `descargar-componentes.ps1` الإصدار وبصمة SHA-256 (AdGuard Home v1.0.2، Tor 16.0.4، GoodbyeDPI 0.2.2) ويتحقق من توقيع Authenticode لـ `AdGuardHome.exe`؛ ويتوقف بالرمز 1 عند عدم التطابق.
 * **الأسرار المحمية:** كلمة سر بملف الغلاف الجوي مع شركة ACL الحصرية وشركة ACL الفورية `PANEL-CREDENCIALES.txt` و `.env` بدون `-SkipEnvAcl`.
 * **متسامحة في الفشل:** التحقيق الفعلي لـ (أو دي إس) `TimeoutMs=6500`/ SOCKS 9050 قبل التمكين من الطوارئ.
 * موحدة **شخير:** 55 قاعدة مطبقة`1000103` و `1000110` - `1000112` rev.2), NSSM log circulation, mutex watch dog /) `Snort_Health`, `verify_snort.ps1` و `snort-manager.ps1` تمت مواءمتها `jpscalero/snort-fortress` v1.1.1.1.1.g.
-* **الجودة و 12 لغة:** CI with universal BOM, PSSA blocking, version validator, links and i18N. وثائق بـ 12 لغة في المستودع وتغطية بلغة في هذه الويكي (اللغة)[](Idiomas-ar) اللغات.
+* **الجودة و 12 لغة:** CI with universal BOM, PSSA blocking, version validator, links and i18N. وثائق بـ 12 لغة في المستودع وتغطية بلغة في هذه الويكي (اللغة)[اللغات](Idiomas-ar) اللغات.

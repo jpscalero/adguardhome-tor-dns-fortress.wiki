@@ -10,7 +10,7 @@
 
 ## 📋 Предыдущие требования
 
-1. Операционная система **:** Windows 11 или 10 (64 бит).
+1. **Операционная система:** Windows 11 или 10 (64 бит).
 2. **PowerShell:** версии 5.1 (Windows) или PowerShell 7+.
 3. **Рекомендуется базовое программное обеспечение:**
    * **[AdGuard Home](https://github.com/AdguardTeam/AdguardHome/releases): Экстракт** в `C:\AdGuardHome` (автоматически загружается и проверяется (SHA-256 + Authenticode) `INSTALAR-TODO.cmd`, если отсутствует).
@@ -24,7 +24,7 @@
 ## Автоматическая установка ⚡
 
 ### Вариант А - Установка на этапе (Новое оборудование, рекомендовано v2.2.10)
-двойной щелчок **`INSTALAR-TODO.cmd`** в корне репозитория: повышает привилегии, скачивает **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.0.4** и **GoodbyeDPI 0.2.2** с **SHA-256 установлен и Authenticode** Проверенный (код 1 аборт, если они не совпадают) AdGuard Home API без открытия браузера и передачи паролей через командную строку (эфемерный файл с ACL) `SYSTEM` / `Administradores`), применяя крепость и проверяя результат. Снорт необязательна и ей интересно в конце.
+Дважды щёлкните **`INSTALAR-TODO.cmd`** в корне репозитория: он повышает привилегии, загружает **AdGuard Home v1.0.2**, **Tor Expert Bundle 16.0.4** и **GoodbyeDPI 0.2.2** с проверенными **закреплённым SHA-256 и Authenticode** (прерывается с кодом 1 при несовпадении), завершает мастер AdGuard Home через API без открытия браузера и без передачи паролей через командную строку (временный файл с ACL `SYSTEM`/`Administradores`), применяет крепость и проверяет результат. Snort необязателен, и вопрос о нём задаётся в конце.
 
 > Новости безопасности **v2.2.10:** `asistente-adguard.ps1` записывает фактический пароль (`$panelSecret`) в `PANEL-CREDENCIALES.txt` с бронированным ACL и удаляет переменную памяти. `snort-notify.ps1` создает пустые `.curlcfg`, Valids ACL с реальными ASI и `$LASTEXITCODE` и только после этого пишет учетные данные. Hashes SHA-256 идентичная репо ↔ `C:\Snort` (CRLF) и `VER_SNORT.exe` без отозванного знака `failsafe-dns.ps1` использует фактический зонд UDP с 6,5 с тайм-аутом и повторными попытками `test_fortress.ps1` поддерживает `-Pause` Многообразие SHA-256 восстанавливается в конце. Руководство с `INSTALAR.cmd` остается доступным в качестве опции B.
 
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## 🧪 Государственный контроль
 
-* **Полная крепость DNS (28/28 чеков):** двойной щелчок **`COMPROBAR.cmd`** или бежать:
+* **Полная крепость DNS (28/28 чеков):**двойной щелчок**`COMPROBAR.cmd`** или бежать:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-*  **Snort 2.9.x IDS + крепость 1 клик:** Двойной щелчок **`COMPROBAR_SNORT.cmd`** (или) `GESTOR_SNORT.cmd` 12 вариантов управления) или запустить:
+*  **Snort 2.9.x IDS + крепость 1 клик:**Двойной щелчок**`COMPROBAR_SNORT.cmd`** (или) `GESTOR_SNORT.cmd` 12 вариантов управления) или запустить:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

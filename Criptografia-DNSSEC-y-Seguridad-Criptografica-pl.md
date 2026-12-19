@@ -5,9 +5,9 @@
 > **Aktualizacja v2.2.10 (2026- 12- 18):** monitoring kryptograficzny instalatora (SHA- 256 i Authenticode `AdGuardHome.exe`), kolektor integralności SHA- 256 zawierający 49 plików w `C:\AdGuardHome` i DPAPI generacji tematu ntfy. [Języki](Idiomas-pl) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-W architekturze twierdzy, szyfrowanie kanału transportowego (DoH o Tor) rozwiązuje **poufność** i **anonimowość** ale **autentyczność** informacje u źródła.
+W architekturze twierdzy, szyfrowanie kanału transportowego (DoH o Tor) rozwiązuje **poufność**i**anonimowość**ale**autentyczność** informacje u źródła.
 
-Aby zapewnić, że nikt nie może sfałszować odpowiedzi DNS, system implementuje **DNSSEC (Domain Name System Security Extensions)** i moduł wykrywania **Bugus NXDOMAIN**.
+Aby zapewnić, że nikt nie może sfałszować odpowiedzi DNS, system implementuje **DNSSEC (Domain Name System Security Extensions)**i moduł wykrywania**Bugus NXDOMAIN**.
 
 ---
 
@@ -17,22 +17,22 @@ DNSSEC dodaje do rejestrów DNS podpisy cyfrowe oparte na asymetrycznej kryptogr
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Strefa główna (.) / klucz KSK główny (ICANN)"] -->|Podpis DS| TLD["🔑 Strefa TLD (.org / .com) / klucz ZSK / KSK strefy"]
+    TLD -->|Podpis DS| Domain["🔑 Strefa domeny (github.com) / klucz publiczny domeny"]
+    Domain -->|Podpis RRSIG| Record["📄 Rekordy A / AAAA / HTTPS (zweryfikowane dane)"]
+
+    subgraph ValidacionLocal ["🛡️ Walidacja kryptograficzna w AdGuard Home"]
+        Record -.->|Sprawdzenie RRSIG| Validator["Lokalne obliczenie kryptograficzne (enable_dnssec: true)"]
+        Validator -->|Poprawny podpis| Trust["✅ Autentyczny i niezmieniony"]
+        Validator -->|Nieprawidłowy podpis / manipulacja| Drop["🚨 SERVFAIL (atak zablokowany)"]
     end
 ```
 
 ### Zaangażowane rekordy
 1. **RRSIG (Podpis rejestru zasobów):** zawiera cyfrową sygnaturę na zestawie dzienników (RRset) przy użyciu klucza prywatnego obszaru.
-2. **/** zawiera klucz publiczny używany przez AdGuard Home w celu zatwierdzenia `RRSIG` podpis.
+2. **DNSKEY:** zawiera klucz publiczny używany przez AdGuard Home do weryfikacji podpisu `RRSIG`.
 3.  **DS (podpis delegacji):** W *Hash* klucz kryptograficzny `DNSKEY` opublikowane w obszarze ojca (e. "Oprogramowanie" specjalnie zaprojektowane lub zmodyfikowane do "użytkowania" urządzeń wyszczególnionych w pozycji 1C001.b.2. w `.com` dla domeny `ejemplo.com`), tworząc nieprzerwany łańcuch aż do klucza głównego ICANN.
-4. **NSEC / NSEC3 (Next Secure Record):** Intruz kryptograficzna demonstracja, że **domena nie istnieje**, uniemożliwiając pośrednikom wynalezienie odpowiedzi lub zniesienie legalnych dziedzin.
+4. **NSEC / NSEC3 (Next Secure Record):**Intruz kryptograficzna demonstracja, że**domena nie istnieje**, uniemożliwiając pośrednikom wynalezienie odpowiedzi lub zniesienie legalnych dziedzin.
 
 ---
 
@@ -75,7 +75,7 @@ dns:
     - 63.251.179.17       # Qwest / CenturyLink Hijack
 ```
 
-Mechanizm działania **:** Jeśli jakiś serwer na górze zwraca adres IP wymieniony w `bogus_nxdomain`, AdGuard Home wykrywa komercyjne porwanie, odrzuca IP i daje klientowi jasny standardowy kod `NXDOMAIN`.
+**Mechanizm działania:** Jeśli jakiś serwer na górze zwraca adres IP wymieniony w `bogus_nxdomain`, AdGuard Home wykrywa komercyjne porwanie, odrzuca IP i daje klientowi jasny standardowy kod `NXDOMAIN`.
 
 ---
 
@@ -86,7 +86,7 @@ Mechanizm działania **:** Jeśli jakiś serwer na górze zwraca adres IP wymien
 | **DNS Plano (UDP 53)** | ❌ Nie. | ❌ Nie. | Nr ❌ (IP narażone na działanie IPS i serwera) | ❌ Nula |
 | **DNS- over-TLS (DoT 853)** | ✅ TLS | ⚠️ Tylko jeśli są DNSSEC | Nr ❌ (IP narażone na działanie serwera) | ⚠️ Poor (port 853 łatwo zablokowany) |
 | **DNS- Over- HTTPS (DoH 443)**| ✅ TLS | ⚠️ Tylko jeśli są DNSSEC | Nr ❌ (IP narażone na działanie serwera) | 🟡 Media (mieszane z 443 ruchem sieciowym) |
-| **Fortaleza (DoH + Tor + DNSSEC + GDPI)** | ✅ TLS + Tor | ✅ **Ryptografia DNSSEC** | ✅ **100% Anonymous (Tor Departure Node IP)** | ✅ **maximum (WinDivert fragmentacja TCP)** |
+| **Fortaleza (DoH + Tor + DNSSEC + GDPI)**| ✅ TLS + Tor | ✅**Ryptografia DNSSEC**| ✅**100% Anonymous (Tor Departure Node IP)**| ✅**maximum (WinDivert fragmentacja TCP)** |
 
 ---
 *Aktualizacja dokumentacji na v2.2.10 Sprawdź [Języki](Idiomas-pl) dla 12 bramek i przetłumaczone dokumenty repozytorium.*

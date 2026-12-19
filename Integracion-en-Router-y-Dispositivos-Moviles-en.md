@@ -15,7 +15,7 @@ When setting up the IP of the machine where the fortress resides as the primary 
 
 ### General steps:
 1. Access your router's web interface (usually `http://192.168.1.1` or local network's gateway).
-2. To the **Local Network Setup Section (LAN)** > **DHCP** Server.
+2. To the **Local Network Setup Section (LAN)**>**DHCP** Server.
 3. Locates **DNS servers**:
    * **DNS Primary:** Enter your computer's local IP address with the fortress (example: `192.168.1.50`).
    * **DNS Secondary:** **DIJALO IN BLANCO** or put the same IP (`192.168.1.50`).
@@ -29,7 +29,7 @@ When setting up the IP of the machine where the fortress resides as the primary 
 
 Many IoT devices (such as Google Chromecast, Samsung / LG Smart TV or Roku) have fixed DNS addresses encoded in their firmware (such as `8.8.8.8` or `8.8.4.4`), ignoring DHCP server options.
 
-If you are using an advanced router (**OpenWt**, **pfSense**, **OPNsense**, **MikroTik** or firmware **Assuchrt-Merlin**), you can force routing by means of firewall rules:
+If you are using an advanced router (**OpenWt**,**pfSense**,**OPNsense**,**MikroTik**or firmware**Assuchrt-Merlin**), you can force routing by means of firewall rules:
 
 ### Rule 1: Port 53 (NAT Port Forwarding)
 Capture any DNS request that tries to get out onto the Internet and send them back to AdGuard Home:
@@ -51,19 +51,19 @@ It prevents devices using DoT at port 853 to skip local filters:
 
 ## 📱 3. Mobile Devices Setup
 
-### Android (Connected to Local Wireless Network)
-1. Go to **** Adjustments > **Red and Internet** > **Wi-Fi**.
-2. Keep your Wi-Fi and select **to modify** (or Gear Icon).
-3. Unfold **Advanced options** > **IP adjustments** > Change *DHCP* a **Static**.
+### Android (connected to the local Wi-Fi network)
+1. Go to **Settings** > **Network & internet** > **Wi-Fi**.
+2. Touch and hold your Wi-Fi network and select **Modify network** (or the gear icon).
+3. Expand **Advanced options** > **IP settings** > Change from *DHCP* to **Static**.
 4. Enter:
-   * **DNS 1:** `192.168.1.50` (IP from your AdGuard Home server).
+   * **DNS 1:** `192.168.1.50` (IP address of your AdGuard Home server).
    * **DNS 2:** `192.168.1.50`.
 
-### Apple iOS / ipadOS
-1. Go to **** Adjustments > **Wi-Fi**.
-2. Touch the information button **(i)** with your connected WiFi network.
-3. Fold down and select **Configure** DNS > Switch to **Manual**.
-4. Eliminates any existing server and adds only:
+### Apple iOS / iPadOS
+1. Go to **Settings** > **Wi-Fi**.
+2. Tap the **(i)** information button next to your connected Wi-Fi network.
+3. Scroll down and select **Configure DNS** > Change to **Manual**.
+4. Remove any existing server and add only:
    * `192.168.1.50`
 
 ---
@@ -74,15 +74,15 @@ To enjoy the fortress (AdGuard Home + Tor) while using mobile data or public WiF
 
 ```mermaid
 flowchart LR
-    Mobile["📱 Móvil en 4G/5G / Red Wi-Fi Pública"] -->|Túnel Cifrado WireGuard/Tailscale| HomeHost["💻 Servidor Fortaleza (192.168.1.50)"]
-    HomeHost --> AGH["🛡️ AdGuard Home (Puerto 53)"]
-    AGH --> Tor["🧅 Circuito Tor SOCKS5"]
-    Tor --> Internet["🌍 DoH Neutral / Unbound"]
+    Mobile["📱 Mobile on 4G/5G / public Wi-Fi network"] -->|WireGuard/Tailscale encrypted tunnel| HomeHost["💻 Fortress server (192.168.1.50)"]
+    HomeHost --> AGH["🛡️ AdGuard Home (port 53)"]
+    AGH --> Tor["🧅 Tor SOCKS5 circuit"]
+    Tor --> Internet["🌍 Neutral DoH / Unbound"]
 ```
 
-1. Install **Tailscale** or **WireGuard** onto your fortress machine.
+1. Install **Tailscale**or**WireGuard** onto your fortress machine.
 2. Configure AdGuard Home to listen to the VPN's virtual interface (adding Tailscale's dedicated IP to `bind_hosts` at `AdGuardHome.yaml`).
-3. In Tailscale's mobile app, select the fortress machine as your **Global Nameserer** and activate local **Override DNS**.
+3. In Tailscale's mobile app, select the fortress machine as your **Global Nameserer**and activate local**Override DNS**.
 4. **Result:** All your mobile DNS traffic out of home will travel cipher to your PC and will leave through the Tor network through AdGuard Home.
 
 ---

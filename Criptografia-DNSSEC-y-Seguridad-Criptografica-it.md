@@ -5,9 +5,9 @@
 > **Aggiornato v2.2.10 (2026-12-18): Monitoraggio crittografico** dell'installatore (SHA-256 e Authenticode `AdGuardHome.exe`), collettore di integrità SHA-256 di 49 file nella generazione `C:\AdGuardHome` e DPAPI dell'argomento ntfy. [Lingue](Idiomas-it) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Nell'architettura della fortezza, la crittografia del canale di trasporto (DoH su Tor) risolve **riservatezza** e **anonimità** ma il **autenticità** informazioni alla sua fonte. 
+Nell'architettura della fortezza, la crittografia del canale di trasporto (DoH su Tor) risolve **riservatezza**e**anonimità**ma il**autenticità** informazioni alla sua fonte. 
 
-Per garantire che nessuno possa adulterare la risposta DNS, il sistema implementa **DNSSEC (Domain Name System Security Extensions)** e un modulo di rilevamento **Bugus NXDOMAIN**.
+Per garantire che nessuno possa adulterare la risposta DNS, il sistema implementa **DNSSEC (Domain Name System Security Extensions)**e un modulo di rilevamento**Bugus NXDOMAIN**.
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC aggiunge firme digitali ai registri DNS basate sulla crittografia asimmet
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Zona radice (.) / chiave KSK radice (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com) / chiave ZSK / KSK di zona"]
+    TLD -->|Firma DS| Domain["🔑 Zona dominio (github.com) / chiave pubblica del dominio"]
+    Domain -->|Firma RRSIG| Record["📄 Record A / AAAA / HTTPS (dati verificati)"]
+
+    subgraph ValidacionLocal ["🛡️ Validazione crittografica in AdGuard Home"]
+        Record -.->|Verifica RRSIG| Validator["Calcolo crittografico locale (enable_dnssec: true)"]
+        Validator -->|Firma valida| Trust["✅ Autentico e non modificato"]
+        Validator -->|Firma non valida / manomissione| Drop["🚨 SERVFAIL (attacco bloccato)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **RRSIG (Resource Record Signature):** Contiene firma digitale computerizzata su un insieme di log (RRset) utilizzando la chiave privata dell'area.
 2. **DNSKEY:** contiene la chiave pubblica utilizzata da AdGuard Home per convalidare la firma `RRSIG`.
 3. **DS (Delegation Signer):** La chiave crittografica *Hash* `DNSKEY` pubblicata nell'area padre (e. g. in `.com` per il dominio `ejemplo.com`), creando una catena ininterrotta fino alla chiave principale di ICANN.
-4. **NSEC / NSEC3 (Next Secure Record):** dimostrazione crittografica intrusa che un dominio **non esiste**, impedendo agli intermediari di inventare risposte o abolire domini legittimi.
+4. **NSEC / NSEC3 (Next Secure Record):**dimostrazione crittografica intrusa che un dominio**non esiste**, impedendo agli intermediari di inventare risposte o abolire domini legittimi.
 
 ---
 
@@ -51,7 +51,7 @@ graph TD
 ### La pratica di abuso dell'IAPA
 Quando un utente digita un dominio non esistente (ad es. `web-que-no-existe-12345.com`), lo standard DNS si stabilisce per restituire un **`NXDOMAIN`** (Dominio non esistente) codice di risposta.
 
-Tuttavia, numerosi provider di Internet (Movistar / Telefónica, Vodafone, Orange, Comcast e Verizon) intercettano query che dovrebbero essere restituiti `NXDOMAIN` e rispondono con un indirizzo IP falso **** con i propri server pubblicitari:
+Tuttavia, numerosi provider di Internet (Movistar / Telefónica, Vodafone, Orange, Comcast e Verizon) intercettano query che dovrebbero essere restituiti `NXDOMAIN` e rispondono con un indirizzo IP falso  con i propri server pubblicitari:
 * Reindirizza il browser a portali con annunci, link sponsorizzati e pixel di traccia.
 * Interrompere le applicazioni che dipendono dalla ricezione di una `NXDOMAIN` legittima per convalidare i nomi o rilevare la disponibilità del servizio.
 
@@ -75,7 +75,7 @@ dns:
     - 63.251.179.17       # Qwest / CenturyLink Hijack
 ```
 
-Meccanismo di azione **:** Se un server a monte restituisce un indirizzo IP elencato in `bogus_nxdomain`, AdGuard Home rileva il dirottamento commerciale, scarta l'IP e dà al client il codice `NXDOMAIN` standard chiaro.
+**Meccanismo di azione:** Se un server a monte restituisce un indirizzo IP elencato in `bogus_nxdomain`, AdGuard Home rileva il dirottamento commerciale, scarta l'IP e dà al client il codice `NXDOMAIN` standard chiaro.
 
 ---
 
@@ -86,7 +86,7 @@ Meccanismo di azione **:** Se un server a monte restituisce un indirizzo IP elen
 | **DNS Plano (UDP 53)** | ❌ No | ❌ No | ❌ No (IP esposto a IPS e server) | ❌ Nula |
 | **DNS-over-TLS (DoT 853)** | ✅ TLS | ⚠️ Solo se ci sono DNSSEC | ❌ No (IP esposto al server) | ⚠️ Povero (porta 853 facilmente bloccata) |
 | **DNS-Over-HTTPS (DoH 443)**| ✅ TLS | ⚠️ Solo se ci sono DNSSEC | ❌ No (IP esposto al server) | 🟡 Media (mixed con 443 traffico web) |
-| **Fortaleza (DoH + Tor + DNSSEC + GDPI)** | ✅ TLS + Torta | ✅ **Riptografia DNSSEC** | ✅ **100% Anonimo (Tor Node IP)** | ✅ **Massimo (WinDivert frammentazione TCP)** |
+| **Fortaleza (DoH + Tor + DNSSEC + GDPI)**| ✅ TLS + Torta | ✅**Riptografia DNSSEC**| ✅**100% Anonimo (Tor Node IP)**| ✅**Massimo (WinDivert frammentazione TCP)** |
 
 ---
 *Documentazione aggiornata a v2.2.10 Controlla [Lingue](Idiomas-it) per le 12 porte e documenti di repository tradotti.*

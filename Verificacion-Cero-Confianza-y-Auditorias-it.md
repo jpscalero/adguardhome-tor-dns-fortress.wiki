@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-Quindi controllare ogni mantello **dall'esterno** seguendo questi test **8** effettivo:
+Quindi controllare ogni mantello **dall'esterno**seguendo questi test**8** effettivo:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. Controlla che il browser non salti con il proprio DoH
 
-* Aprire **`chrome://policy`**, **`edge://policy`** o **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* Aprire **`chrome://policy`**,**`edge://policy`**o**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * In Firefox (`about:config`): `network.trr.mode` a `0` o `5`.
 
 ---

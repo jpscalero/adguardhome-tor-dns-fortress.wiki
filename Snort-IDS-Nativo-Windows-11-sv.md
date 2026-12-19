@@ -10,14 +10,14 @@
 
 ## 1. Varför Snort 2.9.x Win64 i passivt läge (och inte Snort 3)?
 
-På Windows 11 har **Snort 3 inte stabilt** stöd utanför WSL / Linux. **Snort 2.9.x Win64** gren (verifierad om `2.9.20-WIN64 GRE Build 82`) erbjuder infödda fångar med **Npcap** utan virtualisering eller nätverksöverbelastning och körs som Windows (`SnortIDS`) tjänst med minskad RAM-förbrukning.
+På Windows 11 har **Snort 3 inte stabilt**stöd utanför WSL / Linux.**Snort 2.9.x Win64**gren (verifierad om `2.9.20-WIN64 GRE Build 82`) erbjuder infödda fångar med**Npcap** utan virtualisering eller nätverksöverbelastning och körs som Windows (`SnortIDS`) tjänst med minskad RAM-förbrukning.
 
 | Tekniskt beslut | Implementering vid fästningen | Reason |
 | :--- | :--- | :--- |
 | **IDS Motor** | `Snort 2.9.20-WIN64` på `C:\Snort\bin\snort.exe` | Naturlig stabilitet x64 med `sf_engine.dll` / `sf_*.dll` preprocessorer |
 | **Driver fånga** | `Npcap` (`LoopbackSupport=1`, `WinPcapCompatible=0`) | Orörd NDIS LWF samexisterar med `WinDivert64.sys` (`GoodbyeDPI`) |
 | **Operating Mode** | passiva id (`-A fast` till `C:\Snort\log\alert.ids`) | Noll risk för blockering av `53`-port eller nedbrytning av DNS-latens |
-| **Säker meddelande** | `scripts/snort-notify.ps1` + DPAPI + Tor SOCKS5 (**misslyckades - stängd**) | Utan tyst återgång till `https-direct` endast opt-in `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` grupp anti-spam brister |
+| **Säker meddelande**| `scripts/snort-notify.ps1` + DPAPI + Tor SOCKS5 (**misslyckades - stängd**) | Utan tyst återgång till `https-direct` endast opt-in `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` grupp anti-spam brister |
 
 ---
 
@@ -25,15 +25,15 @@ På Windows 11 har **Snort 3 inte stabilt** stöd utanför WSL / Linux. **Snort 
 
 ```mermaid
 flowchart LR
-    LAN["🌐 Adaptador Físico LAN / Wi-Fi"] -->|"Copia pasiva L2 (Npcap)"| Snort["🔎 Snort 2.9.x IDS (SnortIDS / NSSM)"]
-    GDPI["⚡ GoodbyeDPI (WinDivert64.sys)"] -.->|"Coexistencia sin interferencia"| LAN
-    Snort -->|"Escribe alertas (-A fast)"| AlertLog["📄 C:/Snort/log/alert.ids"]
-    AlertLog -->|"FileShare.ReadWrite / Rate-Limit"| Notify["🔔 snort-notify.ps1 (SERVICIO LOCAL)"]
-    Notify -->|"Lee URL cifrada DPAPI"| EnvFile["🔐 C:/Snort/etc/notify.env"]
-    Notify -->|"TLS fail-closed vía SOCKS5 (127.0.0.1:9050)"| Tor["🧅 Red Tor"]
-    Tor --> Ntfy["📱 Topic Privado ntfy"]
-    Watchdog["🐕 watchdog.ps1"] -.->|"Monitoriza SnortIDS, alert.ids y Watcher"| Snort
-    LogRotate["🗜️ snort-logrotate.ps1"] -->|"Comprime > 10 MB / Retiene 14 .zip"| AlertLog
+    LAN["🌐 Fysisk LAN- / Wi-Fi-adapter"] -->|"Passiv L2-kopia (Npcap)"| Snort["🔎 Snort 2.9.x IDS (SnortIDS / NSSM)"]
+    GDPI["⚡ GoodbyeDPI (WinDivert64.sys)"] -.->|"Samexistens utan störning"| LAN
+    Snort -->|"Skriver larm (-A fast)"| AlertLog["📄 C:/Snort/log/alert.ids"]
+    AlertLog -->|"FileShare.ReadWrite / Rate-Limit"| Notify["🔔 snort-notify.ps1 (LOKAL TJÄNST)"]
+    Notify -->|"Läser DPAPI-krypterad URL"| EnvFile["🔐 C:/Snort/etc/notify.env"]
+    Notify -->|"TLS fail-closed via SOCKS5 (127.0.0.1:9050)"| Tor["🧅 Tor-nätverket"]
+    Tor --> Ntfy["📱 Privat ntfy-ämne"]
+    Watchdog["🐕 watchdog.ps1"] -.->|"Övervakar SnortIDS, alert.ids och Watcher"| Snort
+    LogRotate["🗜️ snort-logrotate.ps1"] -->|"Komprimerar > 10 MB / behåller 14 .zip-filer"| AlertLog
 ```
 
 ---
@@ -45,7 +45,7 @@ flowchart LR
 1. **Pre-flight utan konflikt:** Verifierar `Npcap`, `WinDivert` / `GoodbyeDPI`, `AdGuardHome` på `53`-porten och autodetekterar det faktiska LAN-undernätverket, länkdörren och aktiverat `\Device\NPF_{GUID}`-gränssnittet.
 2. **DLS Mitigation x86:** Den officiella Snort 2.9.20 Win64 installer kopierar 32-bitars DLS Winpchap (`wpcap.dll`, `Packet.dll`, `WanPacket.dll`, `npptools.dll`) på `C:\Snort\bin\`. Integratorn tar automatiskt bort dem till `C:\Snort\bin\legacy-x86-winpcap-bak\` och utmanar `C:\Windows\System32\Npcap` på `PATH` och `AppEnvironmentExtra`.
 3. **Validated Configure:** genererar `C:\Snort\etc\snort.conf` från `config/snort.conf.template` (med `config checksum_mode: none` för att tolerera *TCP checksum offload*) och installerar `config/local.rules` (55 regler). Giltigt med `snort.exe -T -c C:\Snort\etc\snort.conf`.
-4.  **Service och uppgifter:** Registrering `SnortIDS` spår **NSSM** (`AppDirectory=C:\Snort\bin` Enhet `npcap`), uppgifter `Snort_Notify_Watcher` (minsta privilegier) `S-1-5-19`), `Snort_LogRotate` och `Snort_Health` (var 5 min, mutex aktie) `Global\\FortressSnortService` med vakthund), fixerad Npcap `AdminOnly=1` och uppdateringar `C:\AdGuardHome\watchdog.ps1` + `fortress.manifest.json`. `verify_snort.ps1` och `snort-manager.ps1` sammanfaller med förvaringsbror `jpscalero/snort-fortress` v1.1.0.
+4.  **Service och uppgifter:**Registrering `SnortIDS` spår**NSSM** (`AppDirectory=C:\Snort\bin` Enhet `npcap`), uppgifter `Snort_Notify_Watcher` (minsta privilegier) `S-1-5-19`), `Snort_LogRotate` och `Snort_Health` (var 5 min, mutex aktie) `Global\\FortressSnortService` med vakthund), fixerad Npcap `AdminOnly=1` och uppdateringar `C:\AdGuardHome\watchdog.ps1` + `fortress.manifest.json`. `verify_snort.ps1` och `snort-manager.ps1` sammanfaller med förvaringsbror `jpscalero/snort-fortress` v1.1.0.
 
 ```powershell
 # Simular sin cambios (Administrador)
@@ -80,7 +80,7 @@ Alla regler använder dynamiska variabler (`$HOME_NET`, `$LOCAL_IP`, `$GATEWAY_I
 ## 5. Secure Push Alerts (`snort-notify.ps1`), Rotation och Watchdog
 
 * **Topic High Entropy kryptering med DPAPI:** När den distribueras, en 128-bitars (`fortress-snort-<32 hex>`) randomiserade ämne med `DPAPI LocalMachine` på `C:\Snort\etc\notify.env` (`ACL` begränsad till `SYSTEM`, `Administradores` och `SERVICIO LOCAL` / `S-1-5-19`) genereras.
-* **Misslyckad integritet (v2.2.10):** med `SNORT_NTFY_VIA_TOR=1` (kombination) **har ingen automatisk Fallback till `https-direct`**. Direktsändning är endast tillåten med `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` (explicit opt-in som avslöjar den faktiska IP) eller oberoende utan Tor. Varje försök använder `--max-time 8` med 2 försök och en ephemeral SOCKS5 referens (`--proxy-user`) för att tvinga en annan krets. Om Tor misslyckas kommer du att registrera `[WARN]` med fel och enastående händelser med backoff på 60 s för att undvika att blockera läsning av `alert.ids`. URL / ämne och token överförs aldrig på kommandoraden (tidsfil med begränsad ACL raderad från `finally`).
+* **Misslyckad integritet (v2.2.10):**med `SNORT_NTFY_VIA_TOR=1` (kombination)**har ingen automatisk Fallback till `https-direct`**. Direktsändning är endast tillåten med `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` (explicit opt-in som avslöjar den faktiska IP) eller oberoende utan Tor. Varje försök använder `--max-time 8` med 2 försök och en ephemeral SOCKS5 referens (`--proxy-user`) för att tvinga en annan krets. Om Tor misslyckas kommer du att registrera `[WARN]` med fel och enastående händelser med backoff på 60 s för att undvika att blockera läsning av `alert.ids`. URL / ämne och token överförs aldrig på kommandoraden (tidsfil med begränsad ACL raderad från `finally`).
 * **Fyllning v2.2.10:** tid filen `.curlcfg` skapas tom, blandar med `icacls` med faktiska ASids (`*S-1-5-18:F`, `*S-1-5-32-544:F`, `*S-1-5-19:R`) och endast kopior skrivs om `$LASTEXITCODE` är 0 (om du missar: `acl-failed-<código>`) `VER_SNORT.exe` (Unsigned WinForms Visor, `FileVersion 0.0.0.0`) drogs tillbaka från `C:\Snort` och bevarades som en extern ryggstöd. Använd `COMPROBAR_SNORT.cmd` eller `GESTOR_SNORT.cmd`.
 * **Antispam och integritet:** Grape alert bursts (DIY förtryck av allmän `20 s` / `60 s` på LAN upptäckt och toppen av 6 transporter varje `15 s`) och döljer interna okteter (`LAN(.xxx)`, `LAN-IPv6`).
 * **Full rotation:** `Snort_LogRotate` (`scripts/snort-logrotate.ps1`) dagligen `03:30` och varje `6 horas`: komprimera `alert.ids` medan du passerar `10 MB` i `C:\Snort\log\archive\alert-*.ids.zip` (behåller 14), rensar fångar `snort.log.*` mer än 24 h, **bevarar den senaste 10 NSSM inloggning** (`snort-service.stderr-*` / `stdout-*`) och brutna `notify\snort-notify.log` en `.old` om mer än 1 MB.
@@ -122,8 +122,8 @@ Pop-Location
 
 ## 7. Validering vid 1 Clic och Cleaner Reversion
 
-*  **Omfattande kontroll:** Dubbelklick **`COMPROBAR_SNORT.cmd`** (eller springa) `verify_snort.ps1`), som kontrollerar hela sviten **28/28** från fästningen (fästningen) `test_fortress.ps1`), status för `SnortIDS` + `npcap` + `WinDivert`, `snort -T` 55 regler, läsning/rotation av `alert.ids` Homework `Snort_Notify_Watcher`, push ntfy Tor och manifest SHA-256. **`GESTOR_SNORT.cmd`** (`snort-manager.ps1`) erbjuder 12 alternativ: status, varningar, regler, konfiguration, verifiering, service, rotation, meddelanden, integritet, rapport, uppgifter och hjälp.
-* **Fullständig och icke-destruktiv omvandling:** För att helt ta bort Snort (`SnortIDS` uppgifter, `C:\Snort` och lägga till ingångar till `PATH`) återställa `watchdog.ps1` och `fortress.manifest.json` original **orörd `AdGuardHome`, `tor`, `GoodbyeDPI`, `WinDivert` och `Npcap`**:
+*  **Omfattande kontroll:**Dubbelklick**`COMPROBAR_SNORT.cmd`**(eller springa) `verify_snort.ps1`), som kontrollerar hela sviten**28/28**från fästningen (fästningen) `test_fortress.ps1`), status för `SnortIDS` + `npcap` + `WinDivert`, `snort -T` 55 regler, läsning/rotation av `alert.ids` Homework `Snort_Notify_Watcher`, push ntfy Tor och manifest SHA-256.**`GESTOR_SNORT.cmd`** (`snort-manager.ps1`) erbjuder 12 alternativ: status, varningar, regler, konfiguration, verifiering, service, rotation, meddelanden, integritet, rapport, uppgifter och hjälp.
+* **Fullständig och icke-destruktiv omvandling:**För att helt ta bort Snort (`SnortIDS` uppgifter, `C:\Snort` och lägga till ingångar till `PATH`) återställa `watchdog.ps1` och `fortress.manifest.json` original**orörd `AdGuardHome`, `tor`, `GoodbyeDPI`, `WinDivert` och `Npcap`**:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1

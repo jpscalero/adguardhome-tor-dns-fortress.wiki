@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-Kontrollera sedan varje **-kap från utanför** efter dessa **8 faktiska**-test:
+Kontrollera sedan varje **-kap från utanför**efter dessa**8 faktiska**-test:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. Kontrollera att webbläsaren inte hoppar med sin egen DoH
 
-* Öppna **`chrome://policy`**, **`edge://policy`** eller **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* Öppna **`chrome://policy`**,**`edge://policy`**eller**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * I Firefox (`about:config`): `network.trr.mode` på `0` eller `5`.
 
 ---

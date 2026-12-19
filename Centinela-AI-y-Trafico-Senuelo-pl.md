@@ -35,7 +35,7 @@ $$$\ sigma =\ sqrt {\ frac {1} {N}\ sum _ {i = 1} {N} (\ Delta t _ i -\ bar {t})
 
 ### C Arbitraż kontekstowy z Gemini AI
 Gdy dziedzina jest wymieniona jako podejrzana przez wysoką entropię lub okresowy sygnał ostrzegawczy:
-1. **Odblokowany**: Domena i jej wskaźniki są wysyłane do **Gemini AI** API (kierowane przez Tor SOCKS5, gdy `AI_USE_TOR=1` z DPAPI klucz szyfrujący `config/.env` API) za pomocą polecenia kryminoanalityka.
+1. **Odblokowany**: Domena i jej wskaźniki są wysyłane do**Gemini AI** API (kierowane przez Tor SOCKS5, gdy `AI_USE_TOR=1` z DPAPI klucz szyfrujący `config/.env` API) za pomocą polecenia kryminoanalityka.
 2. **Cloud Infrastructure Świadomość**: Model rozróżnia między legalnymi domami chmur (Cloud Run, Azure, AWS, CDN) a prawdziwymi domenami złośliwego oprogramowania.
 3. **Blokada chirurgiczna**: Tylko jeśli model potwierdza werdykt jako `MALICIOUS`, zasada gorącego blokowania (`||dominio^`) zostanie wstrzyknięta do AdGuard Home korzystanie z API.
 4. **Czerwony Tor (`.onion`)** wyłączenie: Domeny Tor v3 (56 znaków przypadkowych) są pomijane przez projekt, aby uniknąć fałszywych pozytywnych podczas przeglądania Dark Web.
@@ -50,7 +50,7 @@ Nawet przy użyciu DNS zaszyfrowanych na Tor, obserwator sieci z dostępem do te
 
 ### W jaki sposób On działa
 1. **Katalog Beniign Domens:** Zawiera ponad 50 szanowanych i najbardziej renomowanych miejsc docelowych (międzynarodowe uniwersytety, projekty wolnego oprogramowania, agencje kosmiczne takie jak NASA / ESA, muzea i standardowe konsorcja, takie jak IETF i W3C).
-2. **Jitter Dynamic Anti- Finger:** Pytania nie są nadawane w regularnych odstępach czasu. Każdy program prośby następujący z konsekwentnym randomizowanym opóźnieniem pomiędzy **20 i 55 sekund**.
+2. **Jitter Dynamic Anti- Finger:**Pytania nie są nadawane w regularnych odstępach czasu. Każdy program prośby następujący z konsekwentnym randomizowanym opóźnieniem pomiędzy**20 i 55 sekund**.
 3. **Obecność:** Syntetyczny hałas przenika do rzeczywistych żądań i powstrzymuje ich od przeglądania i uniemożliwienia im wywołania, gdy tylko staną przed komputerem.
 
 ---

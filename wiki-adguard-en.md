@@ -31,13 +31,13 @@
 8. [Performance and Caché Optimist](#8-performance-and-caché-optimist-optimization)
 9. [Vivo Verification and Diagnosis Suite](#9-vire-verification-and-diagnosis-suite)
 10. [Maintenance, Security Copies and Recovery](#10-maintenance-security-and-recovery-copies)
-11. [Problem Resolution Matrix (Troublehooting)](#11-problem-resolution-matrix-troublehooting)
+11. [Problem Resolution Matrix (Troubleshooting)](#11-problem-resolution-matrix-troublehooting)
 
 ---
 
 ## 1. General vision and Philosophy of Design
 
-The system **AdGuard Home + Tor DNS Privacy Fortress** is a local perimetral defence station designed to transform any Windows workstation into a node with **immunity from mass surveillance**, **zero telemetry leaked**, **Filling of total censorship by IAPA** and **proactive protection from threats through artificial intelligence**.
+The system **AdGuard Home + Tor DNS Privacy Fortress**is a local perimetral defence station designed to transform any Windows workstation into a node with**immunity from mass surveillance**,**zero telemetry leaked**,**Filling of total censorship by IAPA**and**proactive protection from threats through artificial intelligence**.
 
 Unlike traditional DNS settings where requests are blindly delegated to public decision makers from big corporations (Cloudflare, Google) or to the telecommunications operator itself (IAPA):
 * **Zero Trust at Operator:** The IAPA only looks at TCP / UDP traffic indistinguishable and encrypted to the Tor network. Can't read what domain names consultations, what time and how often.
@@ -51,13 +51,13 @@ Unlike traditional DNS settings where requests are blindly delegated to public d
 
 | Threat Vector | Traditional Attack Mechanism | Mitigation Implemented at the fort |
 | :--- | :--- | :--- |
-| **IAPA Spieling /** Data Retention | Passive registration of DNS UDP consultations flat text (port 53) and navigation metadata. | **Tunnel Tor SOCKS5**: The DoH consultations travel through 3 Ionized leaps. For IAPA, local DNS traffic doesn't exist. |
+| **IAPA Spieling /**Data Retention | Passive registration of DNS UDP consultations flat text (port 53) and navigation metadata. |**Tunnel Tor SOCKS5**: The DoH consultations travel through 3 Ionized leaps. For IAPA, local DNS traffic doesn't exist. |
 | **Deep Package Inspection (DPI)** | State or ISP analysis of SNI (*Server Name Indication*) and RST hijacking. | **GoodbyeDPI + WinDivert**: TCP fragmentation at kernel level, tipping of SYN / ACK packets and host header forgery. |
-| **Fitted by** Traffic Correlation | Statistical models of timing that associate network activity with a personal identity. | **Decoy DNS Whitewashing**: Asymptomatic continuous DNS noise generation to academic sources with *jitter* randomized from 20 to 55 seconds. |
-| **Malware DGA and bad DNS Tunes** | Troyans that generate high order random domains to leap blacklists. | **Sentinel AI (Shannon's Entropy)**: Heuristic detection of DGA domains with $H (X) > $3.8 and instant preventive banishment with `NXDOMAIN`. |
+| **Fitted by**Traffic Correlation | Statistical models of timing that associate network activity with a personal identity. |**Decoy DNS Whitewashing**: Asymptomatic continuous DNS noise generation to academic sources with *jitter* randomized from 20 to 55 seconds. |
+| **Malware DGA and bad DNS Tunes**| Troyans that generate high order random domains to leap blacklists. |**Sentinel AI (Shannon's Entropy)**: Heuristic detection of DGA domains with $H (X) > $3.8 and instant preventive banishment with `NXDOMAIN`. |
 | **Balizas C2 (Command & Control)** | malware implants emitting *beacons regular* at regular time intervals. | **Sentinel AI (Temporary Variance Analysis)**: Standard deviation calculation ($\ sigma < 400\ text {ms} $) at consultation intervals. |
-| **Port 53 hijacking by Windows 11** | The `SharedAccess` service (ICS / Hyper-V) blocks port 53 for AdGuard Home. | **Injection into `IcsDnsEnabled = 0`** Record: DNS proxy deactivation at `ipnathlp.dll` and explicit socket assignment. |
-| **Faking and Faking** | Fraudulent DNS responses (DNS Spoofing / man-in-the-Middle). | **DNSSEC Closed + Parallel DoH**: Cryptographic Validation of RRSIG and Multijurisdictional Competitive Resolution |
+| **Port 53 hijacking by Windows 11**| The `SharedAccess` service (ICS / Hyper-V) blocks port 53 for AdGuard Home. |**Injection into `IcsDnsEnabled = 0`** Record: DNS proxy deactivation at `ipnathlp.dll` and explicit socket assignment. |
+| **Faking and Faking**| Fraudulent DNS responses (DNS Spoofing / man-in-the-Middle). |**DNSSEC Closed + Parallel DoH**: Cryptographic Validation of RRSIG and Multijurisdictional Competitive Resolution |
 
 ---
 
@@ -65,49 +65,50 @@ Unlike traditional DNS settings where requests are blindly delegated to public d
 
 ```mermaid
 flowchart TD
-    subgraph Host ["💻 Host Local (Windows 11)"]
-        Browser["🌐 Navegador (Brave / Chrome / Firefox)"]
+    subgraph Host ["💻 Local host (Windows 11)"]
+        Browser["🌐 Browser (Brave / Chrome / Firefox)"]
         Decoy["🎲 Decoy DNS Noise (decoy_dns.js)"]
-        Apps["📦 Aplicaciones del Sistema Operativo"]
-        
-        Browser -->|Petición UDP/TCP 0ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
-        Decoy -->|Tráfico Señuelo Jitter 20-55s| AGH
-        Apps -->|Petición UDP/TCP 0ms| AGH
+        Apps["📦 System applications"]
 
-        subgraph LocalDefense ["🧠 Módulos de Defensa Local"]
-            Centinela["🤖 Centinela AI (ai_dns_guard.js)<br/>• Entropía de Shannon DGA<br/>• Detección de Balizas C2<br/>• Inyección de Reglas NXDOMAIN"]
-            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Escaneos Nmap, SSH, RDP<br/>• Fugas DNS/DoT, WPAD, mDNS"]
-            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI, SnortIDS)<br/>• Arbitraje Puerto 53"]
-            Cache["⚡ RAM Optimistic Cache<br/>• 32 MB de RAM (~100k registros)<br/>• TTL Optimista 1m - 24h"]
+        Browser -->|UDP/TCP request 0 ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
+        Decoy -->|Decoy traffic jitter 20-55 s| AGH
+        Apps -->|UDP/TCP request 0 ms| AGH
+
+        subgraph LocalDefense ["🧠 Local defense modules"]
+            Centinela["🤖 AI Sentinel (ai_dns_guard.js)<br/>• Shannon DGA entropy<br/>• C2 beacon detection<br/>• NXDOMAIN rule injection"]
+            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Nmap, SSH, RDP scans<br/>• DNS/DoT leaks, WPAD, mDNS"]
+            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Service monitor (Tor, AGH, GDPI, SnortIDS)<br/>• Port 53 arbitration"]
+            Cache["⚡ RAM Optimistic Cache<br/>• 32 MB RAM (~100k records)<br/>• Optimistic TTL 1m-24h"]
         end
 
         AGH <--> Centinela
         AGH <--> Cache
-        Watchdog -.->|Supervisa y Auto-Repara| AGH
-        Watchdog -.->|Supervisa y Auto-Repara| TorProxy
-        Watchdog -.->|Supervisa y Auto-Repara| GDPI
-        Watchdog -.->|Supervisa y Auto-Repara| Snort
-        Snort -->|Alertas DPAPI vía SOCKS5| TorProxy
+        Watchdog -.->|Monitors and auto-repairs| AGH
+        Watchdog -.->|Monitors and auto-repairs| TorProxy
+        Watchdog -.->|Monitors and auto-repairs| GDPI
+        Watchdog -.->|Monitors and auto-repairs| Snort
+        Snort -->|DPAPI alerts via SOCKS5| TorProxy
     end
 
-    subgraph EvasionLayer ["🛡️ Capa Anti-Inspección (Kernel Space)"]
-        GDPI["⚡ GoodbyeDPI (WinDivert.sys)<br/>• Segmentación TCP de paquetes SNI<br/>• Inyección de cabeceras HTTP desfasadas<br/>• Evasión de Bloqueos Regionales"]
+    subgraph EvasionLayer ["🛡️ Anti-inspection layer (Kernel Space)"]
+        GDPI["⚡ GoodbyeDPI (WinDivert64.sys)<br/>• TCP segmentation of SNI packets<br/>• Fake Host header<br/>• SNI obfuscation"]
     end
 
-    subgraph AnonymityLayer ["🧅 Capa de Anonimización (Tor Network)"]
-        TorProxy["🧅 Tor SOCKS5 Gateway (127.0.0.1:9050)"]
-        OnionDNS["🧅 Tor Native DNS Resolver (127.0.0.1:5350)"]
+    subgraph AnonymityLayer ["🧅 Anonymization layer (Tor network)"]
+        DoHBridge["🔌 DoH/Tor bridge (127.0.0.1:5336)"]
+        TorProxy["🧅 Tor SOCKS5 gateway (127.0.0.1:9050)"]
+        OnionDNS["🧅 Tor native DNS resolver (127.0.0.1:5350)"]
     end
 
-    subgraph Internet ["🌍 Red Externa (DNS-over-HTTPS)"]
-        Resolvers["🔒 Quad9 primario + Cloudflare respaldo vía Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare fallback)<br/>• EDNS0 Padding + DNSSEC validado"]
-        OnionNet["🧅 Servicios Ocultos (.onion Hidden Services)"]
+    subgraph Internet ["🌍 External network (DNS-over-HTTPS)"]
+        Resolvers["🔒 Quad9 primary + Cloudflare backup via Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare)<br/>• EDNS0 Padding + validated DNSSEC"]
+        OnionNet["🧅 Tor network (.onion hidden services)"]
     end
 
-    AGH -->|Puente local 5336| TorProxy
-    AGH -->|Consultas específicas .onion| OnionDNS
-    TorProxy --> GDPI
-    GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
+    AGH -->|DNS loopback 5336| DoHBridge
+    DoHBridge -->|SOCKS5 9050| TorProxy
+    AGH -->|Queries .onion| OnionDNS
+    TorProxy -->|Encrypted 3-hop tunnel| Resolvers
     OnionDNS --> OnionNet
 ```
 
@@ -123,7 +124,7 @@ AdGuard Home acts as the coordinating brain of architecture:
 *  **High-risk TLDS blocking:** They are automatically refused by `$deny` domains completed at `.zip` and `.mov` to prevent *autograph phishing* and performing malicious files.
 
 ### 4.2. DoH bridge over Tor (SOCKS5 + DNS.ion)
-*  **Why not? `http_proxy` directly for DNS:** In AdGuard Home `http_proxy: socks5://127.0.0.1:9050` cover only the HTTP management client (download of lists / updates); `dnsproxy` Can't stand `socks5://` as upstream DNS. That's why all standard queries travel by **`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** with rotation `IsolateSOCKSAuth`.
+*  **Why not? `http_proxy` directly for DNS:**In AdGuard Home `http_proxy: socks5://127.0.0.1:9050` cover only the HTTP management client (download of lists / updates); `dnsproxy` Can't stand `socks5://` as upstream DNS. That's why all standard queries travel by**`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** with rotation `IsolateSOCKSAuth`.
 * **Native Domain Resolution `.onion`:**
   ```yaml
   - '[/onion/]127.0.0.1:5350'
@@ -159,7 +160,7 @@ A continuous loop monitoring process run under the `NT AUTHORITY\SYSTEM` account
 4. It keeps the `GoodbyeDPI`, `Centinela AI`, `Decoy Traffic` and, if Snort is installed, monitors the NSSM `SnortIDS` service, `C:\Snort\log\alert.ids`'s growth / existence and `Snort_Notify_Watcher`'s watch.
 
 ### 4.7. IRS Liabilities and Security alerts (`Snort 2.9.x Win64 + Npcap`)
-*  **Native partnership:** `scripts/setup-snort.ps1` deployes **Snort 2.9.x Win64** in passive mode about the LAN physical adapter by **Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), coexisting without conflict with `WinDivert64.sys` (`GoodbyeDPI`) and with an automatic deviation from Winpchap x86 to `legacy-x86-winpcap-bak\`.
+*  **Native partnership:**`scripts/setup-snort.ps1` deployes**Snort 2.9.x Win64**in passive mode about the LAN physical adapter by**Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), coexisting without conflict with `WinDivert64.sys` (`GoodbyeDPI`) and with an automatic deviation from Winpchap x86 to `legacy-x86-winpcap-bak\`.
 *  **55 local rules (`config/local.rules`):** They detect access to monitored domains, CRI pings at LAN, Nmap scans (SYN / FIN / XMAS / NULL / Payload), SSH attempts (`:22`) and RDP (`:3389`), DNS leaking (`:53`) / DoT (`:853`), traffic `mDNS` / `LLMNR` / `NBT-NS` and attacks `WPAD`.
 * **Notifications `ntfy` DPAPI via Tor (`scripts/snort-notify.ps1`) and Rotation (`scripts/snort-logrotate.ps1`):** Vigila `alert.ids` under minimum privileges (`S-1-5-19`), figure the URL / topic with DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`), sanitizes internal ips and rotates the compressed login at `C:\Snort\log\archive\`. A complete guide to [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11-en).
 
@@ -168,7 +169,7 @@ A continuous loop monitoring process run under the `NT AUTHORITY\SYSTEM` account
 ## 5. The Retirement of Port 53 at Windows 11 (`ipnathlp.dll`)
 
 ### Forensic Diagnosis
-On Windows 11 and Windows 10, while enabling components such as **Hyper-V**, **WSL2** and **Mobile Wireless Coverage Zone (Hotspot)**, the operating system generates virtual network adaptors (such as `vEthernet (Default Switch)`).
+On Windows 11 and Windows 10, while enabling components such as **Hyper-V**,**WSL2**and**Mobile Wireless Coverage Zone (Hotspot)**, the operating system generates virtual network adaptors (such as `vEthernet (Default Switch)`).
 
 To provide connectivity to these virtual adaptors, Windows starts **`SharedAccess` (**) service. The responsible library (`C:\Windows\System32\ipnathlp.dll`) contains an archaic proxy DNS server that links to `0.0.0.0:53 UDP` using the `SO_EXCLUSIVEADDRUSE` socket flag.
 
@@ -239,7 +240,7 @@ The installer shall run accordingly:
 1. **Avoid DoH Internal Forced onto Numeric IPS:**
 Chromium strictly validates SSL certificates when using DNS-Over-HTTPS directly. To make the best use of the fortress's Tor pipeline at 0 ms:
    * Go to: `Configuración` > `Privacidad y Seguridad` > `Seguridad`.
-   * In **using** secure DNS Section, select **"with your current service provider"** (or remove it for clear use of `127.0.0.1` OS).
+   * In **using**secure DNS Section, select**"with your current service provider"** (or remove it for clear use of `127.0.0.1` OS).
 2. **Encrypted Customer Hello (ECH):**
 Brave and Chrome have ECH support. Following AdGuard Home's resolution of HTTPS (Type 65) requests with upstream server parameters, the browser will automatically negotiate ECH with supported sites (such as CloudFlare and GitHub), cipher the SNI in the TLS handshake.
 3. **Relaunch of the Browser:**
@@ -323,7 +324,7 @@ Copy-Item "C:\AdGuardHome\AdGuardHome.yaml" "C:\AdGuardHome\AdGuardHome.backup.$
 
 ---
 
-## 11. Problem Resolution Matrix (Troublehooting)
+## 11. Problem Resolution Matrix (Troubleshooting)
 
 | Observed symptoms | probable root cause | Immediate solution |
 | :--- | :--- | :--- |

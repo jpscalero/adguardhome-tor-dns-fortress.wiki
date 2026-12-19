@@ -15,7 +15,7 @@ Ao configurar o IP da máquina onde a fortaleza reside como o servidor DNS prim�
 
 ### Passos gerais:
 1. Acesse a interface web do seu roteador (geralmente `http://192.168.1.1` ou gateway da rede local).
-2. Para o **Local Network Setup Section (LAN)** > **DHCP** Server.
+2. Para o **Local Network Setup Section (LAN)**>**DHCP** Server.
 3. Localiza servidores **DNS**:
    * **DNS Primário:** Digite o endereço IP local do seu computador com a fortaleza (exemplo: `192.168.1.50`).
    * **DNS Secundário:** **DIJALO EM BLANCO** ou colocar o mesmo IP (`192.168.1.50`).
@@ -29,11 +29,11 @@ Ao configurar o IP da máquina onde a fortaleza reside como o servidor DNS prim�
 
 Muitos dispositivos IoT (como o Google Chromecast, Samsung / LG Smart TV ou Roku) fixam endereços DNS codificados em seu firmware (como `8.8.8.8` ou `8.8.4.4`), ignorando opções de servidor DHCP.
 
-Se você estiver usando um roteador avançado (**OpenWt**, **pfSense**, **OPNsense**, **MikroTik** ou firmware **Assuchrt-Merlin**), você pode forçar o roteamento por meio de regras de firewall:
+Se você estiver usando um roteador avançado (**OpenWt**,**pfSense**,**OPNsense**,**MikroTik**ou firmware**Assuchrt-Merlin**), você pode forçar o roteamento por meio de regras de firewall:
 
 ### Artigo 1.o Porto 53 (NAT Port Forwarding)
 Capturar qualquer pedido DNS que tenta sair para a Internet e enviá-los de volta para AdGuard Home:
-* Protocolo **:** UDP e TCP
+* **Protocolo:** UDP e TCP
 * **Porto de origem:** Qualquer porta
 * **Porto de Destino:** `53`
 * **Redirection Destination:** `192.168.1.50:53`
@@ -43,27 +43,27 @@ Capturar qualquer pedido DNS que tenta sair para a Internet e enviá-los de volt
 
 ### Regra 2: Expandir DNS (DoT)
 Impede dispositivos usando DoT na porta 853 para pular filtros locais:
-* Acção **:** `REJECT` ou `DROP`
-* Protocolo **:** TCP
+* **Acção:** `REJECT` ou `DROP`
+* **Protocolo:** TCP
 * **Porto de Destino:** `853`
 
 ---
 
 ## 📱 3. Configuração dos Dispositivos Móveis
 
-### Android (ligado à rede local sem fio)
-1. Ir para **** Ajustes > **Red e Internet** > **Wi-Fi**.
-2. Mantenha seu Wi-Fi e selecione **para modificar** (ou Gear Icon).
-3. Desdobre **Opções avançadas** > **Ajustes IP** > Alterar *DHCP* a **Static**.
-4. Digite:
+### Android (ligado à rede Wi-Fi local)
+1. Aceda a **Definições** > **Rede e Internet** > **Wi-Fi**.
+2. Prima sem soltar a sua rede Wi-Fi e selecione **Modificar rede** (ou o ícone de engrenagem).
+3. Expanda **Opções avançadas** > **Definições de IP** > Altere de *DHCP* para **Estático**.
+4. Introduza:
    * **DNS 1:** `192.168.1.50` (IP do seu servidor AdGuard Home).
    * **DNS 2:** `192.168.1.50`.
 
-### Apple iOS / ipadOS
-1. Ir para ajustes **** > **Wi-Fi**.
-2. Toque no botão de informação **(i)** com sua rede WiFi conectada.
-3. Dobre e selecione **Configurar** DNS > Mudar para **Manual**.
-4. Elimina qualquer servidor existente e adiciona apenas:
+### Apple iOS / iPadOS
+1. Aceda a **Definições** > **Wi-Fi**.
+2. Toque no botão de informação **(i)** junto à sua rede Wi-Fi ligada.
+3. Deslize para baixo e selecione **Configurar DNS** > Mude para **Manual**.
+4. Remova qualquer servidor existente e adicione apenas:
    * `192.168.1.50`
 
 ---
@@ -74,16 +74,16 @@ Para desfrutar da fortaleza (AdGuard Home + Tor) enquanto utiliza dados móveis 
 
 ```mermaid
 flowchart LR
-    Mobile["📱 Móvil en 4G/5G / Red Wi-Fi Pública"] -->|Túnel Cifrado WireGuard/Tailscale| HomeHost["💻 Servidor Fortaleza (192.168.1.50)"]
-    HomeHost --> AGH["🛡️ AdGuard Home (Puerto 53)"]
+    Mobile["📱 Telemóvel em 4G/5G / rede Wi-Fi pública"] -->|Túnel encriptado WireGuard/Tailscale| HomeHost["💻 Servidor Fortaleza (192.168.1.50)"]
+    HomeHost --> AGH["🛡️ AdGuard Home (porta 53)"]
     AGH --> Tor["🧅 Circuito Tor SOCKS5"]
-    Tor --> Internet["🌍 DoH Neutral / Unbound"]
+    Tor --> Internet["🌍 DoH neutro / Unbound"]
 ```
 
-1. Instale **Tailscale** ou **WireGuard** em sua máquina fortaleza.
+1. Instale **Tailscale**ou**WireGuard** em sua máquina fortaleza.
 2. Configure AdGuard Home para ouvir a interface virtual da VPN (adicionando IP dedicado da Tailscale para `bind_hosts` no `AdGuardHome.yaml`).
-3. No aplicativo móvel da Tailscale, selecione a máquina fortaleza como seu **Global Nameserer** e ative **local Override DNS**.
-4. Resultado do **:** Todo o seu tráfego DNS móvel fora de casa irá viajar cifra para o seu PC e irá sair através da rede Tor através do AdGuard Home.
+3. No aplicativo móvel da Tailscale, selecione a máquina fortaleza como seu **Global Nameserer**e ative**local Override DNS**.
+4. **Resultado:** Todo o seu tráfego DNS móvel fora de casa irá viajar cifra para o seu PC e irá sair através da rede Tor através do AdGuard Home.
 
 ---
 *Updated documentation at v2.2.10 Check [Languages](Idiomas-pt) for the 12 gates and traduzed repository documents.*

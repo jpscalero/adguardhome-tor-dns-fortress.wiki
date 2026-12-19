@@ -35,7 +35,7 @@ $$\ sigma =\ sqrt {\ frac {1} {N}\ sum   {i = 1} {N} (\ Delta t   i -\ bar {t}) 
 
 ### C Kontextuelle Schlichtung mit Gemini AI
 Wenn eine Domäne als durch hohe Entropie oder periodisches Leuchtfeuer vermutet aufgeführt ist:
-1. **Entsperrt**: Die Domäne und ihre Metriken werden an die **Gemini AI** API gesendet (durch Tor SOCKS5 geleitet, wenn `AI_USE_TOR=1` mit DPAPIs `config/.env`-Verschlüsselungsschlüssel-API) unter Verwendung einer Bedrohungs-Forensik-Analystenaufforderung.
+1. **Entsperrt**: Die Domäne und ihre Metriken werden an die**Gemini AI** API gesendet (durch Tor SOCKS5 geleitet, wenn `AI_USE_TOR=1` mit DPAPIs `config/.env`-Verschlüsselungsschlüssel-API) unter Verwendung einer Bedrohungs-Forensik-Analystenaufforderung.
 2. **Cloud Infrastructure Bewusstsein**: Das Modell unterscheidet zwischen legitimen Cloud-Pits (Cloud Run, Azure, AWS, CDNs) und echten Malware-Domänen.
 3. **Chirurgische Blockade**: Nur wenn das Modell das Urteil als `MALICIOUS` bestätigt, wird die Hot Blocking Rule (`||dominio^`) über seine API in AdGuard Home injiziert.
 4. **Red Tor (`.onion`)** Ausschluss: Die Tor v3-Domänen (56 Zeichen Zufallsgruben) werden vom Design weggelassen, um beim Surfen im Dark Web falsches Positiv zu vermeiden.
@@ -50,7 +50,7 @@ Selbst mit DNS, das auf Tor verschlüsselt ist, kann ein Netzwerkbeobachter mit 
 
 ### Wie er Decoy operiert
 1. **Katalog der Benign Domains:** enthält mehr als 50 angesehene und renommierteste Reiseziele (internationale Universitäten, Freie-Software-Projekte, Raumfahrtagenturen wie NASA / ESA, Museen und Standardkonsortien wie IETF und W3C).
-2. **Jitter Dynamic Anti-Finger:** Anfragen werden nicht in regelmäßigen Abständen gesendet. Jedes Anforderungsprogramm folgt mit einer konsistenten randomisierten Verzögerung zwischen **20 und 55 Sekunden**.
+2. **Jitter Dynamic Anti-Finger:**Anfragen werden nicht in regelmäßigen Abständen gesendet. Jedes Anforderungsprogramm folgt mit einer konsistenten randomisierten Verzögerung zwischen**20 und 55 Sekunden**.
 3. **Präsenzgewinn:** Das synthetische Rauschen endet mit tatsächlichen Anfragen und verhindert, dass sie surfen und schlussfolgern, sobald sie dem Computer gegenüberstehen.
 
 ---

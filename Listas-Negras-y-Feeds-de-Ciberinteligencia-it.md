@@ -15,7 +15,7 @@ Il forte include una selezione curva di filtri di blocco che combinano la protez
 | :--- | :--- | :--- | :---: |
 | **AdGuard DNS Filter** | Team AdGuard | Ads, banner di telemetria e analisi web globale. | ~60.000 |
 | **AdWay Blocklist predefinito** | Fonte aperta della Comunità | Domini pubblicitari e telemetria specifici per gli ecosistemi mobili e applicativi. | ~15.000 |
-| **OISD Blocklist Piccolo** | Stephan Schilders (OISD) | Elenco di pensionamento con **zero falso** positivo. Blocca la traccia senza rompere la navigazione legittima. | ~45.000 |
+| **OISD Blocklist Piccolo**| Stephan Schilders (OISD) | Elenco di pensionamento con**zero falso** positivo. Blocca la traccia senza rompere la navigazione legittima. | ~45.000 |
 | **Il Big Blocklist** | Dreadwing | Consolidamento globale di server pubblicitari metrici, telemetriche e invasivi. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Indirizzi e domini con attività confermata di distribuzione di exploit e Trojan. | ~1.500 |
 | **Phying Army** | Progetto dell'esercito di Phying | Campagne attive con furto di credito, suplantazione bancaria e malware bancari. | ~35.000 |
@@ -85,8 +85,8 @@ Esportazione di impulsi di minaccia in formato elenco host.
 
 ### Come aggiungere:
 1. Inserisci il pannello AdGuard Home a `http://127.0.0.1`.
-2. **** Filtri > **Zacking Liste**.
-3. Fare clic su **Aggiungi** > **Per aggiungere un elenco personalizzato**.
+2. Vai su **Filtri** > **Liste di blocco DNS**.
+3. Fare clic su **Aggiungi**>**Per aggiungere un elenco personalizzato**.
 4. Inserisci il nome e l'URL del feed. AdGuard Home scaricherà e compila l'elenco automaticamente nella memoria RAM e lo aggiornerà a intervalli programmati.
 
 ---

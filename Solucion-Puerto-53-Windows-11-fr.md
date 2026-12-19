@@ -2,7 +2,7 @@
 
 [Español](Solucion-Puerto-53-Windows-11) · [English](Solucion-Puerto-53-Windows-11-en) · [Français](Solucion-Puerto-53-Windows-11-fr) · [Deutsch](Solucion-Puerto-53-Windows-11-de) · [Português](Solucion-Puerto-53-Windows-11-pt) · [Italiano](Solucion-Puerto-53-Windows-11-it) · [Polski](Solucion-Puerto-53-Windows-11-pl) · [Русский](Solucion-Puerto-53-Windows-11-ru) · [中文](Solucion-Puerto-53-Windows-11-zh) · [العربية](Solucion-Puerto-53-Windows-11-ar) · [Ελληνικά](Solucion-Puerto-53-Windows-11-el) · [Svenska](Solucion-Puerto-53-Windows-11-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18): La documentation** alignée sur v2.2.10 La véritable vérification de sécurité et d'intégrité UDP renforce la récupération du port 53 sans toucher `ServiceDll`. · Langues [](Idiomas-fr) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18): La documentation** alignée sur v2.2.10 La véritable vérification de sécurité et d'intégrité UDP renforce la récupération du port 53 sans toucher `ServiceDll`. · Langues [Langues](Idiomas-fr) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Cet article documente la procédure technique de bas niveau pour résoudre la collision entre le service `SharedAccess` (ICS / Hyper-V) et les serveurs DNS locaux comme **AdGuard Home**.
@@ -11,7 +11,7 @@ Cet article documente la procédure technique de bas niveau pour résoudre la co
 
 ## 🔍 Description du problème
 
-Sous Windows 11, le service système `SharedAccess` (Internet Sharing) est systématiquement initié par le **Host Network Service (`hns`)** ou par le commutateur par défaut **depuis Hyper-V** (`vEthernet (Default Switch)`).
+Sous Windows 11, le service système `SharedAccess` (Internet Sharing) est systématiquement initié par le **Host Network Service (`hns`)**ou par le commutateur par défaut**depuis Hyper-V** (`vEthernet (Default Switch)`).
 
 La bibliothèque `C:\Windows\System32\ipnathlp.dll` lance un serveur DNS proxy à `0.0.0.0:53 UDP` avec la directive `SO_EXCLUSIVEADDRUSE`.
 
@@ -89,4 +89,4 @@ LocalAddress LocalPort OwningProcess Proceso
 Le port `53` reste 100% libre et exclusivement contrôlé par AdGuard Home.
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

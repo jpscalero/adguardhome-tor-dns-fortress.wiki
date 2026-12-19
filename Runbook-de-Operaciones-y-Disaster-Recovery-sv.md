@@ -115,7 +115,7 @@ Clear-DnsClientCache
 **återhämtning:**
 Watchdog (`watchdog.ps1`) och `fortress-analyzer.ps1` omstart tjänster och flytta till den konfigurerade nedgången om det behövs. För manuell intervention:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# Diagnostisera Tor-utgång och assisterad aktivering av obfs4/snowflake-broar om ISP blockerar Tor
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -130,13 +130,13 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 **Symptom:** `ERR_ADDRESS_INVALID` visas medan andra webbplatser normalt laddas och `SnortIDS`-tjänsten aktiveras.
 **Diagnos och lösning:**
 **Snort fungerar i passiv IDS-läge och blockerar aldrig webbtrafik.** Det felet händer när AdGuard Home svarar `0.0.0.0` eftersom tjänsten är blockerad i `filtering.blocked_services.ids` eller en anpassad `C:\AdGuardHome\AdGuardHome.yaml`-regel:
-1. Kontrollera `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) eller `http://127.0.0.1` webbpanel > **Filters** > **Stängda tjänster**.
+1. Kontrollera `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) eller `http://127.0.0.1` webbpanel > **Filters**>**Stängda tjänster**.
 2. Vik tjänsten eller lägg till undantag för **anpassade regler** och kör `Clear-DnsClientCache`.
 
 ---
 
 ### Scenario E: Internetklippning vid universitetet, orsakar portal eller använder VPN + DNS
-Om den bärbara datorn förlorar sitt nätverk på ett universitet *eduroam* fängslande portal, brandvägg blockering av Tor) eller när du aktiverar en VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *PrononVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` Styrka `127.0.0.1` på VPN-gränssnitt och WFP-regler blockerar `:53` NRPT eller `HaGeZi filter_52` blockera VPN-servern, kolla in hela spelboken för samexistens och tydlig tidspaus på **[Rees-Universitary-VPN-and -Course-från -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-sv)**.
+Om den bärbara datorn förlorar sitt nätverk på ett universitet *eduroam* fängslande portal, brandvägg blockering av Tor) eller när du aktiverar en VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *ProtonVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` Styrka `127.0.0.1` på VPN-gränssnitt och WFP-regler blockerar `:53` NRPT eller `HaGeZi filter_52` blockera VPN-servern, kolla in hela spelboken för samexistens och tydlig tidspaus på **[Rees-Universitary-VPN-and -Course-från -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-sv)**.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. noll självförtroende check (kontrollera att ingenting är falskt)
 
-För att validera från externa interna sviter som varje block, anonymiza, upptäcker på `alert.ids` och autorectimatates med faktiska funktionsfel, kontrollera med de 8 empiriska och destruktiva testerna på **[Verificaciones -Jero-Consuanza - och -](Verificacion-Cero-Confianza-y-Auditorias-sv)** Audits.
+För att validera utanför de interna testsviterna att allt blockerar, anonymiserar, upptäcker i `alert.ids` och självläker efter verkliga fel, se de 8 empiriska och destruktiva testerna i **[Zero Trust-verifiering och revisioner](Verificacion-Cero-Confianza-y-Auditorias-sv)**.
 
 ---
 *Uppdaterad dokumentation på v2.2.10 Kontrollera [-språk](Idiomas-sv) för de 12 portarna och översatta lagringsdokumenten.*

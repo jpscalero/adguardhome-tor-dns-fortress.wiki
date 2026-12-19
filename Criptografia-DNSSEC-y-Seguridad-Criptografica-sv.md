@@ -5,9 +5,9 @@
 > **uppdaterad v2.2.10 (2026-12-18):** kryptografisk övervakning av installatören (SHA-256 och Authenticode `AdGuardHome.exe`), SHA-256 integritetsmanifold av 49 filer i `C:\AdGuardHome` och DPAPI generation av ntfy ämne. [språk](Idiomas-sv) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-I arkitekturen av fästningen löser kryptering av transportkanalen (DoH om Tor) **konfidentialitet** och **anonymitet** men **äkthet** information vid dess källa.
+I arkitekturen av fästningen löser kryptering av transportkanalen (DoH om Tor) **konfidentialitet**och**anonymitet**men**äkthet** information vid dess källa.
 
-För att säkerställa att ingen kan föröka DNS-svaret implementerar systemet **DNSSEC (Domain Name System Security Extensions)** och en **Bugus NXDOMAIN**-detekteringsmodul.
+För att säkerställa att ingen kan föröka DNS-svaret implementerar systemet **DNSSEC (Domain Name System Security Extensions)**och en**Bugus NXDOMAIN**-detekteringsmodul.
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC lägger till digitala signaturer i DNS-registren baserat på asymmetrisk 
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Rotzon (.) / rot-KSK (ICANN)"] -->|DS-signatur| TLD["🔑 TLD-zon (.org / .com) / zonens ZSK / KSK"]
+    TLD -->|DS-signatur| Domain["🔑 Domänzon (github.com) / domänens publika nyckel"]
+    Domain -->|RRSIG-signatur| Record["📄 A- / AAAA- / HTTPS-poster (verifierade data)"]
+
+    subgraph ValidacionLocal ["🛡️ Kryptografisk validering i AdGuard Home"]
+        Record -.->|RRSIG-kontroll| Validator["Lokal kryptografisk beräkning (enable_dnssec: true)"]
+        Validator -->|Giltig signatur| Trust["✅ Autentisk och oförändrad"]
+        Validator -->|Ogiltig signatur / manipulation| Drop["🚨 SERVFAIL (angrepp blockerat)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **RRSIG (Resource Record Signature):** innehåller datoriserad digital signatur på en uppsättning loggar (RRRset) med hjälp av områdets privata nyckel.
 2. **DNSKEY:** innehåller den offentliga nyckeln som används av AdGuard Home för att validera `RRSIG`-signaturen.
 3. **DS (delegationssignal):** *Hash* kryptografiska nyckel `DNSKEY` publicerad i faderområdet (t.ex. g. i `.com` för domän `ejemplo.com`), skapa en oavbruten kedja upp till rotnyckeln i ICANN.
-4. **NSEC / NSEC3 (Nästa säkra rekord):** Intruderad kryptografisk demonstration att en **-domän inte existerar**, hindrar mellanhänder från att uppfinna svar eller avskaffa legitima domäner.
+4. **NSEC / NSEC3 (Nästa säkra rekord):**Intruderad kryptografisk demonstration att en**-domän inte existerar**, hindrar mellanhänder från att uppfinna svar eller avskaffa legitima domäner.
 
 ---
 
@@ -86,7 +86,7 @@ dns:
 | **DNS Plano (UDP 53)** | ❌ Nej | ❌ Nej | ❌ No (IP utsatt för IPS och server) | ❌ Nula |
 | **DNS-over-TLS (DoT 853)** | ✅ TLS | ⚠️ endast om det finns DNSSEC | ❌ No (IP utsatt för server) | ⚠️ Poor (port 853 lätt blockerad) |
 | **DNS-Over-HTTPS (DoH 443)**| ✅ TLS | ⚠️ endast om det finns DNSSEC | ❌ No (IP utsatt för server) | 🟡 Media (blandad med 443 webbtrafik) |
-| **Fortaleza (DoH + Tor + DNSSEC + GDPI)** | ✅ TLS + Tor | ✅ **Riptography DNSSEC** | ✅ **100% Anonym (Tor Departure Node IP)** | ✅ **Maximum (WinDivert fragmentering TCP)** |
+| **Fortaleza (DoH + Tor + DNSSEC + GDPI)**| ✅ TLS + Tor | ✅**Riptography DNSSEC**| ✅**100% Anonym (Tor Departure Node IP)**| ✅**Maximum (WinDivert fragmentering TCP)** |
 
 ---
 *Uppdaterad dokumentation på v2.2.10 Kontrollera [-språk](Idiomas-sv) för de 12 portarna och översatta lagringsdokumenten.*

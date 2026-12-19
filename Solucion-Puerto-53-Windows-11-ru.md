@@ -2,7 +2,7 @@
 
 [Español](Solucion-Puerto-53-Windows-11) · [English](Solucion-Puerto-53-Windows-11-en) · [Français](Solucion-Puerto-53-Windows-11-fr) · [Deutsch](Solucion-Puerto-53-Windows-11-de) · [Português](Solucion-Puerto-53-Windows-11-pt) · [Italiano](Solucion-Puerto-53-Windows-11-it) · [Polski](Solucion-Puerto-53-Windows-11-pl) · [Русский](Solucion-Puerto-53-Windows-11-ru) · [中文](Solucion-Puerto-53-Windows-11-zh) · [العربية](Solucion-Puerto-53-Windows-11-ar) · [Ελληνικά](Solucion-Puerto-53-Windows-11-el) · [Svenska](Solucion-Puerto-53-Windows-11-sv)
 
-> **Updated v2.2.10 (2026-12-18): Документация** приведена в соответствие с v2.2.10 Настоящие проверки UDP Failsafe и целостности усиливают восстановление порта 53, не касаясь `ServiceDll`. Языки [](Idiomas-ru) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Updated v2.2.10 (2026-12-18): Документация** приведена в соответствие с v2.2.10 Настоящие проверки UDP Failsafe и целостности усиливают восстановление порта 53, не касаясь `ServiceDll`. Языки [Языки](Idiomas-ru) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 В этой статье документируется низкоуровневая техническая процедура решения столкновения между сервисом `SharedAccess` (ICS / Hyper-V) и локальными DNS-серверами **AdGuard Home**.
@@ -11,7 +11,7 @@
 
 ## Описание проблемы 🔍
 
-В Windows 11 системный сервис `SharedAccess` (Internet Sharing) последовательно инициируется **Host Network Service (`hns`)** или **Default Switch от Hyper-V** (`vEthernet (Default Switch)`).
+В Windows 11 системный сервис `SharedAccess` (Internet Sharing) последовательно инициируется **Host Network Service (`hns`)**или**Default Switch от Hyper-V** (`vEthernet (Default Switch)`).
 
 Библиотека `C:\Windows\System32\ipnathlp.dll` запускает прокси-сервер DNS в `0.0.0.0:53 UDP` с директивой `SO_EXCLUSIVEADDRUSE`.
 

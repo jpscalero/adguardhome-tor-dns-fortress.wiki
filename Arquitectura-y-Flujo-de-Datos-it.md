@@ -14,50 +14,50 @@ La Sezione denota attentamente il ciclo di vita di una consultazione DNS e come 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as 💻 Aplicación / Navegador
+    participant App as 💻 Applicazione / browser
     participant AGH as 🛡️ AdGuard Home (127.0.0.1:53)
-    participant Cache as ⚡ RAM Optimistic Cache
-    participant AI as 🤖 Centinela AI (Gemini vía Tor)
-    participant Bridge as 🔐 Puente DoH/Tor (:5336 / Unbound :5335)
+    participant Cache as ⚡ Cache RAM ottimistica
+    participant AI as 🤖 Sentinella IA (Gemini via Tor)
+    participant Bridge as 🔐 Ponte DoH/Tor (:5336 / Unbound :5335)
     participant TorSocks as 🧅 Tor SOCKS5 (127.0.0.1:9050)
     participant TorDNS as 🧅 Tor DNSPort (127.0.0.1:5350)
     participant GDPI as ⚡ GoodbyeDPI (WinDivert64.sys)
     participant Snort as 🔎 Snort 2.9.x IDS (Npcap)
-    participant TorExit as 🌐 Nodos de Salida Tor
-    participant Upstream as 🌍 DoH Neutrales (Quad9 / Cloudflare)
+    participant TorExit as 🌐 Nodi di uscita Tor
+    participant Upstream as 🌍 DoH neutro (Quad9 / Cloudflare)
 
-    App->>AGH: Consulta DNS UDP (ej. github.com o servicio.onion)
-    alt Dominio .onion (Servicio Oculto Dark Web)
-        AGH->>TorDNS: Enruta consulta hacia 127.0.0.1:5350
-        TorDNS-->>AGH: Devuelve IP virtual sintética (10.192.0.0/10)
-        AGH-->>App: Entrega IP virtual mapeada para navegación anónima
-    else Dominio en Caché RAM
-        AGH->>Cache: Búsqueda en memoria
-        Cache-->>AGH: Registro A/HTTPS válido
-        AGH-->>App: Respuesta Instantánea (0 ms)
-        Note over AGH,Upstream: Si el TTL expiró, refresca en segundo plano vía Tor
-    else Dominio Nuevo (Sin Caché)
-        AGH->>AI: Inspección heurística y filtrado por listas negras
-        alt Dominio Malicioso / DGA / Telemetría
-            AGH-->>App: NXDOMAIN / 0.0.0.0 (Bloqueado)
-        else Dominio Legítimo
-            AGH->>Bridge: Consulta DoH local o Unbound recursivo (:5335)
+    App->>AGH: Richiesta DNS UDP (es. github.com o servizio.onion)
+    alt Dominio .onion (servizio nascosto Dark Web)
+        AGH->>TorDNS: Instrada la richiesta a 127.0.0.1:5350
+        TorDNS-->>AGH: Restituisce IP virtuale sintetico (10.192.0.0/10)
+        AGH-->>App: Restituisce IP virtuale mappato per navigazione anonima
+    else Dominio nella cache RAM
+        AGH->>Cache: Ricerca in memoria
+        Cache-->>AGH: Record A/HTTPS valido
+        AGH-->>App: Risposta istantanea (0 ms)
+        Note over AGH,Upstream: Se il TTL è scaduto, aggiorna in background via Tor
+    else Nuovo dominio (non in cache)
+        AGH->>AI: Ispezione euristica e filtro con blacklist
+        alt Dominio maligno / DGA / telemetria
+            AGH-->>App: NXDOMAIN / 0.0.0.0 (Bloccato)
+        else Dominio legittimo
+            AGH->>Bridge: Richiesta DoH locale o Unbound ricorsivo (:5335)
             Bridge->>TorSocks: EDNS0 Padding RFC 8467 + IsolateSOCKSAuth
-            TorSocks->>GDPI: Flujo TCP local hacia Guard Nodes de Tor
-            GDPI->>TorExit: Evasión de DPI en kernel (fragmentación SNI / TCP)
-            TorExit->>Upstream: Entrega consulta cifrada DoH
-            Upstream-->>TorExit: Respuesta DoH con firma DNSSEC
-            TorExit-->>TorSocks: Retorna por el circuito de 3 saltos
-            TorSocks-->>Bridge: Respuesta verificada
-            Bridge-->>AGH: Devuelve respuesta limpia
-            AGH->>Cache: Almacena en RAM (32 MB / TTL optimista)
-            AGH-->>App: Entrega dirección IP verificada al cliente
+            TorSocks->>GDPI: Flusso TCP locale verso i nodi guardia Tor
+            GDPI->>TorExit: Elusione DPI nel kernel (frammentazione SNI / TCP)
+            TorExit->>Upstream: Consegna richiesta DoH cifrata
+            Upstream-->>TorExit: Risposta DoH con firma DNSSEC
+            TorExit-->>TorSocks: Ritorna attraverso il circuito a 3 salti
+            TorSocks-->>Bridge: Risposta verificata
+            Bridge-->>AGH: Restituisce risposta pulita
+            AGH->>Cache: Memorizza in RAM (32 MB / TTL ottimistico)
+            AGH-->>App: Consegna l'indirizzo IP verificato al dispositivo
         end
     end
 
-    Note over GDPI,Snort: Capa pasiva Npcap (sin interferir con WinDivert ni puerto 53)
-    Snort-->>Snort: Detecta escaneos Nmap, SSH/RDP, WPAD y fugas :53/:853
-    Snort->>TorSocks: Envía alertas ntfy DPAPI sanitizadas (snort-notify.ps1)
+    Note over GDPI,Snort: Livello Npcap passivo (senza interferire con WinDivert o porta 53)
+    Snort-->>Snort: Rileva scansioni Nmap, SSH/RDP, WPAD e perdite :53/:853
+    Snort->>TorSocks: Invia avvisi ntfy DPAPI sanitizzati (snort-notify.ps1)
 ```
 
 ---
@@ -65,10 +65,10 @@ sequenceDiagram
 ## 🛡️ Capo difensivo e scopo
 
 ### 1. Unità di ricezione locale (Socket Binding Explicit)
-* Prese **:** `127.0.0.1:53` e `::1:53` (UDP e TCP) più IPv4 locale dell'interfaccia attiva.
+* **Prese:** `127.0.0.1:53` e `::1:53` (UDP e TCP) più IPv4 locale dell'interfaccia attiva.
 * **Milling EDNS Customer Subnet (ECS):** Roast Fitted (`edns_client_subnet.enabled: false`). Nessun dato sulla posizione geografica del cliente o sottorete sono iniettati nella consultazione.
 * blocco **AAAA:** impedisce perdite di traffico attraverso tunnel IPv6 non crittografati.
-* Sincronizzazione dinamica della rete **:** Il Watchdog rileva automaticamente le modifiche IP a WiFi o DHCP e riconfigura le porte di collegamento per garantire la disponibilità continua.
+* **Sincronizzazione dinamica della rete:** Il Watchdog rileva automaticamente le modifiche IP a WiFi o DHCP e riconfigura le porte di collegamento per garantire la disponibilità continua.
 
 ### 2. Livello di ispezione euristica (`ai_dns_guard.js`)
 * Monitoraggio in tempo reale utilizzando `ai_dns_guard.js`.
@@ -81,7 +81,7 @@ sequenceDiagram
 * I sistemi di censura IPS passivi non sono in grado di ricostruire il pacchetto frammentato e consentire la connessione.
 
 ### 4. Riempimento, evasione e livello di trasporto anonimo (`doh-tor-bridge.js`, Unbound e Tor)
-* Qualsiasi richiesta a monte viaggia per impostazione predefinita tramite ponte locale **DoH / Tor (in inglese)`127.0.0.1:5336`)** su `socks5://127.0.0.1:9050`, senza unico `User-Agent`Con **EDNS0 pounding RFC 8467** (128 isolati) e SOCKS5 la rotazione delle credenziali ogni 10 minuti (`IsolateSOCKSAuth`). Opzionale, il `privacy` profilo delegato al resort a **Unbound (`127.0.0.1:5335`)**.
+* Qualsiasi richiesta a monte viaggia per impostazione predefinita tramite ponte locale **DoH / Tor (in inglese)`127.0.0.1:5336`)**su `socks5://127.0.0.1:9050`, senza unico `User-Agent`Con**EDNS0 pounding RFC 8467**(128 isolati) e SOCKS5 la rotazione delle credenziali ogni 10 minuti (`IsolateSOCKSAuth`). Opzionale, il `privacy` profilo delegato al resort a**Unbound (`127.0.0.1:5335`)**.
 * Isolamento di flusso e controllo **autenticato:** con `IsolateDestAddr IsolateDestPort` e `CookieAuthentication 1` a `ControlPort 9051`, ogni risolutore DoH utilizza un circuito Tor indipendente e le consultazioni locali di monitoraggio sono limitate.
 * **Risoluzione dei servizi nascosti nativi:** Richiesta di informazioni `.onion` domini sono reindirizzati a `127.0.0.1:5350`, dove Tor genera dinamicamente una mappatura IP virtuale nel `10.192.0.0/10` subnetwork con `AutomapHostsOnResolve 1`.
 * **Zero Disk Scrive:** La direttiva `AvoidDiskWrites 1` impedisce a Tor di registrare attività disco, massimizzando la resistenza all'analisi forense.
@@ -93,7 +93,7 @@ sequenceDiagram
 
 ### 6. Anti-Tampering, Watchdog e Analyzer (`v2.2.x`) cape
 * **Secret DPAPI e collettore:** `protect-env-secrets.ps1` figura le chiavi sensibili per `config/.env` `integrity-check.ps1` verifica le firme SHA-256 e Authenticode.
-* Monitoraggio multilivello **:** `watchdog.ps1`, `watchdog-guard.ps1` e `fortress-analyzer.ps1` (1-minuto ciclo con rotazione automatica e controllo di `SnortIDS` + `alert.ids`).
+* **Monitoraggio multilivello:** `watchdog.ps1`, `watchdog-guard.ps1` e `fortress-analyzer.ps1` (1-minuto ciclo con rotazione automatica e controllo di `SnortIDS` + `alert.ids`).
 * **Anti-bypass WFP / Firewall:** blocco esplicito di DoT (`853/TCP`), DoQ (`853/UDP`), mDNS (`5353`) e Ips DoH (`443`), coordinato con Linux `nftables-fortress.sh`.
 
 ---

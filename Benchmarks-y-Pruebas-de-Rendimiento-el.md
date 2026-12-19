@@ -5,7 +5,7 @@
 > **Ενημέρωση v2.2.10 (2026-12-18):** Ενωτική σουίτα με 32 δοκιμές χωρίς δίκτυο (`npm test`) και ζωντανή σουίτα με 28 ελέγχους (`test_fortress.ps1`)· `snort-notify.ps1` παραθέτει κάθε προσπάθεια Tor σε 8 s και εφαρμογή αντιγράφων ασφαλείας των 60 s. · [Γλώσσες](Idiomas-el) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Συχνά είναι λανθασμένο ότι η δρομολόγηση DNS μέσω του δικτύου Tor υποβαθμίζει την εμπειρία περιήγησης ιστού. Το χαρτί καθορίζει τις πραγματικές μετρήσεις απόδοσης, την κατανάλωση των πόρων υλικού και τις τεχνολογίες **Gaple και Ασύγχρονες** που μπορούν να πάρουν απαντήσεις στο **0 ms**.
+Συχνά είναι λανθασμένο ότι η δρομολόγηση DNS μέσω του δικτύου Tor υποβαθμίζει την εμπειρία περιήγησης ιστού. Το χαρτί καθορίζει τις πραγματικές μετρήσεις απόδοσης, την κατανάλωση των πόρων υλικού και τις τεχνολογίες **Gaple και Ασύγχρονες**που μπορούν να πάρουν απαντήσεις στο**0 ms**.
 
 ---
 
@@ -17,8 +17,8 @@
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 Nil (Σπιάντο) | Γρήγορο αλλά υποκλέψει και λογοκρίθηκε. |
 | **DNS Δημόσια Επιχείρηση (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | Νότια 🟡 (DoH) | Γρήγορα, αλλά η IP σου είναι καταχωρημένη στο Cloudflare. |
-| **Φορταλέζα: Fairy cache (Πρώτη πρόσβαση μέσω Tor)** | 160 ms - 290 ms | 🟢 **Μέγιστο** | Μια μικρή καθυστέρηση ~ 0,2s μόνο κατά την πρώτη σύνδεση. |
-| **Φορταλέζα:** (στα Αγγλικά) | **0 ms - 2 ms** | 🟢 **Μέγιστο** | **Άμεση.** γρηγορότερα από το DNS του IAPA. |
+| **Φορταλέζα: Fairy cache (Πρώτη πρόσβαση μέσω Tor)**| 160 ms - 290 ms | 🟢**Μέγιστο** | Μια μικρή καθυστέρηση ~ 0,2s μόνο κατά την πρώτη σύνδεση. |
+| **Φορταλέζα:**(στα Αγγλικά) |**0 ms - 2 ms**| 🟢**Μέγιστο**|**Άμεση.** γρηγορότερα από το DNS του IAPA. |
 
 ---
 
@@ -33,25 +33,25 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 Πρόγραμμα περιήγησης (Brave / Chrome / Firefox)
+    participant RAM as ⚡ Μνήμη cache RAM (AdGuard Home)
+    participant Tor as 🧅 Δίκτυο Tor (3 άλματα)
+    participant Upstream as 🌍 Διακομιστής DoH
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Ερώτημα 'wikipedia.org' (έληξε το TTL)
+    RAM-->>Browser: 🚀 Επιστρέφει εγγραφή από τη μνήμη (0 ms)
+    Note over Browser: Η ιστοσελίδα αρχίζει να φορτώνει αμέσως
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Διεργασία παρασκηνίου (ασύγχρονη)
+    RAM->>Tor: Παράλληλο ερώτημα ανανέωσης
+    Tor->>Upstream: Κρυπτογραφημένο αίτημα DoH
+    Upstream-->>Tor: Νέο TTL και υπογραφή DNSSEC
+    Tor-->>RAM: Ενημερώνει εγγραφή στη RAM
     end
 ```
 
-Αποτέλεσμα **:** Ο χρήστης **δεν βιώνει ποτέ την καθυστέρηση του Tor** στους τομείς που κανονικά επισκέπτεστε. Η λανθάνουσα αίσθηση καθημερινά είναι **0 milliegonds**.
+**Αποτέλεσμα:**Ο χρήστης**δεν βιώνει ποτέ την καθυστέρηση του Tor**στους τομείς που κανονικά επισκέπτεστε. Η λανθάνουσα αίσθηση καθημερινά είναι**0 milliegonds**.
 
 ---
 
@@ -69,7 +69,7 @@ sequenceDiagram
 | **Κυκλοφορία καθισμάτων (`decoy_dns.js`)** | ~ 20 MB - 28 MB | 0.0% | 0.1% |
 | **Watchdog + Αναλυτής (`watchdog.ps1`)** | ~ 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Παρατηρητής (προαιρετικό)** | ~ 25 MB - 45 MB | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINADA** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINADA**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > Η συνολική κατανάλωση μνήμης ολόκληρης της αμυντικής σουίτας ισούται περίπου με την κατανάλωση **μια ενιαία καρτέλα του προγράμματος περιήγησης**, καθιστώντας την Σουίτα απόλυτα εφικτή ακόμα και με μέτριο υλικό (4 GB ή 8 GB RAM).

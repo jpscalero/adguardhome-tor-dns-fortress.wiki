@@ -10,14 +10,14 @@
 
 ## 1 لماذا الشخير 2.9 Win64 في حالة سلبية (وليس الشخير 3) ؟
 
-على النافذة 11 **الشخير 3 ليس لديه مواطن مستقر** دعم خارج WSL/ Linux. **Snort 2.9.x Win64** الفرع (تحقق من ذلك) `2.9.20-WIN64 GRE Build 82`عروض الأسر المحلية باستخدام **Npcap** دون فرضية أو زيادة في حجم الشبكة وتشغيلها في ويندو`SnortIDS`- خدمة مع انخفاض استهلاك حركة RAM.
+على النافذة 11 **الشخير 3 ليس لديه مواطن مستقر**دعم خارج WSL/ Linux.**Snort 2.9.x Win64**الفرع (تحقق من ذلك) `2.9.20-WIN64 GRE Build 82`عروض الأسر المحلية باستخدام**Npcap** دون فرضية أو زيادة في حجم الشبكة وتشغيلها في ويندو`SnortIDS`- خدمة مع انخفاض استهلاك حركة RAM.
 
 | المقرر التقني | التنفيذ في الحصن | السبب |
 | :--- | :--- | :--- |
 | **مهندس** | `Snort 2.9.20-WIN64` at `C:\Snort\bin\snort.exe` | الاستقرار الطبيعي x64 `sf_engine.dll` / `sf_*.dll` المعالجات الأولية |
 | **القبض على السائق** | `Npcap` (`LoopbackSupport=1`, `WinPcapCompatible=0`) | Untouched NDIS LWF coexists with `WinDivert64.sys` (`GoodbyeDPI`) |
 | **أسلوب التشغيل** | ids`-A fast` إلى `C:\Snort\log\alert.ids`) | عدم وجود أي خطر بعرقلة ميناء `53` |
-| **الإخطار المضمون** | `scripts/snort-notify.ps1` + DPAPI + Tor SOCKS5 (**failed - closed**) | بدون صمت `https-direct` فقط إختاري `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` انفجارات جماعية مضادة للحشرات |
+| **الإخطار المضمون**| `scripts/snort-notify.ps1` + DPAPI + Tor SOCKS5 (**failed - closed**) | بدون صمت `https-direct` فقط إختاري `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` انفجارات جماعية مضادة للحشرات |
 
 ---
 
@@ -25,15 +25,15 @@
 
 ```mermaid
 flowchart LR
-    LAN["🌐 Adaptador Físico LAN / Wi-Fi"] -->|"Copia pasiva L2 (Npcap)"| Snort["🔎 Snort 2.9.x IDS (SnortIDS / NSSM)"]
-    GDPI["⚡ GoodbyeDPI (WinDivert64.sys)"] -.->|"Coexistencia sin interferencia"| LAN
-    Snort -->|"Escribe alertas (-A fast)"| AlertLog["📄 C:/Snort/log/alert.ids"]
-    AlertLog -->|"FileShare.ReadWrite / Rate-Limit"| Notify["🔔 snort-notify.ps1 (SERVICIO LOCAL)"]
-    Notify -->|"Lee URL cifrada DPAPI"| EnvFile["🔐 C:/Snort/etc/notify.env"]
-    Notify -->|"TLS fail-closed vía SOCKS5 (127.0.0.1:9050)"| Tor["🧅 Red Tor"]
-    Tor --> Ntfy["📱 Topic Privado ntfy"]
-    Watchdog["🐕 watchdog.ps1"] -.->|"Monitoriza SnortIDS, alert.ids y Watcher"| Snort
-    LogRotate["🗜️ snort-logrotate.ps1"] -->|"Comprime > 10 MB / Retiene 14 .zip"| AlertLog
+    LAN["🌐 محول LAN / Wi-Fi فعلي"] -->|"نسخة L2 سلبية (Npcap)"| Snort["🔎 Snort 2.9.x IDS (SnortIDS / NSSM)"]
+    GDPI["⚡ GoodbyeDPI (WinDivert64.sys)"] -.->|"تعايش دون تداخل"| LAN
+    Snort -->|"يكتب التنبيهات (-A fast)"| AlertLog["📄 C:/Snort/log/alert.ids"]
+    AlertLog -->|"FileShare.ReadWrite / Rate-Limit"| Notify["🔔 snort-notify.ps1 (خدمة محلية)"]
+    Notify -->|"يقرأ URL المشفر بـ DPAPI"| EnvFile["🔐 C:/Snort/etc/notify.env"]
+    Notify -->|"TLS fail-closed عبر SOCKS5 (127.0.0.1:9050)"| Tor["🧅 شبكة Tor"]
+    Tor --> Ntfy["📱 موضوع ntfy خاص"]
+    Watchdog["🐕 watchdog.ps1"] -.->|"يراقب SnortIDS وalert.ids وWatcher"| Snort
+    LogRotate["🗜️ snort-logrotate.ps1"] -->|"يضغط > 10 ميجابايت / يحتفظ بـ 14 ملف .zip"| AlertLog
 ```
 
 ---
@@ -45,7 +45,7 @@ The [`scripts/setup-snort.ps1`](https://github.com/jpscalero/adguardhome-tor-dns
 1. **Pre-flight without conflict:** Verifies `Npcap`, `WinDivert` / `GoodbyeDPI`, `AdGuardHome` at `53` port and autodetects the actual LAN subnetwork, link door and activated `\Device\NPF_{GUID}` interface.
 2. **DLS Mitigation x86:** The official Snort 2.9.20 Win64 نُسخ مطلِقة من طراز Installer 32bit DLS Winpchap`wpcap.dll`, `Packet.dll`, `WanPacket.dll`, `npptools.dll`في `C:\Snort\bin\`. المدمج يزيلها تلقائياً `C:\Snort\bin\legacy-x86-winpcap-bak\` التحديات `C:\Windows\System32\Npcap` في الساعة `PATH` و `AppEnvironmentExtra`.
 3. **الثقة المقيدة:** الأجيال `C:\Snort\etc\snort.conf` من `config/snort.conf.template`)مع(`config checksum_mode: none` للتسامح *تفريغ مركب TCP*والتركيبات `config/local.rules` (55 قاعدة). "فاليد" `snort.exe -T -c C:\Snort\etc\snort.conf`.
-4.  **الخدمات والمهام:** التسجيل `SnortIDS` المسار **NSSM** (`AppDirectory=C:\Snort\bin` الوحدة `npcap` المهام `Snort_Notify_Watcher` (الامتيازات الدنيا) `S-1-5-19`), `Snort_LogRotate` و `Snort_Health` (كل 5 دقائق، حصة المتحولين) `Global\\FortressSnortService` مع المراقبة، ثابتة Npcap `AdminOnly=1` and updates `C:\AdGuardHome\watchdog.ps1` + `fortress.manifest.json`. `verify_snort.ps1` و `snort-manager.ps1` تزامن مع الأخ المستودع `jpscalero/snort-fortress` v1.1.0.
+4.  **الخدمات والمهام:**التسجيل `SnortIDS` المسار**NSSM** (`AppDirectory=C:\Snort\bin` الوحدة `npcap` المهام `Snort_Notify_Watcher` (الامتيازات الدنيا) `S-1-5-19`), `Snort_LogRotate` و `Snort_Health` (كل 5 دقائق، حصة المتحولين) `Global\\FortressSnortService` مع المراقبة، ثابتة Npcap `AdminOnly=1` and updates `C:\AdGuardHome\watchdog.ps1` + `fortress.manifest.json`. `verify_snort.ps1` و `snort-manager.ps1` تزامن مع الأخ المستودع `jpscalero/snort-fortress` v1.1.0.
 
 ```powershell
 # Simular sin cambios (Administrador)
@@ -80,7 +80,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 ## 5 تنبيهات مأمونة بالدفع`snort-notify.ps1`)، التناوب والمراقبة(
 
 * **التشفير العالي DPAPI:** عند نشرها`fortress-snort-<32 hex>`الموضوع عشوائي مع `DPAPI LocalMachine` في الساعة `C:\Snort\etc\notify.env` (`ACL` مقصورة على `SYSTEM`, `Administradores` و `SERVICIO LOCAL` / `S-1-5-19`متولدة
-* **الخصوصية المغلقة (v2.2.10):** مع `SNORT_NTFY_VIA_TOR=1` (الجمع) **ليس لديه أيّ إخفاق تلقائي `https-direct`**. إرسال مباشر مسموح به فقط `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` (يرجى اختيار في الذي يفضح IP الفعلي) أو بشكل مستقل بدون تور. كل محاولة تستخدم `--max-time 8` مع محاولتين و نصف SOCKS5 الإبداع`--proxy-user`لإجبار دائرة أخرى إذا فشل (تور) ستسجل `[WARN]` مع البقّة والأحداث المُعلّقة مع التراجع عن الـ60 درجة لتجنب حجب القراءة `alert.ids`. The URL / topic and token are never passed into the command line (time file with restricted ACL removed from `finally`).
+* **الخصوصية المغلقة (v2.2.10):**مع `SNORT_NTFY_VIA_TOR=1` (الجمع)**ليس لديه أيّ إخفاق تلقائي `https-direct`**. إرسال مباشر مسموح به فقط `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` (يرجى اختيار في الذي يفضح IP الفعلي) أو بشكل مستقل بدون تور. كل محاولة تستخدم `--max-time 8` مع محاولتين و نصف SOCKS5 الإبداع`--proxy-user`لإجبار دائرة أخرى إذا فشل (تور) ستسجل `[WARN]` مع البقّة والأحداث المُعلّقة مع التراجع عن الـ60 درجة لتجنب حجب القراءة `alert.ids`. The URL / topic and token are never passed into the command line (time file with restricted ACL removed from `finally`).
 * **Filling v2.2.10:** the `.curlcfg` الملف الزمني يُنشأ فارغاً، مختلطاً `icacls` (ب) استخدام النظام الآلي الفعلي`*S-1-5-18:F`, `*S-1-5-32-544:F`, `*S-1-5-19:R`ونسخ فقط مكتوبة إذا `$LASTEXITCODE` هو صفر (إذا فوت: `acl-failed-<código>`) `VER_SNORT.exe` (توقيع وين فورمز فيسور) `FileVersion 0.0.0.0`تم سحبها من `C:\Snort` وحُفظ على أنه خلفي خارجي الاستخدام `COMPROBAR_SNORT.cmd` أو `GESTOR_SNORT.cmd`.
 * **Antispam and privacy:** انفجارات إنذارات خطية (قمع النظام العام) `20 s` / `60 s` في اكتشاف الشبكة المحلية وفوق 6 شحنات `15 s`و يخفي الأشغال الداخلية`LAN(.xxx)`, `LAN-IPv6`).
 *  **التناوب الكامل:** `Snort_LogRotate` (`scripts/snort-logrotate.ps1` يوميا `03:30` وكل `6 horas`: الضغط `alert.ids` بينما تمر `10 MB` في `C:\Snort\log\archive\alert-*.ids.zip` (يحتل 14) `snort.log.*` أكثر من 24 ساعة **تحتفظ بآخر 10 لوحات من طراز NSSM** (`snort-service.stderr-*` / `stdout-*` و مكسور `notify\snort-notify.log` (أ) `.old` إذا أكثر من 1 MB.
@@ -122,8 +122,8 @@ Pop-Location
 
 ## 7. القيمة في 1 Clic and Cleaner Reversion
 
-*  **التحقق الشامل:** رقيق مزدوج **`COMPROBAR_SNORT.cmd`** (أو تشغيل) `verify_snort.ps1` هذا يفحص الجناح الكامل **28/28** من الحصن `test_fortress.ps1`)، حالة `SnortIDS` + `npcap` + `WinDivert`, `snort -T` 55 قاعدة، قراءة/تناوب `alert.ids` العمل المنزلي `Snort_Notify_Watcher` ادفع ntfy من قبل تور وبيانو SHA-256. **`GESTOR_SNORT.cmd`** (`snort-manager.ps1` يقدم 12 خيارا: الحالة، والتنبيهات، والقواعد، والتشكيل، والتحقق، والخدمة، والتناوب، والإخطارات، والنزاهة، والإبلاغ، والمهام، والمساعدة.
-*  **التصحيح الكامل وغير التدميري:** لإزالة الشخير بالكامل `SnortIDS` المهام `C:\Snort` والمدخلات الإضافية `PATH` إعادة `watchdog.ps1` و `fortress.manifest.json` الأصلية **Untouched `AdGuardHome`, `tor`, `GoodbyeDPI`, `WinDivert` و `Npcap`**:
+*  **التحقق الشامل:**رقيق مزدوج**`COMPROBAR_SNORT.cmd`**(أو تشغيل) `verify_snort.ps1` هذا يفحص الجناح الكامل**28/28**من الحصن `test_fortress.ps1`)، حالة `SnortIDS` + `npcap` + `WinDivert`, `snort -T` 55 قاعدة، قراءة/تناوب `alert.ids` العمل المنزلي `Snort_Notify_Watcher` ادفع ntfy من قبل تور وبيانو SHA-256.**`GESTOR_SNORT.cmd`** (`snort-manager.ps1` يقدم 12 خيارا: الحالة، والتنبيهات، والقواعد، والتشكيل، والتحقق، والخدمة، والتناوب، والإخطارات، والنزاهة، والإبلاغ، والمهام، والمساعدة.
+*  **التصحيح الكامل وغير التدميري:**لإزالة الشخير بالكامل `SnortIDS` المهام `C:\Snort` والمدخلات الإضافية `PATH` إعادة `watchdog.ps1` و `fortress.manifest.json` الأصلية**Untouched `AdGuardHome`, `tor`, `GoodbyeDPI`, `WinDivert` و `Npcap`**:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
@@ -131,4 +131,4 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 انظر أيضا التقرير المرجعي [SNORT_WINDOWS_INTEGRATION.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/SNORT_WINDOWS_INTEGRATION.md).
 
-> **العلاقة مع `jpscalero/snort-fortress`:** Snort ids is also published as an independent repository and release ()`jpscalero/snort-fortress` v1.1.0. في هذا المستودع `verify_snort.ps1`, `snort-manager.ps1`, `snort-notify.ps1`, `snort-health.ps1` و `snort-logrotate.ps1` متطابقة مع تلك النسخة `scripts/setup-snort.ps1` هو التنفيذ الكانتوني `extras/snort/*.ps1` هي ملفوفات التوافق.
+> **العلاقة مع `jpscalero/snort-fortress`:** يُنشر Snort IDS أيضًا كمستودع وإصدار مستقلين (`jpscalero/snort-fortress` v1.1.0). في هذا المستودع، تبقى `verify_snort.ps1` و`snort-manager.ps1` و`snort-notify.ps1` و`snort-health.ps1` و`snort-logrotate.ps1` مطابقة لتلك النسخة؛ و`scripts/setup-snort.ps1` هو التنفيذ الأساسي و`extras/snort/*.ps1` أغلفة توافق.

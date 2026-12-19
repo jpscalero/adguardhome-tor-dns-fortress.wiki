@@ -17,7 +17,7 @@ Le principal document encyclopédique qui regroupe en un seul article: philosoph
 
 ### Architecture et sécurité 🏛️
 * **Architecture [et flux de données](Arquitectura-y-Flujo-de-Datos-fr):** Diagramme de séquence temporaire (Mermaid) avec chemin de paquet de l'application à DoH / Tor pont, Unbound récursifs et passifs phase Snort ids.
-* **[Snort 2.9.x IDS Native à Windows 11](Snort-IDS-Nativo-Windows-11-fr):** Intégration passive avec **Npcap** coexistant avec `WinDivert` (GoodbyeDPI), 55 règles locales (`config/local.rules`), `ntfy` DPAPI alertes via Tor et reversion propre (`revert_snort.ps1`).
+* **[Snort 2.9.x IDS Native à Windows 11](Snort-IDS-Nativo-Windows-11-fr):**Intégration passive avec**Npcap** coexistant avec `WinDivert` (GoodbyeDPI), 55 règles locales (`config/local.rules`), `ntfy` DPAPI alertes via Tor et reversion propre (`revert_snort.ps1`).
 * **[Riptographie DNSSEC & Bogus NXDOMAIN](Criptografia-DNSSEC-y-Seguridad-Criptografica-fr):** Chaîne de confiance cryptographique (KSK, ZSK, RRSIG) et neutralisation du détournement commercial de domaines inexistants par les FSI.
 * Solution **[Final Port 53 sur Windows 11](Solucion-Puerto-53-Windows-11-fr):** procédure médico-légale de faible niveau et l'ingénierie inverse de `ipnathlp.dll` pour résoudre le détournement de `SharedAccess` (ICS / Hyper-V).
 
@@ -30,7 +30,7 @@ Le principal document encyclopédique qui regroupe en un seul article: philosoph
 ---
 
 ### 🚀 Déploiement et durcissement
-* **[Guide d'installation rapide (1-Cliquez)](Guia-de-Instalacion-fr):** Déploiement 1-Cliquez avec **`INSTALAR-TODO.cmd`** (vérification SHA-256 / Authenticode, aide AdGuard Home sans navigateur et mots de passe en ligne de commande, profils DNS, snort optionnel et 28 suite de vérification).
+* **[Guide d'installation rapide (1-Cliquez)](Guia-de-Instalacion-fr):**Déploiement 1-Cliquez avec**`INSTALAR-TODO.cmd`** (vérification SHA-256 / Authenticode, aide AdGuard Home sans navigateur et mots de passe en ligne de commande, profils DNS, snort optionnel et 28 suite de vérification).
 * **[Hardening Sailors and](Hardening-Navegadores-y-Sistemas-fr) Systems:** Configuration optimale de Brave, Chrome, Edge et Firefox Client chiffré Bonjour (ECH) Désactivation automatique de LLMNR, NetBIOS et WPAD avec Windows.
 * Intégration **[dans les appareils mobiles Routeur et](Integracion-en-Router-y-Dispositivos-Moviles-fr):** Comment protéger tout votre réseau domestique (Smart TVs, consoles, Android mobile et iOS) et la configuration de tunnel mobile avec WireGuard / Tailscale.
 
@@ -55,14 +55,14 @@ Le principal document encyclopédique qui regroupe en un seul article: philosoph
 
 * **Assistant de vérification des pouvoirs:** `asistente-adguard.ps1` écrit le mot de passe du panneau (`$panelSecret`) à `PANEL-CREDENCIALES.txt` après avoir blindé ACL, nettoie la variable mémoire et vérifie `$LASTEXITCODE`.
 * **ACL a échoué-fermé dans les notifications:** `snort-notify.ps1` crée un `.curlcfg` vide, en appliquant `icacls` avec ASids valides (`S-1-5-18`, `S-1-5-32-544`, `S-1-5-19`), vérifie `$LASTEXITCODE` et écrit seulement les identifiants. Si vous manquez le retour `acl-failed-<código>`.
-* **Parité et nettoyage à `C:\Snort`:** EOL CRLF réglé à `.gitattributes`, hachages SHA-256 identiques sur 9 fichiers partagés, `VER_SNORT.exe` (sans signe) enlevé et supporté et `AdGuardHome.exe` v1.0.2 signé documenté versus pin v1.0.0.
+* **Parité et nettoyage à `C:\Snort`:** EOL CRLF réglé à `.gitattributes`, hachages SHA-256 identiques sur 9 fichiers partagés, `VER_SNORT.exe` (sans signe) enlevé et supporté et `AdGuardHome.exe` v1.0.2 signé documenté versus pin v1.0.2.
 * **UX et peluche:** `test_fortress.ps1` ajoute `-Pause` et lint de pause interactive / PSSA exclut `.git`, `node_modules` et `dist` `tools/check-i18n.py` bloque les stubs, nécessite la parité ≥ 80% sections et la version actuelle. traduction complète en 12 langues Repository et Wiki.
 
 ### v2.2.9 - base héritée (vérification précédente)
 
 * **Confidentialité fermée:** `snort-notify.ps1` n'a pas de repli silencieux sur `https-direct` avec le Tor actif. Seulement avec `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1`. Tiptoked retraite, SOCKS rotatif de reconnaissance, backoff 60 s et toujours enregistré `[WARN]`.
-* **Installateur contrôlé:** `descargar-componentes.ps1` corrige la version et SHA-256 (AdGuard Home v1.0.0, Tor 16.4.4, GoodbyeDPI 0.2.2) et Authenticode valides depuis `AdGuardHome.exe` Avorter avec le code 1 si quelque chose ne correspond pas.
+* **Installateur contrôlé:** `descargar-componentes.ps1` corrige la version et SHA-256 (AdGuard Home v1.0.2, Tor 16.0.4, GoodbyeDPI 0.2.2) et Authenticode valides depuis `AdGuardHome.exe` Avorter avec le code 1 si quelque chose ne correspond pas.
 * **Secrets protégés: Mots de passe** par fichier éphémère avec ACL exclusif et ACL immédiat avec `PANEL-CREDENCIALES.txt` et `.env` Sans `-SkipEnvAcl`.
 * **Défaut de tolérance: Sonde réelle UDP DNS** avec `TimeoutMs=6500`, rétractations et contrôle de service / SOCKS 9050 avant de permettre l'urgence.
-* Snort unifié **:** 55 règles alignées (`1000103` et `1000110` - `1000112` rev.2), rotation de log NSSM, chien de montre mutex / `Snort_Health`, `verify_snort.ps1` et `snort-manager.ps1` aligné sur `jpscalero/snort-fortress` v1.1.1.1.g.
-* **Qualité et 12 langues:** CI avec BOM universel, blocage PSSA, validateur de version, liens et i18N. documentation en 12 langues dans le dépôt et couverture par langue dans ce Wiki (langues [](Idiomas-fr)).
+* **Snort unifié:** 55 règles alignées (`1000103` et `1000110` - `1000112` rev.2), rotation de log NSSM, chien de montre mutex / `Snort_Health`, `verify_snort.ps1` et `snort-manager.ps1` aligné sur `jpscalero/snort-fortress` v1.1.0.
+* **Qualité et 12 langues:** CI avec BOM universel, blocage PSSA, validateur de version, liens et i18N. documentation en 12 langues dans le dépôt et couverture par langue dans ce Wiki (langues [Langues](Idiomas-fr)).

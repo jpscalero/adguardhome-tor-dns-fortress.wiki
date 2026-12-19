@@ -13,11 +13,11 @@
 
 ```mermaid
 flowchart TD
-    Red["🏫 Red Universitaria / VPN"] --> Gate{"¿Portal cautivo o bloqueo Tor/53?"}
-    Gate -->|"Portal cautivo / Sin internet previo"| Fail1["⚠️ Failsafe ve 127.0.0.1:53 TCP vivo<br/>No pasa a EMERGENCIA; Firewall bloquea :53 DHCP"]
-    Gate -->|"Firewall NGFW bloquea Tor o UDP :53"| Fail2["⚠️ Tor 9050 o Unbound 5335 bloqueados<br/>Puente 5336 devuelve SERVFAIL"]
-    Gate -->|"VPN Split-DNS o Kill-Switch activa"| Fail3["⚠️ failsafe/analyzer fuerzan 127.0.0.1 en NIC VPN<br/>Bloqueo :53/NRPT rompe intranet o Kill-Switch"]
-    Gate -->|"Filtro HaGeZi + GoodbyeDPI MTU"| Fail4["⚠️ filter_52 bloquea host VPN o WinDivert<br/>fragmenta paquetes con MTU bajo"]
+    Red["🏫 Universitetsnätverk / VPN"] --> Gate{"Captive portal eller Tor/53-blockering?"}
+    Gate -->|"Captive portal / inget tidigare internet"| Fail1["⚠️ Failsafe ser 127.0.0.1:53 TCP aktiv<br/>Går inte till EMERGENCY; brandvägg blockerar :53 DHCP"]
+    Gate -->|"NGFW-brandvägg blockerar Tor eller UDP :53"| Fail2["⚠️ Tor 9050 eller Unbound 5335 blockerad<br/>Brygga 5336 returnerar SERVFAIL"]
+    Gate -->|"Split-DNS VPN eller aktiv kill-switch"| Fail3["⚠️ failsafe/analyzer tvingar 127.0.0.1 på VPN-NIC<br/>:53/NRPT-blockering bryter intranät eller kill-switch"]
+    Gate -->|"HaGeZi-filter + GoodbyeDPI-MTU"| Fail4["⚠️ filter_52 blockerar VPN-värd eller WinDivert fragmenterar paket vid låg MTU"]
 ```
 
 ---
@@ -45,7 +45,7 @@ flowchart TD
 
 ## 3. Fall B: Domstolen använder VPN + Fästningens DNS vid universitetet eller företaget
 
-När aktiverar en **VPN VPN VPN** (universitetet som *Cisco AnyConnect*, *GlobalProtect*, *FortiClient*, *OpenVPN*, *WireGuard* och eller kommersiell som *Mullvad*, *PrononVPN*, *Tailscale*) ovan **Fästningen** interagerade **7 samtidiga fall** Det skär både intranät och Internet:
+När aktiverar en **VPN VPN VPN** (universitetet som *Cisco AnyConnect*, *GlobalProtect*, *FortiClient*, *OpenVPN*, *WireGuard* och eller kommersiell som *Mullvad*, *ProtonVPN*, *Tailscale*) ovan **Fästningen**interagerade**7 samtidiga fall** Det skär både intranät och Internet:
 
 1. **VPN virtuell adapter kapning av `failsafe-dns.ps1` och `fortress-analyzer.ps1`**:
    - Båda båda `Get-TargetAdapters` (`failsafe-dns.ps1`) som `Get-FortressAdapters` (`fortress-analyzer.ps1`) Välj **Alla alla** adaptrar (`Get-NetAdapter -IncludeHidden`) med en IP som inte innehåller `*Loopback*` Fånga VPN virtuella kort `Wintun`, `TAP-Windows`, `WireGuard`, `AnyConnect`, `FortiSSL`, `Tailscale`).
@@ -60,7 +60,7 @@ När aktiverar en **VPN VPN VPN** (universitetet som *Cisco AnyConnect*, *Global
 5. **Tor-over-VPN och `5s` vs. `12s`**-kretsåterställning:
    - Ansluta VPN ändrar Windows standardlänkdörr `tor.exe` (`9050`) kretsar är föräldralösa och måste byggas in i 3 *hopp inom* från tunneln (10-30 s). Med hög latens skär `upstream_timeout: 5s` på AdGuard förfrågningarna innan `12s` från `doh-tor-bridge.js`-bron.
 6. **Dubbel fragmentering av `GoodbyeDPI` + MTU reducerad från VPN**:
-   - WireGuard (`MTU ~1420`) och OpenVPN / IPsec (`MTU 1280–1380`) kolliderar med `WinDivert` fragmenterade / ändrade paket, blockerar *handskakning* TLS.
+   - WireGuard (`MTU ~1420`) och OpenVPN/IPsec (`MTU 1280–1380`) kolliderar med de fragmenterade/ändrade paketen från `WinDivert`, vilket blockerar TLS-*handskakningen*.
 7. **`VirtualAddrNetworkIPv4 10.192.0.0/10` kollision med Tor**:
    - På `config/torrc.template` kartläggs `.onion` på `10.192.0.0/10`. Om universitetsnätverket eller VPN-poolen tilldela adresser på `10.192.0.0` - `10.255.255.255`, överlappar lokala och Tor-rutter.
 
@@ -148,7 +148,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 
 | Orsak | Symptom | Teknisk orsak/lösning |
 |---|---|---|
-| **captive portal (hotell / flygplats / tåg)** | "Connected with no Internet" öppnar inte webbportalen. | `failsafe-dns.ps1` ser `:53` TCP levande och blockerar DHCP `:53` UDP. Det använder tillfälligt **Option B** och aktiveras genom autentisering. |
+| **captive portal (hotell / flygplats / tåg)**| "Connected with no Internet" öppnar inte webbportalen. | `failsafe-dns.ps1` ser `:53` TCP levande och blockerar DHCP `:53` UDP. Det använder tillfälligt**Option B** och aktiveras genom autentisering. |
 | **Snabb systemklocka (NTP / CMOS / dual-boot)** | Nästan varje domän ger `SERVFAIL` och Tor missar bootstrap. | Tor avvisar konsensus efter timme och DNSSEC (`enable_dnssec: true`) ogiltigförklarar `RRSIG`. Synonyza timme (`w32tm /resync /force`) och återställ `tor` + `AdGuardHome`. |
 | **Profil `privacy` blockerad vid UDP `:53` utgående** | Det skär allt efter att ha passerat till `-Profile privacy` Han är tillbaka på `tor`. | Unbound `5335` bör vara klart om `53/UDP` Många nätverk blockerar honom. Gå tillbaka till `apply-dns-profile.ps1 -Profile tor -Restart`. |
 | **Network IPv6-bara eller RDNSS `fec0:...` vs. `aaaa_disabled: true`** | Anslut endast IPv6 eller DNS IPv6 från operatören utan IPv4-utgång. | Kontrollera `Get-DnsClientServerAddress`, `ClientUseIPv6` på `torrc` och `aaaa_disabled` på `AdGuardHome.yaml`, eller använd Option B. |
@@ -156,7 +156,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 | **Bridge DoH / Tor `5336` stoppade eller mättade** | `:53` lyssnar men nya domäner ger `SERVFAIL`. | Test `Test-NetConnection 127.0.0.1 -Port 5336` och `doh-bridge.log` kör `fortress-analyzer.ps1 -Once` eller återställ `AdGuardHome_Fortress_DoHBridge`. |
 | **2 min fönster efter manuellt fall av `AdGuardHome`** | Abrupt skär som AdGuard stoppar manuellt. | Aktiva `AdGuard_Block_Outbound_DNS_*` regler till `failsafe-dns.ps1` körs. Starta `AdGuardHome` eller kör `failsafe-dns.ps1 -Trace`. |
 | **Inkompatibilitet `GoodbyeDPI` med EDR / Anticheat / DPI** | DNS löser (`127.0.0.1`) men HTTPS ger `ERR_CONNECTION_RESET`. | Bara stoppa `Stop-Service GoodbyeDPI -Force` DNS tunnel om Tor förblir skyddad. |
-| **False selektiv block (`ERR_ADDRESS_INVALID` / `HaGeZi` / IA)** | Misslyckades specifika webbplatser eller CDN som ser ut som nätverk faller. | Kontrollera ** Consultation Record på `http://127.0.0.1:3000` (`blocked_services` eller `ai_dns_guard.js` karantän), låsa upp och köra `Clear-DnsClientCache`. |
+| **Falsk selektiv blockering (`ERR_ADDRESS_INVALID` / `HaGeZi` / AI)** | Vissa webbplatser eller CDN:er misslyckas och ser ut som ett nätavbrott. | Kontrollera *Frågeloggen* på `http://127.0.0.1:3000` (`blocked_services` eller karantän för `ai_dns_guard.js`), avblockera och kör `Clear-DnsClientCache`. |
 | **Entry Guard Tor faller eller stryper** | `tor` `Running` på `9050` men `check.torproject.org` misslyckas. | Den aktiverar broar med `scripts\tor-bridges.ps1 -Apply snowflake -Restart`. |
 
 Kolla också in fullständiga detaljer på [docs/TROUBLESHOOTING.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.md).

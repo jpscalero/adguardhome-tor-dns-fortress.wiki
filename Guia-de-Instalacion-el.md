@@ -10,7 +10,7 @@
 
 ## Προηγούμενες απαιτήσεις 📋
 
-1. Λειτουργικό σύστημα **:** Windows 11 ή 10 (64 bits).
+1. **Λειτουργικό σύστημα:** Windows 11 ή 10 (64 bits).
 2. **PowerShell:** Έκδοση 5.1 (Windows) ή PowerShell 7 +.
 3. **Προτεινόμενο βασικό λογισμικό:** (στα Αγγλικά)
    * **[AdGuard Home](https://github.com/AdguardTeam/AdguardHome/releases):** Extract into `C:\AdGuardHome` (αυτόματο κατέβασμα και επαλήθευση (SHA-256 + Authenticode) από `INSTALAR-TODO.cmd` αν λείπει).
@@ -24,7 +24,7 @@
 ## Αυτοματοποιημένη εγκατάσταση ⚡
 
 ### Επιλογή Α - Εγκατάσταση σε ένα βήμα (νέος εξοπλισμός, συνιστάται v2.2.10)
-Διπλό κλικ **`INSTALAR-TODO.cmd`** στη ρίζα του αποθετηρίου: ανεβάζει τα προνόμια, κατεβάζει **AdGuard Home v1.0.0**, **Τορ Expert Bundle 16.0.4** και **GoodbyeDPI 0.2.2** με **SHA-256 σετ και Authenticode** ενεργοποιημένο (κωδικός 1 ματαίωση αν δεν ταιριάζουν), ολοκληρώστε το AdGuard Home με API χωρίς να ανοίξει το πρόγραμμα περιήγησης και περνώντας κωδικούς πρόσβασης μέσω της γραμμής εντολών (εφήμερο αρχείο με ACL `SYSTEM` / `Administradores` Η Σνορτ είναι προαιρετική και αναρωτιέται στο τέλος.
+Κάντε διπλό κλικ στο **`INSTALAR-TODO.cmd`** στη ρίζα του αποθετηρίου: ανεβάζει δικαιώματα, κατεβάζει **AdGuard Home v1.0.2**, **Tor Expert Bundle 16.0.4** και **GoodbyeDPI 0.2.2** με επαληθευμένα **καρφιτσωμένα SHA-256 και Authenticode** (διακόπτει με κωδικό 1 αν δεν ταιριάζουν), ολοκληρώνει τον οδηγό του AdGuard Home μέσω API χωρίς άνοιγμα του προγράμματος περιήγησης και χωρίς μετάδοση κωδικών από τη γραμμή εντολών (προσωρινό αρχείο με ACL `SYSTEM`/`Administradores`), εφαρμόζει την οχύρωση και ελέγχει το αποτέλεσμα. Το Snort είναι προαιρετικό και ερωτάται στο τέλος.
 
 > **Ειδήσεις ασφαλείας v2.2.10:** `asistente-adguard.ps1` γράφει τον πραγματικό κωδικό πρόσβασης (`$panelSecret`) σε `PANEL-CREDENCIALES.txt` με θωρακισμένη ACL και αφαιρεί τη μεταβλητή μνήμης. `snort-notify.ps1` δημιουργεί ένα άδειο `.curlcfg`, Ισχύει ACL με πραγματικές ASIs και `$LASTEXITCODE` και μόνο στη συνέχεια γράφει διαπιστευτήρια. Hashes SHA-256 πανομοιότυπη repo ↔ `C:\Snort` (CRLF) και `VER_SNORT.exe` χωρίς αποσυρθέν σήμα `failsafe-dns.ps1` χρησιμοποιεί πραγματικό ανιχνευτή UDP με 6,5 s χρονοδιακόπτη και Reatts `test_fortress.ps1` υποστηρίζει `-Pause` Η πολλαπλή SHA-256 επανακτά στο τέλος. Το εγχειρίδιο με `INSTALAR.cmd` παραμένει διαθέσιμο ως επιλογή Β.
 
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## Έλεγχος κατάστασης 🧪
 
-* **πλήρες φρούριο DNS (28 / 28 έλεγχοι):** Κάντε διπλό κλικ στο **`COMPROBAR.cmd`** ή τρέξτε:
+* **πλήρες φρούριο DNS (28 / 28 έλεγχοι):**Κάντε διπλό κλικ στο**`COMPROBAR.cmd`** ή τρέξτε:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-* **Snort 2.9.x IDS + 1-κλικ φρούριο:** Διπλό κλικ **`COMPROBAR_SNORT.cmd`** (ή `GESTOR_SNORT.cmd` για τις 12 επιλογές διαχείρισης) ή να τρέξει:
+* **Snort 2.9.x IDS + 1-κλικ φρούριο:**Διπλό κλικ**`COMPROBAR_SNORT.cmd`** (ή `GESTOR_SNORT.cmd` για τις 12 επιλογές διαχείρισης) ή να τρέξει:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

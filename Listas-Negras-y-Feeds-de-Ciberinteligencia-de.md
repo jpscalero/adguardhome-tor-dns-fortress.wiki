@@ -15,7 +15,7 @@ Das Fort umfasst eine gebogene Auswahl an Blockfiltern, die Schutz vor aufdringl
 | :--- | :--- | :--- | :---: |
 | **AdGuard DNS Filter** | AdGuard Team | Anzeigen, Telemetriebanner und globale Webanalysen. | ~60.000 |
 | **AdWay Standard Blocklist** | Community Open Source | Werbe- und Telemetriedomänen, die für mobile Ökosysteme und Anwendungen spezifisch sind. | ~15.000 |
-| **OISD Blocklist Kleines** | Stephan Schilders (OISD) | Ruhestandsliste mit **null falsch** positiv. Es blockiert die Spur, ohne die legitime Navigation zu unterbrechen. | ~45.000 |
+| **OISD Blocklist Kleines**| Stephan Schilders (OISD) | Ruhestandsliste mit**null falsch** positiv. Es blockiert die Spur, ohne die legitime Navigation zu unterbrechen. | ~45.000 |
 | **Die große Blockliste** | Spurweite | Umfassende Konsolidierung von Metrik-, Telemetrie- und invasiven Werbeservern. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Adressen und Domains mit bestätigter Aktivität der Verteilung von Exploits und Trojaner. | ~1.500 |
 | **Phying Armee** | Phying Army Projekt | Aktive Kampagnen mit Kreditdiebstahl, Banking Suplantation und Banking Malware. | ~35.000 |
@@ -85,8 +85,8 @@ Export von Bedrohungsimpulsen im Hostlistenformat.
 
 ### Wie man sie hinzufügt:
 1. Betreten Sie das AdGuard Home Panel bei `http://127.0.0.1`.
-2. **** Filter > **Zacking Lists**.
-3. Klicken Sie auf **Hinzufügen von** > **Um eine benutzerdefinierte**-Liste hinzuzufügen.
+2. Gehen Sie zu **Filter** > **DNS-Blocklisten**.
+3. Klicken Sie auf **Hinzufügen von**>**Um eine benutzerdefinierte**-Liste hinzuzufügen.
 4. Geben Sie den Namen und die URL des Feeds ein. AdGuard Home lädt und kompiliert die Liste automatisch in den RAM-Speicher und aktualisiert sie in geplanten Intervallen.
 
 ---

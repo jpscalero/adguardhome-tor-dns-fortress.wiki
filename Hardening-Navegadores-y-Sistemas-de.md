@@ -56,14 +56,14 @@ Clear-DnsClientCache
 Chrom-basierte Browser haben einen fortschrittlichen asynchronen Netzwerkstapel (`BuiltInDnsClient`), um mit der lokalen Festung zu koordinieren.
 
 ### A. Sichere DNS Optimale Einrichtung im Browser
-* Gehen Sie zu: ****-Konfiguration (`brave://settings/security` oder `chrome://settings/security`).
+* Gehen Sie zu: **Konfiguration** (`brave://settings/security` oder `chrome://settings/security`).
 * In Abschnitt **Verwenden Sie DNS Secure**:
-  * **empfohlene Option:** Wählen Sie **"mit Ihrem aktuellen Dienstleister"**.
+  * **empfohlene Option:**Wählen Sie**"mit Ihrem aktuellen Dienstleister"**.
 *Warum?* Das delegiert die Auflösung an das Betriebssystem (`127.0.0.1:53`), mit AdGuard Home, dem optimistischen RAM-Speicher (0 ms), dem Tor-Tunnel und dem AI Sentinel.
   * **EVITAR:** konfiguriert `https://127.0.0.1/dns-query` manuell im Browser, es sei denn, es wurde ein lokales SSL-Zertifikat mit einer für die `127.0.0.1`-IP spezifischen Erweiterung SAN ausgestellt und importiert. Falte DoH in eine numerische IP ohne SAN-beglaubigte Ursache `DNS_PROBE_POSSIBLE`-Blockade.
 
 ### B. Encrypt Client Hello (ECH)
-ECH gibt den Domainnamen (SNI) während des *-Handshakes* initial TLS 1.3 an, wodurch Intermediäre nicht wissen, mit welchem Server Sie sich verbinden.
+ECH verschlüsselt den Domainnamen (SNI) während des anfänglichen TLS-1.3-*Handshakes* und verhindert so, dass Vermittler im physischen Netz erkennen, mit welchem Server Sie sich verbinden.
 * Um zu überprüfen, ob Ihr Browser ein aktives ECH hat: Navigieren Sie zu `https://crypto.cloudflare.com/cdn-cgi/trace` und erhalten Sie die `sni=encrypted`-Linie.
 * An der Festung löst und liefert AdGuard Home DNS **Typ 65 (HTTPS / SVCB)**, das für ECH-Verhandlungen erforderlich ist, ohne die Verschlüsselung zu stören.
 
@@ -94,9 +94,9 @@ Firefox verwendet einen unabhängigen Netzwerkstapel (Necko) mit erweiterten Sic
 
 Der Fort Installer automatisiert alle diese Maßnahmen, ohne manuelle Änderungen einzeln vorzunehmen:
 
-* `scripts\harden-network-protocols.ps1`: **LLMNR**, **TCP / IP NetBIOS**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1`) und **SMBv1** an allen aktiven Schnittstellen deaktiviert.
-* `scripts\harden-browser-doh.ps1`: mit Richtlinien des DoH und **Chrome**, **Edge** und **Brave**, um zu verhindern, dass ** von AdGuard Home + Tor umgeht.
-* `scripts\harden-browser-privacy.ps1`: normalisiert *Fingerabdruck*, Telemetrie und Isolationsrichtlinien in Browsern.
+* `scripts\harden-network-protocols.ps1`: deaktiviert **LLMNR**, **NetBIOS over TCP/IP**, **WPAD** (`AutoDetect=0` + `DisableWpad=1`) und **SMBv1** auf allen aktiven Schnittstellen.
+* `scripts\harden-browser-doh.ps1`: blockiert über Registrierungsrichtlinien das interne DoH von **Chrome**, **Edge** und **Brave**, um die Umgehung von AdGuard Home + Tor zu verhindern.
+* `scripts\harden-browser-privacy.ps1`: normalisiert *Fingerprinting*, Telemetrie und Isolationsrichtlinien in Browsern.
 * **passives Netzwerk-Audit mit Snort 2.9.x ids (`config/local.rules`):** Auch wenn der Host LLMNR / NBT-NS / WPAD deaktiviert hat, können andere LAN-Geräte `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137` / `138`) oder `wpad` Umfragen ausstellen. Snort zeichnet diese Ereignisse bei `C:\Snort\log\alert.ids` (`SID 1000060` - `1000071`) auf, um in Echtzeit zu bestätigen, dass es keine Lecks oder aktive Suplantationen im lokalen Netzwerk gibt.
 
 Wenn Sie es vorziehen, nur die Verschärfung von Windows-Protokollen aus PowerShell als Administrator erneut anzuwenden:

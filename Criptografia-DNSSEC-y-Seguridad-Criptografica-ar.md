@@ -5,9 +5,9 @@
 > **Updated v2.2.10 (2026-12-18):** الرصد التشفيري للغير (SHA-256) Authenticode `AdGuardHome.exe`SHA-256 نزاهة ملف 49 في `C:\AdGuardHome` و DPAPI جيل ntfy موضوع [اللغات](Idiomas-ar) [التغيير](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-In the structure of the fortress, the encryption of the transport channel (DoH (حول (تور **السرية** و **الهوية** لكن **الحجية** معلومات من مصدرها. 
+In the structure of the fortress, the encryption of the transport channel (DoH (حول (تور **السرية**و**الهوية**لكن**الحجية** معلومات من مصدرها. 
 
-To ensure that nobody can adulterate the DNS response, the system implements **DNSSEC (نظام الأسماء الرئيسية)** and a **Bugus NXDOMAIN** وحدة كشف
+To ensure that nobody can adulterate the DNS response, the system implements **DNSSEC (نظام الأسماء الرئيسية)**and a**Bugus NXDOMAIN** وحدة كشف
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC adds digital signatures to DNS registries based on asymmetric key cryptog
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 منطقة الجذر (.) / مفتاح KSK الجذر (ICANN)"] -->|توقيع DS| TLD["🔑 منطقة TLD (.org / .com) / مفتاح ZSK / KSK للمنطقة"]
+    TLD -->|توقيع DS| Domain["🔑 منطقة النطاق (github.com) / المفتاح العام للنطاق"]
+    Domain -->|توقيع RRSIG| Record["📄 سجلات A / AAAA / HTTPS (بيانات موثقة)"]
+
+    subgraph ValidacionLocal ["🛡️ تحقق تشفيري في AdGuard Home"]
+        Record -.->|فحص RRSIG| Validator["حساب تشفيري محلي (enable_dnssec: true)"]
+        Validator -->|توقيع صالح| Trust["✅ أصلي وغير معدل"]
+        Validator -->|توقيع غير صالح / تلاعب| Drop["🚨 SERVFAIL (تم إيقاف الهجوم)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **التوقيع:** يحتوي على توقيع رقمي محوسب على مجموعة من السجلات باستخدام مفتاح المنطقة الخاص
 2. **DNSKEY:** يحتوي على المفتاح العام الذي يستخدمه AdGuard Home التصديق على `RRSIG` توقيع
 3.  **DS (Delegation signer):** The *Hash* مفتاح التبريد `DNSKEY` نُشر في مجال الأب (هـ) (ز) في `.com` للمجال `ejemplo.com` خلق سلسلة غير متقطعة حتى المفتاح الجذري للشبكة
-4. **NSEC / NSEC3 (Next Secure Record):** Intruded cryptographic demonstration that a **domain does not exist**, preventing intermediaries from inventing responses or abolishing legitimate domains.
+4. **NSEC / NSEC3 (Next Secure Record):**Intruded cryptographic demonstration that a**domain does not exist**, preventing intermediaries from inventing responses or abolishing legitimate domains.
 
 ---
 
@@ -86,7 +86,7 @@ dns:
 | **DNS Plano (UDP 53)** | ❌ No | ❌ No | ❌ No (IP exposed to IPS and server) | ❌ Nula |
 | **DNS-over-TLS (DoT 853)** | ✅ TLS | ⚠️ Only if there are DNSSEC | ❌ No (IP exposed to server) | ⚠️ Poor (port 853 easily blocked) |
 | **DNS-Over-HTTPS (DoH 443)**| ✅ TLS | ⚠️ Only if there are DNSSEC | ❌ No (IP exposed to server) | 🟡 Media (mixed with 443 web traffic) |
-| **Fortaleza (DoH + Tor + DNSSEC + GDPI)** | ✅ TLS + Tor | ✅ **التشريح DNSSEC** | ✅ **100% Anonymous (Tor Departure Node IP)** | ✅ **Maximum (WinDivert fragmentation TCP)** |
+| **Fortaleza (DoH + Tor + DNSSEC + GDPI)**| ✅ TLS + Tor | ✅**التشريح DNSSEC**| ✅**100% Anonymous (Tor Departure Node IP)**| ✅**Maximum (WinDivert fragmentation TCP)** |
 
 ---
 *Updated documentation at v2.2.10 check [Languages](Idiomas-ar) for the 12 gates and translated repository documents.*

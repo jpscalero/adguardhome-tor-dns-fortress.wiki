@@ -2,7 +2,7 @@
 
 [Español](Redes-Universitarias-VPN-y-Cortes-de-Red) · [English](Redes-Universitarias-VPN-y-Cortes-de-Red-en) · [Français](Redes-Universitarias-VPN-y-Cortes-de-Red-fr) · [Deutsch](Redes-Universitarias-VPN-y-Cortes-de-Red-de) · [Português](Redes-Universitarias-VPN-y-Cortes-de-Red-pt) · [Italiano](Redes-Universitarias-VPN-y-Cortes-de-Red-it) · [Polski](Redes-Universitarias-VPN-y-Cortes-de-Red-pl) · [Русский](Redes-Universitarias-VPN-y-Cortes-de-Red-ru) · [中文](Redes-Universitarias-VPN-y-Cortes-de-Red-zh) · [العربية](Redes-Universitarias-VPN-y-Cortes-de-Red-ar) · [Ελληνικά](Redes-Universitarias-VPN-y-Cortes-de-Red-el) · [Svenska](Redes-Universitarias-VPN-y-Cortes-de-Red-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18):** Failsafe DNS n'entre plus en urgence avec un circuit Tor lent: sonde UDP réelle avec 6,5 s de délai, plusieurs tours (`ProbeAttempts` / `ProbeDelaySeconds`) et ronde supplémentaire si le service est en cours avec des chaussettes 9050 ouvert. restauration explicite avec `scripts\failsafe-dns.ps1 -Restore`. · Langues [](Idiomas-fr) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18):** Failsafe DNS n'entre plus en urgence avec un circuit Tor lent: sonde UDP réelle avec 6,5 s de délai, plusieurs tours (`ProbeAttempts` / `ProbeDelaySeconds`) et ronde supplémentaire si le service est en cours avec des chaussettes 9050 ouvert. restauration explicite avec `scripts\failsafe-dns.ps1 -Restore`. · Langues [Langues](Idiomas-fr) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 > **cape-by-cape analyse technique des raisons pour lesquelles Internet peut être coupé dans une université, un centre de travail ou un réseau public - à la fois en utilisant uniquement le DNS de la Forteresse et en combinant avec un VPN - avec tous les autres scénarios potentiels de chute et comment les résoudre.**
@@ -13,11 +13,11 @@
 
 ```mermaid
 flowchart TD
-    Red["🏫 Red Universitaria / VPN"] --> Gate{"¿Portal cautivo o bloqueo Tor/53?"}
-    Gate -->|"Portal cautivo / Sin internet previo"| Fail1["⚠️ Failsafe ve 127.0.0.1:53 TCP vivo<br/>No pasa a EMERGENCIA; Firewall bloquea :53 DHCP"]
-    Gate -->|"Firewall NGFW bloquea Tor o UDP :53"| Fail2["⚠️ Tor 9050 o Unbound 5335 bloqueados<br/>Puente 5336 devuelve SERVFAIL"]
-    Gate -->|"VPN Split-DNS o Kill-Switch activa"| Fail3["⚠️ failsafe/analyzer fuerzan 127.0.0.1 en NIC VPN<br/>Bloqueo :53/NRPT rompe intranet o Kill-Switch"]
-    Gate -->|"Filtro HaGeZi + GoodbyeDPI MTU"| Fail4["⚠️ filter_52 bloquea host VPN o WinDivert<br/>fragmenta paquetes con MTU bajo"]
+    Red["🏫 Réseau universitaire / VPN"] --> Gate{"Portail captif ou blocage Tor/53 ?"}
+    Gate -->|"Portail captif / pas d'Internet préalable"| Fail1["⚠️ Le failsafe voit 127.0.0.1:53 TCP actif<br/>Ne passe pas en URGENCE ; le pare-feu bloque :53 DHCP"]
+    Gate -->|"Le pare-feu NGFW bloque Tor ou UDP :53"| Fail2["⚠️ Tor 9050 ou Unbound 5335 bloqué<br/>Le pont 5336 renvoie SERVFAIL"]
+    Gate -->|"VPN split-DNS ou kill-switch actif"| Fail3["⚠️ failsafe/analyzer forcent 127.0.0.1 sur la carte VPN<br/>Le blocage :53/NRPT casse l'intranet ou le kill-switch"]
+    Gate -->|"Filtre HaGeZi + MTU GoodbyeDPI"| Fail4["⚠️ filter_52 bloque l'hôte VPN ou WinDivert fragmente les paquets à faible MTU"]
 ```
 
 ---
@@ -45,7 +45,7 @@ Même sans activer un VPN, la connexion au WiFi (*eduroan*, réseau invité) ou 
 
 ## 3. Décision B: Cour utilisant VPN + DNS de la Forteresse à l'Université ou à la Société
 
-Lors de l'activation d'un VPN **** (université comme *Cisco AnyConnect*, *GlobalProtect*, *FortiClient*, *OpenVPN*, *WireGuard* et ou commercial comme *Mullvad*, *PrononVPN*, *Tailscale*) au-dessus de **La Forteresse** interagit **7 cas simultanés** Qui coupe à la fois intranet et Internet:
+Lors de l'activation d'un VPN  (université comme *Cisco AnyConnect*, *GlobalProtect*, *FortiClient*, *OpenVPN*, *WireGuard* et ou commercial comme *Mullvad*, *ProtonVPN*, *Tailscale*) au-dessus de **La Forteresse**interagit**7 cas simultanés** Qui coupe à la fois intranet et Internet:
 
 1. Le détournement d'adaptateur virtuel VPN **par `failsafe-dns.ps1` et `fortress-analyzer.ps1`**:
    - `Get-TargetAdapters` (`failsafe-dns.ps1`) comme `Get-FortressAdapters` (`fortress-analyzer.ps1`) sélectionnez **tous les adaptateurs** (`Get-NetAdapter -IncludeHidden`) avec une IP qui ne contient pas `*Loopback*`, capture des cartes virtuelles VPN (`Wintun`, `TAP-Windows`, `WireGuard`, `AnyConnect`, `FortiSSL`, `Tailscale`).
@@ -60,7 +60,7 @@ Lors de l'activation d'un VPN **** (université comme *Cisco AnyConnect*, *Globa
 5. **Tor-over-VPN et `5s` vs. Réinitialisation du circuit `12s`**:
    - Connecter le VPN change la porte de liaison par défaut de Windows Les circuits `tor.exe` (`9050`) sont orphelins et doivent être reconstruits en 3 sauts *dans* depuis le tunnel (10-30 s). Avec une latence élevée, `upstream_timeout: 5s` à AdGuard coupe les demandes avant `12s` du pont `doh-tor-bridge.js`.
 6. **Double fragmentation par `GoodbyeDPI` + MTU réduite à partir du VPN**:
-   - WireGuard (`MTU ~1420`) et OpenVPN / IPsec (`MTU 1280–1380`) s'opposent aux paquets fragmentés / modifiés de `WinDivert`, bloquant la poignée de main ** TLS.
+   - WireGuard (`MTU ~1420`) et OpenVPN/IPsec (`MTU 1280–1380`) entrent en conflit avec les paquets fragmentés/altérés par `WinDivert`, bloquant la *poignée de main* TLS.
 7. collision **`VirtualAddrNetworkIPv4 10.192.0.0/10` avec Tor**:
    - À `config/torrc.template`, `.onion` est cartographié à `10.192.0.0/10`. Si le réseau universitaire ou le pool VPN attribuent des adresses à `10.192.0.0` - `10.255.255.255`, les routes locales et Tor se chevauchent.
 
@@ -148,7 +148,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 
 | Cause | Symptômes | Cause technique / solution |
 |---|---|---|
-| Portail captif **(hôtel / aéroport / train)** | « Connecté sans Internet » n'ouvre pas de portail Web. | `failsafe-dns.ps1` voit `:53` TCP vivant et bloque le `:53` UDP de DHCP. Il utilise temporairement **Option B** et se réactive par authentification. |
+| Portail captif **(hôtel / aéroport / train)**| « Connecté sans Internet » n'ouvre pas de portail Web. | `failsafe-dns.ps1` voit `:53` TCP vivant et bloque le `:53` UDP de DHCP. Il utilise temporairement**Option B** et se réactive par authentification. |
 | **Horloge système rapide (NTP / CMOS / bi-boot)** | Presque chaque domaine donne `SERVFAIL` et Tor miss bootstrap. | Tor rejette le consensus après l'heure et DNSSEC (`enable_dnssec: true`) invalide `RRSIG`. Synonyza heure (`w32tm /resync /force`) et réinitialiser `tor` + `AdGuardHome`. |
 | Profil **`privacy` bloqué à UDP `:53` sortant** | Il coupe tout après avoir passé à `-Profile privacy` Il est de retour à `tor`. | Unbound `5335` devrait être clair sur `53/UDP` De nombreux réseaux le bloquent. Retournez à `apply-dns-profile.ps1 -Profile tor -Restart`. |
 | Réseau **IPv6 seulement ou RDNSS `fec0:...` vs. `aaaa_disabled: true`** | Connexion uniquement IPv6 ou DNS IPv6 de l'opérateur sans sortie IPv4. | Vérifiez `Get-DnsClientServerAddress`, `ClientUseIPv6` à `torrc` et `aaaa_disabled` à `AdGuardHome.yaml`, ou utilisez l'option B. |
@@ -156,10 +156,10 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 | **Pont DoH / Tor `5336` arrêté ou saturé** | `:53` écoute mais de nouveaux domaines donnent `SERVFAIL`. | Tester `Test-NetConnection 127.0.0.1 -Port 5336` et `doh-bridge.log` exécuter `fortress-analyzer.ps1 -Once` ou réinitialiser `AdGuardHome_Fortress_DoHBridge`. |
 | **Fenêtre de 2 min après la chute manuelle de `AdGuardHome`** | Coupe abrupte lorsque AdGuard s'arrête manuellement. | Les règles actives de `AdGuard_Block_Outbound_DNS_*` jusqu'à ce que `failsafe-dns.ps1` fonctionne. Démarrez `AdGuardHome` ou lancez `failsafe-dns.ps1 -Trace`. |
 | **Incompatibilité `GoodbyeDPI` avec EDR / Antichalet / DPI** | DNS résout (`127.0.0.1`) mais HTTPS donne `ERR_CONNECTION_RESET`. | Il suffit d'arrêter le tunnel DNS `Stop-Service GoodbyeDPI -Force` autour de Tor reste protégé. |
-| **Faux bloc sélectif (`ERR_ADDRESS_INVALID` / `HaGeZi` / IA)** | Les sites spécifiques ou les CDN ont échoué, ressemblant à une chute de réseau. | Vérifiez le dossier de consultation ** à `http://127.0.0.1:3000` (`blocked_services` ou `ai_dns_guard.js` quarantaine), déverrouillez et exécutez `Clear-DnsClientCache`. |
+| **Faux blocage sélectif (`ERR_ADDRESS_INVALID` / `HaGeZi` / IA)** | Des sites ou CDN précis échouent et ressemblent à une panne réseau. | Consultez le *Journal des requêtes* sur `http://127.0.0.1:3000` (`blocked_services` ou quarantaine `ai_dns_guard.js`), débloquez puis exécutez `Clear-DnsClientCache`. |
 | **Garde d'entrée Tor tombant ou étranglant de** | `tor` `Running` à `9050` mais `check.torproject.org` échoue. | Il active les ponts avec `scripts\tor-bridges.ps1 -Apply snowflake -Restart`. |
 
 Consultez également les détails complets à [docs/TROUBLESHOOTING.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.md).
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

@@ -10,14 +10,14 @@
 
 ## 1. Γιατί Snort 2.9.x Win64 σε παθητική λειτουργία (και όχι Snort 3);
 
-Στα Windows 11, το **Snort 3 δεν έχει σταθερή μητρική υποστήριξη** εκτός WSL / Linux. Το **Snort 2.9.x Win64** υποκατάστημα (επιβεβαιωμένο για `2.9.20-WIN64 GRE Build 82`) προσφέρει εγγενή σύλληψη χρησιμοποιώντας **Npcap** χωρίς εικονικοποίηση ή υπερφόρτωση δικτύου και λειτουργία ως υπηρεσία Windows (`SnortIDS`) με μειωμένη κατανάλωση RAM.
+Στα Windows 11, το **Snort 3 δεν έχει σταθερή μητρική υποστήριξη**εκτός WSL / Linux. Το**Snort 2.9.x Win64**υποκατάστημα (επιβεβαιωμένο για `2.9.20-WIN64 GRE Build 82`) προσφέρει εγγενή σύλληψη χρησιμοποιώντας**Npcap** χωρίς εικονικοποίηση ή υπερφόρτωση δικτύου και λειτουργία ως υπηρεσία Windows (`SnortIDS`) με μειωμένη κατανάλωση RAM.
 
 | Τεχνική απόφαση | Εφαρμογή στο Φρούριο | Αιτιολογία |
 | :--- | :--- | :--- |
 | **IDS κινητήρα** | `Snort 2.9.20-WIN64` στο `C:\Snort\bin\snort.exe` | Φυσική σταθερότητα x64 με προεπεξεργαστές `sf_engine.dll` / `sf_*.dll` |
-| Σύλληψη οδηγού **** | `Npcap` (`LoopbackSupport=1`, `WinPcapCompatible=0`) | Το NDIS LWF συνυπάρχει με το `WinDivert64.sys` (`GoodbyeDPI`) |
-| Λειτουργία **** | παθητικά στοιχεία (`-A fast` έως `C:\Snort\log\alert.ids`) | Μηδενικός κίνδυνος παρεμπόδισης της θύρας `53` ή υποβάθμισης της λανθάνουσας λειτουργίας DNS |
-| **Ασφαλής ειδοποίηση** | `scripts/snort-notify.ps1` + DPAPI + Tor SOCKS5 (**απέτυχε - έκλεισε**) | Χωρίς σιωπηλή επιστροφή στο `https-direct` μόνο opt-in `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` ομάδες αντισπαμίες |
+| Σύλληψη οδηγού  | `Npcap` (`LoopbackSupport=1`, `WinPcapCompatible=0`) | Το NDIS LWF συνυπάρχει με το `WinDivert64.sys` (`GoodbyeDPI`) |
+| Λειτουργία  | παθητικά στοιχεία (`-A fast` έως `C:\Snort\log\alert.ids`) | Μηδενικός κίνδυνος παρεμπόδισης της θύρας `53` ή υποβάθμισης της λανθάνουσας λειτουργίας DNS |
+| **Ασφαλής ειδοποίηση**| `scripts/snort-notify.ps1` + DPAPI + Tor SOCKS5 (**απέτυχε - έκλεισε**) | Χωρίς σιωπηλή επιστροφή στο `https-direct` μόνο opt-in `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` ομάδες αντισπαμίες |
 
 ---
 
@@ -25,15 +25,15 @@
 
 ```mermaid
 flowchart LR
-    LAN["🌐 Adaptador Físico LAN / Wi-Fi"] -->|"Copia pasiva L2 (Npcap)"| Snort["🔎 Snort 2.9.x IDS (SnortIDS / NSSM)"]
-    GDPI["⚡ GoodbyeDPI (WinDivert64.sys)"] -.->|"Coexistencia sin interferencia"| LAN
-    Snort -->|"Escribe alertas (-A fast)"| AlertLog["📄 C:/Snort/log/alert.ids"]
-    AlertLog -->|"FileShare.ReadWrite / Rate-Limit"| Notify["🔔 snort-notify.ps1 (SERVICIO LOCAL)"]
-    Notify -->|"Lee URL cifrada DPAPI"| EnvFile["🔐 C:/Snort/etc/notify.env"]
-    Notify -->|"TLS fail-closed vía SOCKS5 (127.0.0.1:9050)"| Tor["🧅 Red Tor"]
-    Tor --> Ntfy["📱 Topic Privado ntfy"]
-    Watchdog["🐕 watchdog.ps1"] -.->|"Monitoriza SnortIDS, alert.ids y Watcher"| Snort
-    LogRotate["🗜️ snort-logrotate.ps1"] -->|"Comprime > 10 MB / Retiene 14 .zip"| AlertLog
+    LAN["🌐 Φυσικός προσαρμογέας LAN / Wi-Fi"] -->|"Παθητικό αντίγραφο L2 (Npcap)"| Snort["🔎 Snort 2.9.x IDS (SnortIDS / NSSM)"]
+    GDPI["⚡ GoodbyeDPI (WinDivert64.sys)"] -.->|"Συνύπαρξη χωρίς παρεμβολές"| LAN
+    Snort -->|"Γράφει ειδοποιήσεις (-A fast)"| AlertLog["📄 C:/Snort/log/alert.ids"]
+    AlertLog -->|"FileShare.ReadWrite / Rate-Limit"| Notify["🔔 snort-notify.ps1 (ΤΟΠΙΚΗ ΥΠΗΡΕΣΙΑ)"]
+    Notify -->|"Διαβάζει κρυπτογραφημένο URL DPAPI"| EnvFile["🔐 C:/Snort/etc/notify.env"]
+    Notify -->|"TLS fail-closed μέσω SOCKS5 (127.0.0.1:9050)"| Tor["🧅 Δίκτυο Tor"]
+    Tor --> Ntfy["📱 Ιδιωτικό θέμα ntfy"]
+    Watchdog["🐕 watchdog.ps1"] -.->|"Παρακολουθεί SnortIDS, alert.ids και Watcher"| Snort
+    LogRotate["🗜️ snort-logrotate.ps1"] -->|"Συμπιέζει > 10 MB / διατηρεί 14 αρχεία .zip"| AlertLog
 ```
 
 ---
@@ -44,8 +44,8 @@ flowchart LR
 
 1. **Προ πτήσης χωρίς σύγκρουση:** Επαληθεύει `Npcap`, `WinDivert` / `GoodbyeDPI`, `AdGuardHome` στη θύρα `53` και ανιχνεύει αυτόματα το πραγματικό υποδίκτυο LAN, πόρτα σύνδεσης και ενεργοποιημένη διεπαφή `\Device\NPF_{GUID}`.
 2. **DLS Mitigation x86:** Ο επίσημος εγκαταστάτης Snort 2.9.20 Win64 αντίγραφα 32-bit DLS Winpchap (`wpcap.dll`, `Packet.dll`, `WanPacket.dll`, `npptools.dll`) στο `C:\Snort\bin\`. Ο ολοκληρωτής τους αφαιρεί αυτόματα σε `C:\Snort\bin\legacy-x86-winpcap-bak\` και προκαλεί `C:\Windows\System32\Npcap` σε `PATH` και `AppEnvironmentExtra`.
-3. Επικυρωμένη ρύθμιση **:** Δημιουργεί `C:\Snort\etc\snort.conf` από `config/snort.conf.template` (με `config checksum_mode: none` για να ανεχθεί *TCP checksum offload*) και εγκαθιστά `config/local.rules` (55 κανόνες). Ισχύει με `snort.exe -T -c C:\Snort\etc\snort.conf`.
-4.  **Υπηρεσία και καθήκοντα:** Καταχώριση `SnortIDS` τροχιά **ΕΣΜ** (`AppDirectory=C:\Snort\bin` Μονάδα `npcap`), καθήκοντα `Snort_Notify_Watcher` (ελάχιστα προνόμια) `S-1-5-19`), `Snort_LogRotate` και `Snort_Health` (κάθε 5 λεπτά, μερίδιο mutex) `Global\\FortressSnortService` με φύλακα), σταθερό Npcap `AdminOnly=1` και ενημερώσεις `C:\AdGuardHome\watchdog.ps1` + `fortress.manifest.json`. `verify_snort.ps1` και `snort-manager.ps1` συμπίπτουν με τον αδελφό αποθετήριο `jpscalero/snort-fortress` v1.1.0.
+3. **Επικυρωμένη ρύθμιση:** Δημιουργεί `C:\Snort\etc\snort.conf` από `config/snort.conf.template` (με `config checksum_mode: none` για να ανεχθεί *TCP checksum offload*) και εγκαθιστά `config/local.rules` (55 κανόνες). Ισχύει με `snort.exe -T -c C:\Snort\etc\snort.conf`.
+4.  **Υπηρεσία και καθήκοντα:**Καταχώριση `SnortIDS` τροχιά**ΕΣΜ** (`AppDirectory=C:\Snort\bin` Μονάδα `npcap`), καθήκοντα `Snort_Notify_Watcher` (ελάχιστα προνόμια) `S-1-5-19`), `Snort_LogRotate` και `Snort_Health` (κάθε 5 λεπτά, μερίδιο mutex) `Global\\FortressSnortService` με φύλακα), σταθερό Npcap `AdminOnly=1` και ενημερώσεις `C:\AdGuardHome\watchdog.ps1` + `fortress.manifest.json`. `verify_snort.ps1` και `snort-manager.ps1` συμπίπτουν με τον αδελφό αποθετήριο `jpscalero/snort-fortress` v1.1.0.
 
 ```powershell
 # Simular sin cambios (Administrador)
@@ -80,7 +80,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 ## 5. Ασφαλείς ειδοποιήσεις ώθησης (`snort-notify.ps1`), περιστροφή και Watchdog
 
 * **Υψηλή κρυπτογράφηση εντροπίας με DPAPI:** Όταν αναπτυχθεί, δημιουργείται ένα τυχαιοποιημένο θέμα 128-bit (`fortress-snort-<32 hex>`) με `DPAPI LocalMachine` στο `C:\Snort\etc\notify.env` (`ACL` που περιορίζεται σε `SYSTEM`, `Administradores` και `SERVICIO LOCAL` / `S-1-5-19`).
-* **Αποτυχία κλειστού απορρήτου (v2.10):** με `SNORT_NTFY_VIA_TOR=1` (συνδυασμός) **δεν έχουν αυτόματο Fallback σε `https-direct`**. Η άμεση αποστολή επιτρέπεται μόνο με `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` (explicit opt-in που εκθέτει την πραγματική IP) ή ανεξάρτητα χωρίς Tor. Κάθε προσπάθεια χρησιμοποιεί το `--max-time 8` με 2 προσπάθειες και ένα εφήμερο SOCKS5 credential (`--proxy-user`) για να αναγκάσει ένα άλλο κύκλωμα. Αν η Tor αποτύχει θα εγγραφείτε `[WARN]` με το σφάλμα και τα εκκρεμή γεγονότα με αντιγράφων ασφαλείας των 60 s για να αποφευχθεί το μπλοκάρισμα της ανάγνωσης του `alert.ids`. Το URL / θέμα και το σημείο δεν περνούν ποτέ στη γραμμή εντολών (αρχείο χρόνου με περιορισμένη ACL διαγραφεί από `finally`).
+* **Αποτυχία κλειστού απορρήτου (v2.10):**με `SNORT_NTFY_VIA_TOR=1` (συνδυασμός)**δεν έχουν αυτόματο Fallback σε `https-direct`**. Η άμεση αποστολή επιτρέπεται μόνο με `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` (explicit opt-in που εκθέτει την πραγματική IP) ή ανεξάρτητα χωρίς Tor. Κάθε προσπάθεια χρησιμοποιεί το `--max-time 8` με 2 προσπάθειες και ένα εφήμερο SOCKS5 credential (`--proxy-user`) για να αναγκάσει ένα άλλο κύκλωμα. Αν η Tor αποτύχει θα εγγραφείτε `[WARN]` με το σφάλμα και τα εκκρεμή γεγονότα με αντιγράφων ασφαλείας των 60 s για να αποφευχθεί το μπλοκάρισμα της ανάγνωσης του `alert.ids`. Το URL / θέμα και το σημείο δεν περνούν ποτέ στη γραμμή εντολών (αρχείο χρόνου με περιορισμένη ACL διαγραφεί από `finally`).
 * **Συμπλήρωση v2.2.10:** το αρχείο ώρας `.curlcfg` δημιουργείται κενό, αναμειγνύεται με `icacls` χρησιμοποιώντας πραγματικές ASids (`*S-1-5-18:F`, `*S-1-5-32-544:F`, `*S-1-5-19:R`) και μόνο αντίγραφα γράφονται εάν `$LASTEXITCODE` είναι 0 (αν χάσετε: `acl-failed-<código>`) Το `VER_SNORT.exe` (Unsigned WinForms Visor, `FileVersion 0.0.0.0`) αποσύρθηκε από το `C:\Snort` και διατηρήθηκε ως εξωτερικό πίσω μέρος. χρήση `COMPROBAR_SNORT.cmd` ή `GESTOR_SNORT.cmd`.
 * **Antispam και ιδιωτικότητα:** Συναγερμός σταφυλών εκρήγνυται (καταστολή DIY του γενικού `20 s` / `60 s` στην ανακάλυψη LAN και κορυφή 6 αποστολών κάθε `15 s`) και κρύβει εσωτερικά οκτέτα (`LAN(.xxx)`, `LAN-IPv6`).
 * **Πλήρης περιστροφή:** `Snort_LogRotate` (`scripts/snort-logrotate.ps1`) καθημερινά `03:30` και κάθε `6 horas`: Συμπιέστε `alert.ids` ενώ περνά `10 MB` σε `C:\Snort\log\archive\alert-*.ids.zip` (περιέχει 14), εκκαθαριστικά αλιεύματα `snort.log.*` περισσότερο από 24 ώρες, **διατηρεί τα τελευταία 10 NSSM σύνδεση** (`snort-service.stderr-*` / `stdout-*`) και έσπασε `notify\snort-notify.log` ένα `.old` αν περισσότερα από 1 MB.
@@ -122,8 +122,8 @@ Pop-Location
 
 ## 7. Επικύρωση σε 1 Clic και καθαρότερη επαναφορά
 
-*  **Συνολική επαλήθευση:** Διπλό κλικ **`COMPROBAR_SNORT.cmd`** (ή να τρέξει) `verify_snort.ps1`) που ελέγχει την πλήρη σουίτα **28/28** από το Φρούριο (`test_fortress.ps1`), κατάσταση `SnortIDS` + `npcap` + `WinDivert`, `snort -T` 55 κανόνες, ανάγνωση / περιστροφή `alert.ids` εργασίες `Snort_Notify_Watcher`, σπρώξε ntfy από Tor και μανιφέστο SHA-256. **`GESTOR_SNORT.cmd`** (`snort-manager.ps1`) προσφέρει 12 επιλογές: κατάσταση, καταχωρίσεις, κανόνες, διαμόρφωση, επαλήθευση, υπηρεσία, περιστροφή, ειδοποιήσεις, ακεραιότητα, έκθεση, καθήκοντα και βοήθεια.
-* **Πλήρης και μη καταστροφική αναστροφή:** Για να αφαιρέσετε εντελώς το Snort (εργασίες `SnortIDS`, `C:\Snort` και να προσθέσετε τις εισόδους στο `PATH`) αποκαθιστώντας `watchdog.ps1` και `fortress.manifest.json` πρωτότυπο **Untoutched `AdGuardHome`, `tor`, `GoodbyeDPI`, `WinDivert` και `Npcap`**:
+*  **Συνολική επαλήθευση:**Διπλό κλικ**`COMPROBAR_SNORT.cmd`**(ή να τρέξει) `verify_snort.ps1`) που ελέγχει την πλήρη σουίτα**28/28**από το Φρούριο (`test_fortress.ps1`), κατάσταση `SnortIDS` + `npcap` + `WinDivert`, `snort -T` 55 κανόνες, ανάγνωση / περιστροφή `alert.ids` εργασίες `Snort_Notify_Watcher`, σπρώξε ntfy από Tor και μανιφέστο SHA-256.**`GESTOR_SNORT.cmd`** (`snort-manager.ps1`) προσφέρει 12 επιλογές: κατάσταση, καταχωρίσεις, κανόνες, διαμόρφωση, επαλήθευση, υπηρεσία, περιστροφή, ειδοποιήσεις, ακεραιότητα, έκθεση, καθήκοντα και βοήθεια.
+* **Πλήρης και μη καταστροφική αναστροφή:**Για να αφαιρέσετε εντελώς το Snort (εργασίες `SnortIDS`, `C:\Snort` και να προσθέσετε τις εισόδους στο `PATH`) αποκαθιστώντας `watchdog.ps1` και `fortress.manifest.json` πρωτότυπο**Untoutched `AdGuardHome`, `tor`, `GoodbyeDPI`, `WinDivert` και `Npcap`**:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1

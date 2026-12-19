@@ -5,7 +5,7 @@
 > **Updated v2.2.10 (2026-12-18): Унитарный пакет** с 32 тестами без сети (`npm test`) и живой пакет с 28 проверками (`test_fortress.ps1`); `snort-notify.ps1` ссылается на каждую попытку Tor в 8 с и применение обратной связи 60 с. • [Языки](Idiomas-ru) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Часто ошибочно полагают, что маршрутизация DNS через сеть Tor ухудшает просмотр веб-страниц. В статье излагаются фактические показатели производительности, потребление аппаратных ресурсов и технологии **Gaple и Asynchronous**, которые могут получать ответы на **0 мс**.
+Часто ошибочно полагают, что маршрутизация DNS через сеть Tor ухудшает просмотр веб-страниц. В статье излагаются фактические показатели производительности, потребление аппаратных ресурсов и технологии **Gaple и Asynchronous**, которые могут получать ответы на**0 мс**.
 
 ---
 
@@ -17,8 +17,8 @@
 | :--- | :---: | :---: | :--- |
 | **Самолет DNS IAPA (Movistar / Vodafone)** | 12 мс - 28 мс | 🔴 Nil (Спиадо) | Быстро, но перехвачено и подвергнуто цензуре. |
 | **DNS Public Corporate (CloudFlare 1.1.1.1)** | 14 мс - 35 мс | Южный 🟡 (DoH) | Быстро, но ваш IP зарегистрирован в Cloudflare. |
-| **Fortaleza: Fairy cache (первый доступ через Tor)** | 160 мс - 290 мс | 🟢 **Максимум** | Небольшая задержка ~ 0,2s только при первом входе. |
-| **Форталеза:** | **0 мс - 2 мс** | 🟢 **Максимум** | **Instant.** быстрее, чем собственный DNS IAPA. |
+| **Fortaleza: Fairy cache (первый доступ через Tor)**| 160 мс - 290 мс | 🟢**Максимум** | Небольшая задержка ~ 0,2s только при первом входе. |
+| **Форталеза:**|**0 мс - 2 мс**| 🟢**Максимум**|**Instant.** быстрее, чем собственный DNS IAPA. |
 
 ---
 
@@ -33,25 +33,25 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 Браузер (Brave / Chrome / Firefox)
+    participant RAM as ⚡ Кэш RAM (AdGuard Home)
+    participant Tor as 🧅 Сеть Tor (3 прыжка)
+    participant Upstream as 🌍 DoH-сервер
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Запрос 'wikipedia.org' (TTL истёк)
+    RAM-->>Browser: 🚀 Возвращает запись из памяти (0 мс)
+    Note over Browser: Веб-страница сразу начинает загрузку
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Фоновый процесс (асинхронный)
+    RAM->>Tor: Параллельный запрос обновления
+    Tor->>Upstream: Шифрованный DoH-запрос
+    Upstream-->>Tor: Новый TTL и подпись DNSSEC
+    Tor-->>RAM: Обновляет запись в RAM
     end
 ```
 
-**Результат:** Пользователь **Никогда не используйте Tor**Задержка в доменах, которые вы обычно посещаете. **0 миллигонд**.
+**Результат:**Пользователь**Никогда не используйте Tor**Задержка в доменах, которые вы обычно посещаете.**0 миллигонд**.
 
 ---
 
@@ -64,12 +64,12 @@ sequenceDiagram
 | **AdGuard Home Ядро** | 55 МБ - 75 МБ | 0.0% | 0.4% - 1.2% |
 | **Мост DoH / Тор.`doh-tor-bridge.js`)** | ~ 15 Мб - 22 Мб | 0.0% | 0.2% |
 | **Tor Win32 Сервис** | ~ 25 МБ - 35 МБ | 0.0% | 0.2% - 0.8% |
-| **GoodbyeDPI Водитель ()WinDivert)** | ~ 12 Мб - 18 Мб | 0.0% | 0.1% |
+| **Драйвер GoodbyeDPI (WinDivert)** | ~12 МБ - 18 МБ | 0.0% | 0.1% |
 | **Sentinel AI`ai_dns_guard.js`)** | ~ 30 Мб - 40 Мб | 0.1% | 0.5% |
 | **Движение сидений`decoy_dns.js`)** | ~ 20 Мб - 28 Мб | 0.0% | 0.1% |
 | **Сторожевой пёс + анализатор`watchdog.ps1`)** | ~ 28 МБ - 35 МБ | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Watcher (необязательно)** | ~ 25 МБ - 45 МБ | 0.1% | 0.5% |
-| **Слишком FORTALEZA COMBINADA** | **~ 185 МБ - 275 МБ** | **< 0.3%** | **< 3.0%** |
+| **Слишком FORTALEZA COMBINADA**|**~ 185 МБ - 275 МБ**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > Общее потребление памяти всего защитного пакета примерно равно потреблению **одной вкладки веб-браузера**, что делает Suite вполне осуществимым даже при скромном оборудовании (4 ГБ или 8 ГБ оперативной памяти).

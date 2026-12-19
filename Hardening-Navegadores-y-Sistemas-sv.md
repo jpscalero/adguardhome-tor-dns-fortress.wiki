@@ -56,14 +56,14 @@ Clear-DnsClientCache
 Krombaserade webbläsare har en avancerad asynkron nätverkshög (`BuiltInDnsClient`) för att samordna med lokal fästning.
 
 ### A. Säkra DNS Optimal Setup på webbläsaren
-* Gå till: **** konfiguration (`brave://settings/security` eller `chrome://settings/security`).
+* Gå till:  **konfiguration** (`brave://settings/security` eller `chrome://settings/security`).
 * I avsnitt **Använd DNS säker**:
-  * **rekommenderat alternativ:** Välj **"med din nuvarande tjänsteleverantör"**.
+  * **rekommenderat alternativ:**Välj**"med din nuvarande tjänsteleverantör"**.
 *Varför?* som delegerar upplösningen till operativsystemet (`127.0.0.1:53`), med hjälp av AdGuard Home, det optimistiska RAM-minnet (0 ms), Tor-tunneln och AI-sentinel.
   * **EVITAR:** konfigurerar manuellt `https://127.0.0.1/dns-query` i webbläsaren om inte ett lokalt SSL-certifikat med en förlängning SAN specifikt för `127.0.0.1` IP har utfärdats och importerats. Fäll DoH i en numerisk IP utan SAN intygad orsak `DNS_PROBE_POSSIBLE` blockad.
 
 ### B. Kryptera klienten Hello (ECH)
-ECH siffra domännamnet (SNI) under *handskakning* första TLS 1.3, förhindra mellanhänder från att veta vilken server du ansluter till.
+ECH krypterar domännamnet (SNI) under den inledande TLS 1.3-*handskakningen*, så att mellanhänder i det fysiska nätet inte kan se vilken server du ansluter till.
 * För att kontrollera om din webbläsare har ett aktivt ECH: navigera till `https://crypto.cloudflare.com/cdn-cgi/trace` och få `sni=encrypted`-linjen.
 * Vid fästningen, AdGuard Home löser och levererar DNS **Type 65 (HTTPS / SVCB)** krävs för ECH förhandling utan att störa kryptering.
 
@@ -94,9 +94,9 @@ Firefox använder en oberoende nätverkshög (Necko) med avancerade säkerhetsal
 
 Fort installer automatiserar alla dessa åtgärder utan att tillämpa manuella ändringar en efter en:
 
-* `scripts\harden-network-protocols.ps1`: deaktiverade **LLMNR**, **TCP / IP NetBIOS**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1`) och **SMBv1** vid alla aktiva gränssnitt.
-* `scripts\harden-browser-doh.ps1`: Med politik av DoH och **Chrome**, **Edge** och **Brave** för att förhindra *bypass* av AdGuard Home + Tor.
-* `scripts\harden-browser-privacy.ps1`: normaliserar *fingeravtryck*, telemetri och isoleringspolicy i webbläsare.
+* `scripts\harden-network-protocols.ps1`: inaktiverar **LLMNR**, **NetBIOS over TCP/IP**, **WPAD** (`AutoDetect=0` + `DisableWpad=1`) och **SMBv1** på alla aktiva gränssnitt.
+* `scripts\harden-browser-doh.ps1`: blockerar den inbyggda DoH:n i **Chrome**, **Edge** och **Brave** via registerprinciper för att förhindra kringgående av AdGuard Home + Tor.
+* `scripts\harden-browser-privacy.ps1`: normaliserar *fingerprinting*, telemetri och isoleringsprinciper i webbläsare.
 * **passiv nätverksrevision med Snort 2.9.x ids (`config/local.rules`):** Även om värden har LLMNR / NBT-NS / WPAD inaktiverade, andra LAN-enheter kan utfärda `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137` / `138`) eller `wpad` omröstningar. Snort registrerar dessa händelser på `C:\Snort\log\alert.ids` (`SID 1000060` - `1000071`att i realtid bekräfta att det inte finns några läckor eller aktiva suplantationer på det lokala nätverket.
 
 Om du föredrar att återanvända endast skärpningen av Windows-protokoll från PowerShell som administratör:

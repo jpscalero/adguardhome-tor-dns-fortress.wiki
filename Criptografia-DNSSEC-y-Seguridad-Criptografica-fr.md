@@ -2,12 +2,12 @@
 
 [Español](Criptografia-DNSSEC-y-Seguridad-Criptografica) · [English](Criptografia-DNSSEC-y-Seguridad-Criptografica-en) · [Français](Criptografia-DNSSEC-y-Seguridad-Criptografica-fr) · [Deutsch](Criptografia-DNSSEC-y-Seguridad-Criptografica-de) · [Português](Criptografia-DNSSEC-y-Seguridad-Criptografica-pt) · [Italiano](Criptografia-DNSSEC-y-Seguridad-Criptografica-it) · [Polski](Criptografia-DNSSEC-y-Seguridad-Criptografica-pl) · [Русский](Criptografia-DNSSEC-y-Seguridad-Criptografica-ru) · [中文](Criptografia-DNSSEC-y-Seguridad-Criptografica-zh) · [العربية](Criptografia-DNSSEC-y-Seguridad-Criptografica-ar) · [Ελληνικά](Criptografia-DNSSEC-y-Seguridad-Criptografica-el) · [Svenska](Criptografia-DNSSEC-y-Seguridad-Criptografica-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18): Surveillance cryptographique** de l'installateur (SHA-256 et Authenticode `AdGuardHome.exe`), collecteur d'intégrité SHA-256 de 49 fichiers dans `C:\AdGuardHome` et DPAPI génération de sujet ntfy. Langues [](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18): Surveillance cryptographique** de l'installateur (SHA-256 et Authenticode `AdGuardHome.exe`), collecteur d'intégrité SHA-256 de 49 fichiers dans `C:\AdGuardHome` et DPAPI génération de sujet ntfy. Langues [Langues](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Dans l'architecture de la forteresse, le chiffrement du canal de transport (DoH sur Tor) résout la confidentialité **** et **anonymat** mais l'authenticité **informations** à sa source.
+Dans l'architecture de la forteresse, le chiffrement du canal de transport (DoH sur Tor) résout la confidentialité  et **anonymat**mais l'authenticité**informations** à sa source.
 
-Pour s'assurer que personne ne peut adultère la réponse DNS, le système implémente **DNSSEC (Domain Name System Security Extensions)** et un module de détection **Bugus NXDOMAIN**.
+Pour s'assurer que personne ne peut adultère la réponse DNS, le système implémente **DNSSEC (Domain Name System Security Extensions)**et un module de détection**Bugus NXDOMAIN**.
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC ajoute des signatures numériques aux registres DNS en fonction de la cry
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Zone racine (.) / clé KSK racine (ICANN)"] -->|Signature DS| TLD["🔑 Zone TLD (.org / .com) / clé ZSK / KSK de zone"]
+    TLD -->|Signature DS| Domain["🔑 Zone de domaine (github.com) / clé publique du domaine"]
+    Domain -->|Signature RRSIG| Record["📄 Enregistrements A / AAAA / HTTPS (données vérifiées)"]
+
+    subgraph ValidacionLocal ["🛡️ Validation cryptographique dans AdGuard Home"]
+        Record -.->|Vérification RRSIG| Validator["Calcul cryptographique local (enable_dnssec: true)"]
+        Validator -->|Signature valide| Trust["✅ Authentique et non modifié"]
+        Validator -->|Signature invalide / altération| Drop["🚨 SERVFAIL (attaque bloquée)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **RRSIG (Signature du dossier des ressources):** Contient une signature numérique calculée sur un ensemble de journaux (RRset) en utilisant la clé privée de la zone.
 2. **DNSKEY:** contient la clé publique utilisée par AdGuard Home pour valider la signature `RRSIG`.
 3. **DS (Signateur de délégation):** La clé cryptographique *Hash* `DNSKEY` publiée dans la région paternelle (e. G. dans `.com` pour le domaine `ejemplo.com`), créant une chaîne ininterrompue jusqu'à la clé racine de l'ICANN.
-4. **NSEC / NSEC3 (Prochain dossier sécurisé):** Démonstration cryptographique intrusive qu'un domaine **n'existe pas**, empêchant les intermédiaires d'inventer des réponses ou d'abolir des domaines légitimes.
+4. **NSEC / NSEC3 (Prochain dossier sécurisé):**Démonstration cryptographique intrusive qu'un domaine**n'existe pas**, empêchant les intermédiaires d'inventer des réponses ou d'abolir des domaines légitimes.
 
 ---
 
@@ -75,7 +75,7 @@ dns:
     - 63.251.179.17       # Qwest / CenturyLink Hijack
 ```
 
-Mécanisme d'action **:** Si un serveur en amont renvoie une adresse IP répertoriée dans `bogus_nxdomain`, AdGuard Home détecte les détournements commerciaux, rejette l'IP et donne au client le code `NXDOMAIN` standard clair.
+**Mécanisme d'action:** Si un serveur en amont renvoie une adresse IP répertoriée dans `bogus_nxdomain`, AdGuard Home détecte les détournements commerciaux, rejette l'IP et donne au client le code `NXDOMAIN` standard clair.
 
 ---
 
@@ -86,7 +86,7 @@ Mécanisme d'action **:** Si un serveur en amont renvoie une adresse IP réperto
 | **DNS Plano (UDP 53)** | Numéro ❌ | Numéro ❌ | ❌ No (IP exposé à IPS et serveur) | ❌ Nula |
 | **DNS-over-TLS (DoT 853)** | ✅ TLS | ⚠️ Seulement s'il y a DNSSEC | ❌ No (IP exposé au serveur) | ⚠️ Faible (port 853 facilement bloqué) |
 | **DNS-over-HTTPS (DoH 443)**| ✅ TLS | ⚠️ Seulement s'il y a DNSSEC | ❌ No (IP exposé au serveur) | 🟡 Media (mélangé avec 443 trafic web) |
-| **Fortaleza (DoH + Tor + DNSSEC + PIBI)** | ✅ TLS + Tor | ✅ **Riptographie DNSSEC** | ✅ **100% Anonyme (Node de départ IP)** | ✅ **Maximum (fragmentation WinDivert TCP)** |
+| **Fortaleza (DoH + Tor + DNSSEC + PIBI)**| ✅ TLS + Tor | ✅**Riptographie DNSSEC**| ✅**100% Anonyme (Node de départ IP)**| ✅**Maximum (fragmentation WinDivert TCP)** |
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

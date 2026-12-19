@@ -2,10 +2,10 @@
 
 [Español](Benchmarks-y-Pruebas-de-Rendimiento) · [English](Benchmarks-y-Pruebas-de-Rendimiento-en) · [Français](Benchmarks-y-Pruebas-de-Rendimiento-fr) · [Deutsch](Benchmarks-y-Pruebas-de-Rendimiento-de) · [Português](Benchmarks-y-Pruebas-de-Rendimiento-pt) · [Italiano](Benchmarks-y-Pruebas-de-Rendimiento-it) · [Polski](Benchmarks-y-Pruebas-de-Rendimiento-pl) · [Русский](Benchmarks-y-Pruebas-de-Rendimiento-ru) · [中文](Benchmarks-y-Pruebas-de-Rendimiento-zh) · [العربية](Benchmarks-y-Pruebas-de-Rendimiento-ar) · [Ελληνικά](Benchmarks-y-Pruebas-de-Rendimiento-el) · [Svenska](Benchmarks-y-Pruebas-de-Rendimiento-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18):** Suite unitaire avec 32 tests sans réseau (`npm test`) et suite live avec 28 contrôles (`test_fortress.ps1`); `snort-notify.ps1` cite toutes les tentatives de Tor à 8 s et applique le recul de 60 s. · Langues [](Idiomas-fr) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18):** Suite unitaire avec 32 tests sans réseau (`npm test`) et suite live avec 28 contrôles (`test_fortress.ps1`); `snort-notify.ps1` cite toutes les tentatives de Tor à 8 s et applique le recul de 60 s. · Langues [Langues](Idiomas-fr) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Il est souvent insupposé que le routage DNS à travers le réseau Tor dégrade l'expérience de navigation web. Le document présente les mesures de performance réelles, la consommation de ressources matérielles et les technologies **Gaple et Asynchrone** qui peuvent obtenir des réponses à **0 ms**.
+Il est souvent insupposé que le routage DNS à travers le réseau Tor dégrade l'expérience de navigation web. Le document présente les mesures de performance réelles, la consommation de ressources matérielles et les technologies **Gaple et Asynchrone**qui peuvent obtenir des réponses à**0 ms**.
 
 ---
 
@@ -17,8 +17,8 @@ Les mesures suivantes ont été enregistrées avec une connexion standard en fib
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 Nil (Spiado) | Rapide mais intercepté et censuré. |
 | **DNS Entreprise publique (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | 🟡 Sud (DoH) | Rapide, mais votre IP est enregistré avec Cloudflare. |
-| **Fortaleza: cache fée (premier accès par Tor)** | 160 ms - 290 ms | 🟢 **Maximum** | Un léger retard de ~ 0.2s seulement à la première connexion. |
-| **Fortaleza:** | **0 ms - 2 ms** | 🟢 **Maximum** | **instantanée.** plus vite que le DNS de l'IAPA. |
+| **Fortaleza: cache fée (premier accès par Tor)**| 160 ms - 290 ms | 🟢**Maximum** | Un léger retard de ~ 0.2s seulement à la première connexion. |
+| **Fortaleza:**|**0 ms - 2 ms**| 🟢**Maximum**|**instantanée.** plus vite que le DNS de l'IAPA. |
 
 ---
 
@@ -33,25 +33,25 @@ Sur un serveur DNS conventionnel:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 Navigateur (Brave / Chrome / Firefox)
+    participant RAM as ⚡ Cache RAM (AdGuard Home)
+    participant Tor as 🧅 Réseau Tor (3 sauts)
+    participant Upstream as 🌍 Serveur DoH
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Requête 'wikipedia.org' (TTL expiré)
+    RAM-->>Browser: 🚀 Retourne l'enregistrement en mémoire (0 ms)
+    Note over Browser: La page web commence à charger immédiatement
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Processus en arrière-plan (asynchrone)
+    RAM->>Tor: Requête de rafraîchissement parallèle
+    Tor->>Upstream: Requête DoH chiffrée
+    Upstream-->>Tor: Nouveau TTL et signature DNSSEC
+    Tor-->>RAM: Met à jour l'enregistrement RAM
     end
 ```
 
-**Résultat:** Utilisateur **ne connaît jamais le retard de Tor** dans les domaines que vous visitez normalement. Le feutre de latence quotidien est **0 milliegonds**.
+**Résultat:**Utilisateur**ne connaît jamais le retard de Tor**dans les domaines que vous visitez normalement. Le feutre de latence quotidien est**0 milliegonds**.
 
 ---
 
@@ -69,7 +69,7 @@ L'architecture est conçue pour avoir une opération de fond inperceptible avec 
 | **Circulation des sièges (`decoy_dns.js`)** | ~ 20 Mo - 28 Mo | 0.0% | 0.1% |
 | **chien de garde + analyseur (`watchdog.ps1`)** | ~ 28 Mo - 35 Mo | 0.0% | 0.2% |
 | Snort **2.9.x IDS + Watcher (facultatif)** | ~ 25 Mo - 45 Mo | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINADA** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINADA**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > La consommation totale de mémoire de l'ensemble de la suite de défense équivaut approximativement à la consommation de **un seul onglet de navigateur web**, rendant la Suite parfaitement réalisable même avec un matériel modeste (4 Go ou 8 Go RAM).
@@ -126,4 +126,4 @@ Write-Host "🚀 Latencia Media en Caché RAM: $avgCache ms" -ForegroundColor Gr
 ```
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

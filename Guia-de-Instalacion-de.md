@@ -24,7 +24,7 @@ In diesem Handbuch wird das Verfahren zum Bereitstellen der DNS-Festung an einer
 ## ⚡ Automatisierte Installation
 
 ### Option A - Installation im Schritt (Neue Geräte, empfohlen v2.2.10)
-Doppelklicken Sie auf **`INSTALAR-TODO.cmd`** am Stamm des Repositorys: Erhöht Privilegien, lädt **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.0.4** und **GoodbyeDPI 0.2.2** mit **SHA-256 gesetzt und Authenticode** geprüft (Code 1 abbrechen, wenn sie nicht übereinstimmen), vervollständigen Sie die AdGuard Home durch API, ohne den Browser zu öffnen und Passwörter durch die Befehlszeile zu übergeben (ephemerale Datei mit ACL `SYSTEM` / `Administradores`), Anwendung der Festung und überprüft das Ergebnis. Snort ist optional und sie fragt sich am ende.
+Doppelklicken Sie auf **`INSTALAR-TODO.cmd`** im Stamm des Repositorys: Es erhöht die Privilegien, lädt **AdGuard Home v1.0.2**, **Tor Expert Bundle 16.0.4** und **GoodbyeDPI 0.2.2** mit geprüftem **fixiertem SHA-256 und Authenticode** herunter (bricht mit Code 1 ab, wenn sie nicht übereinstimmen), beendet den AdGuard Home-Assistenten über die API ohne Browser und ohne Passwörter über die Befehlszeile (ephemere Datei mit ACL `SYSTEM`/`Administradores`), wendet die Festung an und prüft das Ergebnis. Snort ist optional und wird am Ende abgefragt.
 
 > **Security news v2.2.10:** `asistente-adguard.ps1` schreibt das eigentliche Passwort (`$panelSecret`) mit gepanzerter ACL in `PANEL-CREDENCIALES.txt` und entfernt die Speichervariable. `snort-notify.ps1` erstellt ein leeres `.curlcfg`, Valids ACL mit echten ASIs und `$LASTEXITCODE` und schreibt erst dann Anmeldeinformationen. Hashes SHA-256 identisches Repo ↔ `C:\Snort` (CRLF) und `VER_SNORT.exe` ohne zurückgezogenes Zeichen `failsafe-dns.ps1` verwendet tatsächliche UDP-Sonde mit 6,5 s Timeout und erneute Versuche `test_fortress.ps1` unterstützt `-Pause` Die SHA-256 Mannigfaltigkeit gewinnt am Ende. Das Handbuch mit `INSTALAR.cmd` bleibt als Option B verfügbar.
 
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## 🧪 Staatliche Kontrolle
 
-* **komplette DNS Festung (28 / 28 Prüfungen):** Doppelklick auf **`COMPROBAR.cmd`** oder ausführen:
+* **komplette DNS Festung (28 / 28 Prüfungen):**Doppelklick auf**`COMPROBAR.cmd`** oder ausführen:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-* **Snort 2.9.x IDS + 1-Klick-Festung:** Doppelklick auf **`COMPROBAR_SNORT.cmd`** (oder `GESTOR_SNORT.cmd` für die 12 Managementoptionen) oder ausführen:
+* **Snort 2.9.x IDS + 1-Klick-Festung:**Doppelklick auf**`COMPROBAR_SNORT.cmd`** (oder `GESTOR_SNORT.cmd` für die 12 Managementoptionen) oder ausführen:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

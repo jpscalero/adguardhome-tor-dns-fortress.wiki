@@ -15,7 +15,7 @@ Podczas konfiguracji IP maszyny, w której forteca znajduje się jako główny s
 
 ### Działania ogólne:
 1. Dostęp do interfejsu internetowego routera (zazwyczaj `http://192.168.1.1` lub bramy sieci lokalnej).
-2. Do **Lokalna sekcja konfiguracji sieci (LAN)** > **DHCP** Serwer.
+2. Do **Lokalna sekcja konfiguracji sieci (LAN)**>**DHCP** Serwer.
 3. Lokalizuje serwery **DNS**:
    * **DNS Primary:** Wpisz lokalny adres IP komputera z fortecą (przykład: `192.168.1.50`).
    * **DNS Secondary:** **DIJALO IN BLANCO** lub umieścić ten sam OD (`192.168.1.50`).
@@ -29,7 +29,7 @@ Podczas konfiguracji IP maszyny, w której forteca znajduje się jako główny s
 
 Wiele urządzeń IoT (takich jak Google Chromecast, Samsung / LG Smart TV lub Roku) ma stałe adresy DNS zakodowane w ich firmware (takich jak `8.8.8.8` lub `8.8.4.4`), ignorując opcje serwera DHCP.
 
-Jeśli używasz zaawansowanego routera (**OpenWt**, **pfSense**, **OPNsense**, **MikroTik** lub firmware **Assuchhrt- Merlin**), możesz wymusić routing za pomocą zasad firewall:
+Jeśli używasz zaawansowanego routera (**OpenWt**,**pfSense**,**OPNsense**,**MikroTik**lub firmware**Assuchhrt- Merlin**), możesz wymusić routing za pomocą zasad firewall:
 
 ### Zasada 1: Port 53 (Przekazywanie portów NAT)
 Uchwyć każdy wniosek DNS, który próbuje dostać się do Internetu i wysłać je z powrotem do AdGuard Home:
@@ -51,19 +51,19 @@ Uniemożliwia to omijanie lokalnych filtrów przy użyciu urządzeń DoT w porci
 
 ## 📱 3. Ustawienia urządzeń mobilnych
 
-### Android (połączenie z lokalną siecią bezprzewodową)
-1. Przejdź do **** Korekty > **Czerwony i Internet** > **Wi- Fi**.
-2. Zachowaj Wi- Fi i wybierz **, aby zmodyfikować** (lub Gear Icon).
-3. Rozwiń opcje zaawansowane **** > **dostosowania IP** > Zmiana *DHCP* a **Static**.
-4. Wpisz:
-   * **DNS 1:** `192.168.1.50` (IP z Twojego AdGuard Home serwer).
+### Android (połączony z lokalną siecią Wi-Fi)
+1. Przejdź do **Ustawienia** > **Sieć i internet** > **Wi-Fi**.
+2. Przytrzymaj swoją sieć Wi-Fi i wybierz **Modyfikuj sieć** (lub ikonę koła zębatego).
+3. Rozwiń **Opcje zaawansowane** > **Ustawienia IP** > Zmień z *DHCP* na **Statyczne**.
+4. Wprowadź:
+   * **DNS 1:** `192.168.1.50` (adres IP serwera AdGuard Home).
    * **DNS 2:** `192.168.1.50`.
 
-### Apple iOS / ipadOS
-1. Przejdź do **** Dostosowania > **Wi- Fi**.
-2. Dotknij przycisku informacji **(i)** za pomocą podłączonej sieci WiFi.
-3. Fold down i wybierz **Konfiguracja** DNS > Przełącz na **Manual**.
-4. Eliminuje istniejący serwer i dodaje tylko:
+### Apple iOS / iPadOS
+1. Przejdź do **Ustawienia** > **Wi-Fi**.
+2. Dotknij przycisku informacji **(i)** obok połączonej sieci Wi-Fi.
+3. Przewiń w dół i wybierz **Konfiguruj DNS** > Zmień na **Ręcznie**.
+4. Usuń istniejące serwery i dodaj wyłącznie:
    * `192.168.1.50`
 
 ---
@@ -74,15 +74,15 @@ Aby cieszyć się twierdzą (AdGuard Home + Tor) podczas korzystania z danych mo
 
 ```mermaid
 flowchart LR
-    Mobile["📱 Móvil en 4G/5G / Red Wi-Fi Pública"] -->|Túnel Cifrado WireGuard/Tailscale| HomeHost["💻 Servidor Fortaleza (192.168.1.50)"]
-    HomeHost --> AGH["🛡️ AdGuard Home (Puerto 53)"]
-    AGH --> Tor["🧅 Circuito Tor SOCKS5"]
-    Tor --> Internet["🌍 DoH Neutral / Unbound"]
+    Mobile["📱 Telefon 4G/5G / publiczna sieć Wi-Fi"] -->|Zaszyfrowany tunel WireGuard/Tailscale| HomeHost["💻 Serwer Forteca (192.168.1.50)"]
+    HomeHost --> AGH["🛡️ AdGuard Home (port 53)"]
+    AGH --> Tor["🧅 Obwód Tor SOCKS5"]
+    Tor --> Internet["🌍 Neutralny DoH / Unbound"]
 ```
 
-1. Instalacja **Skala** lub **WireGuard** na maszynie fortecy.
+1. Instalacja **Skala**lub**WireGuard** na maszynie fortecy.
 2. Konfiguracja AdGuard Home do wysłuchania wirtualnego interfejsu VPN (dodanie dedykowanego IP Tailscale do `bind_hosts` w `AdGuardHome.yaml`).
-3. W aplikacji mobilnej Tailscale wybierz maszynę fortecy **Global Nameserer** i aktywować lokalne **Nadwyżka DNS**.
+3. W aplikacji mobilnej Tailscale wybierz maszynę fortecy **Global Nameserer**i aktywować lokalne**Nadwyżka DNS**.
 4. **Wynik:** Wszystkie Twoje mobilne DNS ruchu poza domem będzie podróżować szyfr do komputera i wyjdzie przez sieć Tor przez AdGuard Home.
 
 ---

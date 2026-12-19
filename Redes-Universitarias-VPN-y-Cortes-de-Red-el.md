@@ -13,11 +13,11 @@
 
 ```mermaid
 flowchart TD
-    Red["🏫 Red Universitaria / VPN"] --> Gate{"¿Portal cautivo o bloqueo Tor/53?"}
-    Gate -->|"Portal cautivo / Sin internet previo"| Fail1["⚠️ Failsafe ve 127.0.0.1:53 TCP vivo<br/>No pasa a EMERGENCIA; Firewall bloquea :53 DHCP"]
-    Gate -->|"Firewall NGFW bloquea Tor o UDP :53"| Fail2["⚠️ Tor 9050 o Unbound 5335 bloqueados<br/>Puente 5336 devuelve SERVFAIL"]
-    Gate -->|"VPN Split-DNS o Kill-Switch activa"| Fail3["⚠️ failsafe/analyzer fuerzan 127.0.0.1 en NIC VPN<br/>Bloqueo :53/NRPT rompe intranet o Kill-Switch"]
-    Gate -->|"Filtro HaGeZi + GoodbyeDPI MTU"| Fail4["⚠️ filter_52 bloquea host VPN o WinDivert<br/>fragmenta paquetes con MTU bajo"]
+    Red["🏫 Πανεπιστημιακό δίκτυο / VPN"] --> Gate{"Captive portal ή αποκλεισμός Tor/53;"}
+    Gate -->|"Captive portal / χωρίς προηγούμενο internet"| Fail1["⚠️ Το failsafe βλέπει ενεργό 127.0.0.1:53 TCP<br/>Δεν περνά σε EMERGENCY· το firewall αποκλείει :53 DHCP"]
+    Gate -->|"Το firewall NGFW αποκλείει Tor ή UDP :53"| Fail2["⚠️ Tor 9050 ή Unbound 5335 αποκλεισμένο<br/>Η γέφυρα 5336 επιστρέφει SERVFAIL"]
+    Gate -->|"VPN split-DNS ή ενεργό kill-switch"| Fail3["⚠️ failsafe/analyzer επιβάλλουν 127.0.0.1 στην κάρτα VPN<br/>Ο αποκλεισμός :53/NRPT σπάει το intranet ή το kill-switch"]
+    Gate -->|"Φίλτρο HaGeZi + MTU GoodbyeDPI"| Fail4["⚠️ filter_52 αποκλείει διακομιστή VPN ή WinDivert κατακερματίζει πακέτα με χαμηλό MTU"]
 ```
 
 ---
@@ -45,7 +45,7 @@ flowchart TD
 
 ## 3. Υπόθεση Β: Δικαστήριο χρησιμοποιώντας VPN + το DNS του Φρουρίου στο Πανεπιστήμιο ή την Εταιρεία
 
-Όταν ενεργοποιεί a **VPN** (Πανεπιστήμιο *Cisco οποιοδήποτε πλαίσιο*, *Παγκόσμια προστασία*, *Φόρτι Πελάτης*, *OpenVPN*, *Καλώδιο Guard* και ή εμπορική όπως *Μαλβάδα*, *ΠρόνονVPN*, *Κλίμακα ουράς*) ανωτέρω **Το φρούριο** Αλληλεπίδραση **7 ταυτόχρονες περιπτώσεις** Αυτό έκοψε τόσο το ενδοδίκτυο όσο και το διαδίκτυο:
+Όταν ενεργοποιεί a **VPN** (Πανεπιστήμιο *Cisco οποιοδήποτε πλαίσιο*, *Παγκόσμια προστασία*, *Φόρτι Πελάτης*, *OpenVPN*, *Καλώδιο Guard* και ή εμπορική όπως *Μαλβάδα*, *ΠρόνονVPN*, *Κλίμακα ουράς*) ανωτέρω **Το φρούριο**Αλληλεπίδραση**7 ταυτόχρονες περιπτώσεις** Αυτό έκοψε τόσο το ενδοδίκτυο όσο και το διαδίκτυο:
 
 1. **VPN εικονική πειρατεία προσαρμογέα από `failsafe-dns.ps1` και `fortress-analyzer.ps1`**:
    - Και οι δύο `Get-TargetAdapters` (`failsafe-dns.ps1`) ως `Get-FortressAdapters` (`fortress-analyzer.ps1`) επιλέξτε **όλους τους προσαρμογείς** (`Get-NetAdapter -IncludeHidden`) με ένα IP που δεν περιέχει `*Loopback*`, σύλληψη VPN εικονικές κάρτες (`Wintun`, `TAP-Windows`, `WireGuard`, `AnyConnect`, `FortiSSL`, `Tailscale`).
@@ -60,7 +60,7 @@ flowchart TD
 5. **Tor- over-VPN και `5s` vs. Επαναφορά κυκλώματος `12s`**:
    - Σύνδεση των αλλαγών VPN Προεπιλεγμένη πόρτα σύνδεσης των Windows Τα κυκλώματα `tor.exe` (`9050`) είναι ορφανά και πρέπει να ξαναχτιστούν σε 3 άλματα *εντός* από τη σήραγγα (10-30 s). Με υψηλή λανθάνουσα ισχύ, `upstream_timeout: 5s` στο AdGuard κόβει τα αιτήματα πριν `12s` από `doh-tor-bridge.js` γέφυρα.
 6. **Διπλός κατακερματισμός από `GoodbyeDPI` + MTU μειώνεται από VPN**:
-   - WireGuard (`MTU ~1420`) και OpenVPN / IPsec (`MTU 1280–1380`) συγκρούονται με τα κατακερματισμένα / τροποποιημένα πακέτα της `WinDivert`, εμποδίζοντας τη χειραψία ** TLS.
+   - Τα WireGuard (`MTU ~1420`) και OpenVPN/IPsec (`MTU 1280–1380`) συγκρούονται με τα κατακερματισμένα/τροποποιημένα πακέτα του `WinDivert`, μπλοκάροντας τη *χειραψία* TLS.
 7. **`VirtualAddrNetworkIPv4 10.192.0.0/10` σύγκρουση με Tor**:
    - Στο `config/torrc.template`, το `.onion` χαρτογραφείται στο `10.192.0.0/10`. Εάν το πανεπιστημιακό δίκτυο ή η πισίνα VPN εκχωρήσουν διευθύνσεις σε `10.192.0.0` - `10.255.255.255`, τοπικές και Tor διαδρομές αλληλεπικαλύπτονται.
 
@@ -148,7 +148,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 
 | Αιτία | Συμπτώματα | Τεχνική αιτία / διάλυμα |
 |---|---|---|
-| **αιχμάλωτη πύλη (ξενοδοχείο / αεροδρόμιο / τρένο)** | "Συνδέεται χωρίς Διαδίκτυο" δεν ανοίγει διαδικτυακή πύλη. | `failsafe-dns.ps1` βλέπει `:53` TCP ζωντανός και μπλοκ DHCP του `:53` UDP. Χρησιμοποιεί προσωρινά το **Option B** και επανενεργοποιεί με ταυτοποίηση. |
+| **αιχμάλωτη πύλη (ξενοδοχείο / αεροδρόμιο / τρένο)**| "Συνδέεται χωρίς Διαδίκτυο" δεν ανοίγει διαδικτυακή πύλη. | `failsafe-dns.ps1` βλέπει `:53` TCP ζωντανός και μπλοκ DHCP του `:53` UDP. Χρησιμοποιεί προσωρινά το**Option B** και επανενεργοποιεί με ταυτοποίηση. |
 | **Γρήγορη ρολόι συστήματος (NTP / CMOS / διπλή-boot)** | Σχεδόν κάθε τομέας δίνει `SERVFAIL` και Tor χάνει μπότες παγίδα. | Το Tor απορρίπτει τη συναίνεση μετά την ώρα και DNSSEC (`enable_dnssec: true`) ακυρώνει `RRSIG`. Synonyza ώρα (`w32tm /resync /force`) και επαναφορά `tor` + `AdGuardHome`. |
 | **Προφίλ `privacy` μπλοκαρισμένο στο UDP `:53` εξερχόμενη** | Κόβει τα πάντα μετά το πέρασμα στο `-Profile privacy` Είναι πίσω στο `tor`. | Unbound `5335` θα πρέπει να είναι σαφής για `53/UDP` Πολλά δίκτυα τον μπλοκάρουν. Πήγαινε πίσω στο `apply-dns-profile.ps1 -Profile tor -Restart`. |
 | **Δίκτυο IPv6- μόνο ή RDNSS `fec0:...` vs. `aaaa_disabled: true`** | Σύνδεση μόνο IPv6 ή DNS IPv6 από τον χειριστή χωρίς έξοδο IPv4. | Ελέγξτε `Get-DnsClientServerAddress`, `ClientUseIPv6` σε `torrc` και `aaaa_disabled` σε `AdGuardHome.yaml`, ή χρησιμοποιήστε την επιλογή B. |
@@ -156,7 +156,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 | **Γέφυρα DoH / Tor `5336` σταμάτησε ή κορεσμένα** | `:53` ακούστε αλλά οι νέοι τομείς δίνουν `SERVFAIL`. | Δοκιμή `Test-NetConnection 127.0.0.1 -Port 5336` και `doh-bridge.log` τρέχει `fortress-analyzer.ps1 -Once` ή επαναφορά `AdGuardHome_Fortress_DoHBridge`. |
 | **2 λεπτά παράθυρο μετά από χειροκίνητη πτώση του `AdGuardHome`** | Απότομο κόψιμο καθώς το AdGuard σταματά χειροκίνητα. | Ενεργοί κανόνες `AdGuard_Block_Outbound_DNS_*` μέχρι `failsafe-dns.ps1` τρέχει. Εκκίνηση `AdGuardHome` ή εκτέλεση `failsafe-dns.ps1 -Trace`. |
 | **Ασυμβατότητα `GoodbyeDPI` με EDR / Anticheat / DPI** | Το DNS επιλύει (`127.0.0.1`) αλλά το HTTPS δίνει `ERR_CONNECTION_RESET`. | Απλά σταματήστε `Stop-Service GoodbyeDPI -Force` σήραγγα DNS για Tor παραμένει προστατευμένη. |
-| **Ψευδής επιλεκτικός αποκλεισμός (`ERR_ADDRESS_INVALID` / `HaGeZi` / IA)** | Αποτυχία συγκεκριμένων ιστοσελίδων ή CDNs που μοιάζουν με πτώση δικτύου. | Ελέγξτε ** Εγγραφή Διαβούλευσης σε `http://127.0.0.1:3000` (`blocked_services` ή `ai_dns_guard.js` καραντίνα), ξεκλειδώστε και εκτελέστε `Clear-DnsClientCache`. |
+| **Ψευδής επιλεκτικός αποκλεισμός (`ERR_ADDRESS_INVALID` / `HaGeZi` / AI)** | Συγκεκριμένοι ιστότοποι ή CDN αποτυγχάνουν και μοιάζουν με διακοπή δικτύου. | Ελέγξτε το *Αρχείο καταγραφής ερωτημάτων* στο `http://127.0.0.1:3000` (`blocked_services` ή καραντίνα `ai_dns_guard.js`), άρετε τον αποκλεισμό και εκτελέστε `Clear-DnsClientCache`. |
 | **Φρουρά εισόδου Tor πτώση ή στραγγαλισμός του** | `tor` `Running` στο `9050` αλλά `check.torproject.org` αποτυγχάνει. | Ενεργοποιεί γέφυρες με `scripts\tor-bridges.ps1 -Apply snowflake -Restart`. |
 
 Επίσης ελέγξτε τις πλήρεις λεπτομέρειες στο [docs/TROUBLESHOOTING.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.md).

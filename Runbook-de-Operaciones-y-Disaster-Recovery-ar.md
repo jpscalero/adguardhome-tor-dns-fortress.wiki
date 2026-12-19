@@ -111,11 +111,11 @@ Clear-DnsClientCache
 ---
 
 ### السيناريو جيم: تور SOCKS5 مغلقة أو رقابة أو إثارتها
-**الرمز:** AdGuard Home نشطة ولكن المشاورات لا تحل ()`SERVFAIL` أو (تور) لا ينتهي
+**العَرَض:** AdGuard Home نشط لكن الاستعلامات لا تُحلّ (`SERVFAIL` مستمر) أو أن Tor لا يتمكن من الخروج.
 **Recovery:**
 The Watchdog ()`watchdog.ps1`و `fortress-analyzer.ps1` إعادة بدء الخدمات والانتقال إلى الخريف المشكل إذا لزم الأمر، من أجل التدخل اليدوي:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# تشخيص خروج Tor وتفعيل جسور obfs4/snowflake بمساعدة عند حجب المزود لـ Tor
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -130,13 +130,13 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 **الرمز:** `ERR_ADDRESS_INVALID` يظهر في حين أن مواقع أخرى تحمل عادة `SnortIDS` تم تفعيل الخدمة
 **التشخيص والحل:**
 **(سنوت) يعمل بشكل سلبي في نظام تحديد الهوية ولا يحجب حركة المرور على الشبكة** هذا الخطأ يحدث عندما AdGuard Home الردود `0.0.0.0` لأن الخدمة مغلقة `filtering.blocked_services.ids` أو عادة `C:\AdGuardHome\AdGuardHome.yaml` القاعدة:
-1. تحقق `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`أو `http://127.0.0.1` على شبكة الإنترنت **الأفلام** > **خدمات مغلقة**.
+1. تحقق `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`أو `http://127.0.0.1` على شبكة الإنترنت **الأفلام**>**خدمات مغلقة**.
 2. بيع الخدمة أو إضافة استثناء **القواعد العرفية** وهرب `Clear-DnsClientCache`.
 
 ---
 
 ### السيناريو هاء: مقاصة على شبكة الإنترنت في الجامعة أو في بوابة كاسينغ أو باستخدام شبكة البرامج المواضيعية + DNS
-إذا خسر الحاسوب المحمول شبكته في الجامعة *eduroam* - بوابة أسرية، جدران نارية تحجب تور، أو في الوقت الذي تنشط فيه شبكة البرامج المواضيعية (VPN) *Cisco AnyConnect*, *الحماية العالمية*, *WireGuard*, *PrononVPN*, *مولفاد*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` القوة `127.0.0.1` في واجهة شبكة البرامج المواضيعية ومبنى قواعد برنامج الأغذية العالمي `:53` / NRPT أو `HaGeZi filter_52` حجب خادم الشبكة، تحقق من كتاب اللعب الكامل للتعايش وتوقف الوقت الواضح **[Rees-Universitary-VPN-and-Course-from-Red](Redes-Universitarias-VPN-y-Cortes-de-Red-ar)**.
+إذا خسر الحاسوب المحمول شبكته في الجامعة *eduroam* - بوابة أسرية، جدران نارية تحجب تور، أو في الوقت الذي تنشط فيه شبكة البرامج المواضيعية (VPN) *Cisco AnyConnect*, *الحماية العالمية*, *WireGuard*, *ProtonVPN*, *مولفاد*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` القوة `127.0.0.1` في واجهة شبكة البرامج المواضيعية ومبنى قواعد برنامج الأغذية العالمي `:53` / NRPT أو `HaGeZi filter_52` حجب خادم الشبكة، تحقق من كتاب اللعب الكامل للتعايش وتوقف الوقت الواضح **[Rees-Universitary-VPN-and-Course-from-Red](Redes-Universitarias-VPN-y-Cortes-de-Red-ar)**.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. عدم التحقق من الثقة
 
-للتحقق من الجناح الداخلي الخارجي الذي يكتشفه كل حي هويته `alert.ids`:: إجراء اختبارات تجريبية ومدمرة في 8 اختبارات تجريبية ومدمرة **[Verificaciones -Jero-Consuanza -and -](Verificacion-Cero-Confianza-y-Auditorias-ar)** مراجعة الحسابات.
+للتحقق من خارج المجموعات الداخلية من أن كل شيء يحجب ويخفي الهوية ويكتشف في `alert.ids` ويستعيد نفسه بعد الأعطال الحقيقية، راجع الاختبارات التجريبية والتدميرية الثمانية في **[التحقق من انعدام الثقة والتدقيق](Verificacion-Cero-Confianza-y-Auditorias-ar)**.
 
 ---
 *Updated documentation at v2.2.10 check [Languages](Idiomas-ar) for the 12 gates and translated repository documents.*

@@ -5,7 +5,7 @@
 > **更新 v2.2.10(2026-12-18):** 对安装器进行加密监测(SHA-256和 Authenticode `AdGuardHome.exe`),SHA-256 完整性倍数,49个文件在 `C:\AdGuardHome` 和 DPAPI 生成 ntfy 主题。 [语文](Idiomas-zh) [更改日志](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-在要塞的建筑中,运输通道的加密(DoH 关于 Tor) 解析 **保密性** 和 **匿名** 不过 **真实性** 资料来源。 
+在要塞的建筑中,运输通道的加密(DoH 关于 Tor) 解析 **保密性**和**匿名**不过**真实性** 资料来源。 
 
 为确保无人能够掺和DNS响应,该系统执行**DNSSEC(域名系统安全扩展)**和一个**Bugus NXDOMAIN**检测模块.
 
@@ -17,14 +17,14 @@ DNSSEC基于不对称密钥加密法(ECDSA / RSA-SHA256)向DNS登记册添加数
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 根区 (.) / 根 KSK (ICANN)"] -->|DS 签名| TLD["🔑 TLD 区 (.org / .com) / 区 ZSK / KSK"]
+    TLD -->|DS 签名| Domain["🔑 域名区 (github.com) / 域名公钥"]
+    Domain -->|RRSIG 签名| Record["📄 A / AAAA / HTTPS 记录（已验证数据）"]
+
+    subgraph ValidacionLocal ["🛡️ AdGuard Home 中的加密验证"]
+        Record -.->|RRSIG 检查| Validator["本地加密计算 (enable_dnssec: true)"]
+        Validator -->|有效签名| Trust["✅ 真实且未被修改"]
+        Validator -->|签名无效 / 被篡改| Drop["🚨 SERVFAIL（攻击已拦截）"]
     end
 ```
 
@@ -86,7 +86,7 @@ dns:
 | **DNS Plano (UDP 53)** | ❌ 没有 | ❌ 没有 | ❌ 号(IP暴露于IPS和服务器) | ❌ 纽拉 |
 | **DNS超TLS(DoT 853)** | ✅ 拖线 | ⚠️ 只有这样 DNSSEC | ❌ 号(IP暴露于服务器) | ⚠️ Poor(第853号港口易于封锁) |
 | **DNS-Over-HTTPS (中文(简体)).DoH 443)**| ✅ 拖线 | ⚠️ 只有这样 DNSSEC | ❌ 号(IP暴露于服务器) | 🟡媒体(与443网络流量混合) |
-| **福塔莱萨(福塔莱萨)DoH +托尔+ DNSSEC + GDPI(+ GDPI)** | ✅ TLS + 托尔 | ✅ **撕裂图 DNSSEC** | ✅ **100%匿名(或离开节点IP)** | ✅ **最大值(E)WinDivert 分散式 TCP)** |
+| **福塔莱萨(福塔莱萨)DoH +托尔+ DNSSEC + GDPI(+ GDPI)**| ✅ TLS + 托尔 | ✅**撕裂图 DNSSEC**| ✅**100%匿名(或离开节点IP)**| ✅**最大值(E)WinDivert 分散式 TCP)** |
 
 ---
 *v2.2.10 更新的文件检查 [语文](Idiomas-zh) 用于12个门和翻译寄存器文件。*

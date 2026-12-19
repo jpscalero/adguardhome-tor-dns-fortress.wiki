@@ -24,7 +24,7 @@ That guide describes the procedure for deploying DNS fortress at a Windows 11 or
 ## ⚡ Automated Installation
 
 ### Option A - Installation at a step (New equipment, recommended v2.2.10)
-Double-click **`INSTALAR-TODO.cmd`** at the root of the repository: elevates privileges, downloads **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.0.4** and **GoodbyeDPI 0.2.2** with **SHA-256 set and Authenticode** checked (code 1 abort if they don't match), complete the AdGuard Home by API without opening the browser and passing passwords through the command line (ephemeral file with ACL `SYSTEM` / `Administradores`), applying the fortress and checks the result. Snort's optional and she's wondering at the end.
+Double-click **`INSTALAR-TODO.cmd`** in the repository root: it elevates privileges, downloads **AdGuard Home v1.0.2**, **Tor Expert Bundle 16.0.4** and **GoodbyeDPI 0.2.2** with verified **pinned SHA-256 and Authenticode** (aborts with code 1 if they do not match), completes the AdGuard Home wizard via API without opening the browser and without passing passwords on the command line (ephemeral file with ACL `SYSTEM`/`Administradores`), applies the fortress and checks the result. Snort is optional and is offered at the end.
 
 > **Security news v2.2.10:** `asistente-adguard.ps1` writes the actual password (`$panelSecret`) in `PANEL-CREDENCIALES.txt` with armoured ACL and removes the memory variable. `snort-notify.ps1` creates an empty `.curlcfg`, Valids ACL with real ASIs and `$LASTEXITCODE` and only then writes credentials. Hashes SHA-256 identical repo ↔ `C:\Snort` (CRLF) and `VER_SNORT.exe` without withdrawn sign `failsafe-dns.ps1` uses actual UDP probe with 6.5 s of timeout and reattempts `test_fortress.ps1` supports `-Pause` The SHA-256 manifold regains at the end. The manual with `INSTALAR.cmd` remains available as Option B.
 
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## 🧪 State check
 
-* **complete DNS fortress (28 / 28 checks):** Double-click **`COMPROBAR.cmd`** or run:
+* **complete DNS fortress (28 / 28 checks):**Double-click**`COMPROBAR.cmd`** or run:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-*  **Snort 2.9.x IDS + 1-click fortress:** Double clicking **`COMPROBAR_SNORT.cmd`** (or `GESTOR_SNORT.cmd` for the 12 management options) or run:
+*  **Snort 2.9.x IDS + 1-click fortress:**Double clicking**`COMPROBAR_SNORT.cmd`** (or `GESTOR_SNORT.cmd` for the 12 management options) or run:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

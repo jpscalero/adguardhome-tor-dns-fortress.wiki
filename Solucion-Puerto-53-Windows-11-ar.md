@@ -11,7 +11,7 @@
 
 ## 🔍 Problem description
 
-على النافذة 11 `SharedAccess` (المشاركة في شبكة الإنترنت) **دائرة الشبكات المضيفة`hns`)** أو من قبل **ممسحة من هايبر في** (`vEthernet (Default Switch)`).
+على النافذة 11 `SharedAccess` (المشاركة في شبكة الإنترنت) **دائرة الشبكات المضيفة`hns`)**أو من قبل**ممسحة من هايبر في** (`vEthernet (Default Switch)`).
 
 The `C:\Windows\System32\ipnathlp.dll` المكتبة تبدأ خادم "دي إن" محترف `0.0.0.0:53 UDP` مع `SO_EXCLUSIVEADDRUSE` التوجيه
 

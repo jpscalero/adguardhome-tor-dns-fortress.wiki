@@ -11,7 +11,7 @@ Den artikeln dokumenterar det låga tekniska förfarandet för att lösa kollisi
 
 ## 🔍 Problem beskrivning
 
-På Windows 11 initieras `SharedAccess` (Internet Sharing) systemtjänsten konsekvent av **Host Network Service (`hns`)** eller av **Default Switch från Hyper-V** (`vEthernet (Default Switch)`).
+På Windows 11 initieras `SharedAccess` (Internet Sharing) systemtjänsten konsekvent av **Host Network Service (`hns`)**eller av**Default Switch från Hyper-V** (`vEthernet (Default Switch)`).
 
 `C:\Windows\System32\ipnathlp.dll`-biblioteket startar en proxy DNS-server på `0.0.0.0:53 UDP` med `SO_EXCLUSIVEADDRUSE`-direktivet.
 

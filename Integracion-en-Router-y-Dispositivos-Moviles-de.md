@@ -15,7 +15,7 @@ Beim Einrichten der IP des Computers, auf dem sich die Festung als primärer DNS
 
 ### Allgemeine Schritte:
 1. Zugriff auf die Weboberfläche Ihres Routers (normalerweise `http://192.168.1.1` oder das Gateway des lokalen Netzwerks).
-2. Zum **Local Network Setup Section (LAN)** > **DHCP** Server.
+2. Zum **Local Network Setup Section (LAN)**>**DHCP** Server.
 3. Sucht **DNS-Server**:
    * **DNS Primär:** Geben Sie die lokale IP-Adresse Ihres Computers mit der Festung ein (Beispiel: `192.168.1.50`.
    * **DNS Sekundär:** **DIJALO IN BLANCO** oder setzen Sie die gleiche IP (`192.168.1.50`).
@@ -29,7 +29,7 @@ Beim Einrichten der IP des Computers, auf dem sich die Festung als primärer DNS
 
 Viele IoT-Geräte (wie Google Chromecast, Samsung / LG Smart TV oder Roku) haben feste DNS-Adressen, die in ihrer Firmware codiert sind (wie `8.8.8.8` oder `8.8.4.4`), und ignorieren DHCP-Serveroptionen.
 
-Wenn Sie einen erweiterten Router (**OpenWt**, **pfSense**, **OPNsense**, **MikroTik** oder Firmware **Assuchrt-Merlin**) verwenden, können Sie das Routing mittels Firewall-Regeln erzwingen:
+Wenn Sie einen erweiterten Router (**OpenWt**,**pfSense**,**OPNsense**,**MikroTik**oder Firmware**Assuchrt-Merlin**) verwenden, können Sie das Routing mittels Firewall-Regeln erzwingen:
 
 ### Regel 1: Port 53 (NAT Port Forwarding)
 Erfassen Sie jede DNS-Anfrage, die versucht, ins Internet zu gelangen, und senden Sie sie an AdGuard Home zurück:
@@ -51,19 +51,19 @@ Es verhindert, dass Geräte, die DoT am Port 853 verwenden, lokale Filter übers
 
 ## 📱 3. Einrichtung mobiler Geräte
 
-### Android (verbunden mit Local Wireless Network)
-1. Gehen Sie zu **** Anpassungen > **Red und Internet** > **Wi-Fi**.
-2. Behalten Sie Ihr WLAN und wählen Sie **, um** (oder Gear Icon) zu ändern.
-3. Entfalten **Erweiterte Optionen** > **IP-Anpassungen** > Ändern *DHCP* a **Static**.
-4. Geben Sie an:
-   * **DNS 1:** `192.168.1.50` (IP von Ihrem AdGuard Home-Server).
+### Android (mit dem lokalen WLAN verbunden)
+1. Gehen Sie zu **Einstellungen** > **Netzwerk & Internet** > **Wi-Fi**.
+2. Halten Sie Ihr WLAN-Netz gedrückt und wählen Sie **Netzwerk ändern** (oder das Zahnradsymbol).
+3. Klappen Sie **Erweiterte Optionen** > **IP-Einstellungen** auf > Wechseln Sie von *DHCP* zu **Statisch**.
+4. Geben Sie ein:
+   * **DNS 1:** `192.168.1.50` (IP-Adresse Ihres AdGuard Home-Servers).
    * **DNS 2:** `192.168.1.50`.
 
-### Apple iOS / iPad
-1. Gehen Sie zu **** Anpassungen > **Wi-Fi**.
-2. Berühren Sie den Informationsbutton **(i)** mit Ihrem angeschlossenen WLAN-Netzwerk.
-3. Falten Sie nach unten und wählen Sie **Configure** DNS > Wechseln Sie zu **Manual**.
-4. Beseitigt jeden vorhandenen Server und fügt nur hinzu:
+### Apple iOS / iPadOS
+1. Gehen Sie zu **Einstellungen** > **Wi-Fi**.
+2. Tippen Sie neben Ihrem verbundenen WLAN-Netz auf die Schaltfläche **(i)**.
+3. Scrollen Sie nach unten und wählen Sie **DNS konfigurieren** > Wechseln Sie zu **Manuell**.
+4. Entfernen Sie vorhandene Server und fügen Sie nur hinzu:
    * `192.168.1.50`
 
 ---
@@ -74,15 +74,15 @@ Um die Festung (AdGuard Home + Tor) zu genießen, während Sie mobile Daten oder
 
 ```mermaid
 flowchart LR
-    Mobile["📱 Móvil en 4G/5G / Red Wi-Fi Pública"] -->|Túnel Cifrado WireGuard/Tailscale| HomeHost["💻 Servidor Fortaleza (192.168.1.50)"]
-    HomeHost --> AGH["🛡️ AdGuard Home (Puerto 53)"]
-    AGH --> Tor["🧅 Circuito Tor SOCKS5"]
-    Tor --> Internet["🌍 DoH Neutral / Unbound"]
+    Mobile["📱 Mobilfunk 4G/5G / öffentliches Wi-Fi-Netz"] -->|Verschlüsselter WireGuard/Tailscale-Tunnel| HomeHost["💻 Fortress-Server (192.168.1.50)"]
+    HomeHost --> AGH["🛡️ AdGuard Home (Port 53)"]
+    AGH --> Tor["🧅 Tor-SOCKS5-Schaltkreis"]
+    Tor --> Internet["🌍 Neutrales DoH / Unbound"]
 ```
 
-1. Installieren Sie **Tailscale** oder **WireGuard** auf Ihrer Festungsmaschine.
+1. Installieren Sie **Tailscale**oder**WireGuard** auf Ihrer Festungsmaschine.
 2. Konfigurieren Sie AdGuard Home, um die virtuelle Schnittstelle des VPN zu hören (das Hinzufügen der dedizierten IP von Tailscale zu `bind_hosts` bei `AdGuardHome.yaml`).
-3. Wählen Sie in der mobilen App von Tailscale die Festungsmaschine als Ihren **Global Nameserer** aus und aktivieren Sie das lokale **Override DNS**.
+3. Wählen Sie in der mobilen App von Tailscale die Festungsmaschine als Ihren **Global Nameserer**aus und aktivieren Sie das lokale**Override DNS**.
 4. **Ergebnis:** All Ihr mobiler DNS-Datenverkehr außerhalb Ihres Hauses führt zu Ihrem PC und wird über AdGuard Home über das Tor-Netzwerk verlassen.
 
 ---

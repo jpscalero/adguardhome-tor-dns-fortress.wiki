@@ -115,7 +115,7 @@ Clear-DnsClientCache
 **Recovery:**
 The Watchdog (`watchdog.ps1`) and `fortress-analyzer.ps1` re-start services and shift to the configured fallback if necessary. For manual intervention:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# Diagnose Tor exit and guided activation of obfs4/snowflake bridges if the ISP blocks Tor
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -130,13 +130,13 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 **Symptoms:** `ERR_ADDRESS_INVALID` appears while other sites normally load and the `SnortIDS` service is activated.
 **Diagnosis and solution:**
 **Snort operates in passive IDS mode and never blocks web traffic.** That error happens when AdGuard Home responds `0.0.0.0` because the service is blocked in `filtering.blocked_services.ids` or a custom `C:\AdGuardHome\AdGuardHome.yaml` rule:
-1. Check `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) or `http://127.0.0.1` web panel > **Filters** > **Closed Services**.
+1. Check `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) or `http://127.0.0.1` web panel > **Filters**>**Closed Services**.
 2. Fold the service or add exception to **custom rules** and run `Clear-DnsClientCache`.
 
 ---
 
 ### Scenario E: Internet cut at University, Causing Portal or using VPN + DNS
-If the laptop lose its network at a university (*eduroam*, captive portal, firewall blocking Tor) or while activates a VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *PrononVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` force `127.0.0.1` at VPN interface and WFP rules block `:53` / NRPT or `HaGeZi filter_52` block the VPN server, check out the complete playbook of co-existence and clear time pause at **[Rees-Universitary-VPN-and -Course-from -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-en)**.
+If the laptop lose its network at a university (*eduroam*, captive portal, firewall blocking Tor) or while activates a VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *ProtonVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` force `127.0.0.1` at VPN interface and WFP rules block `:53` / NRPT or `HaGeZi filter_52` block the VPN server, check out the complete playbook of co-existence and clear time pause at **[Rees-Universitary-VPN-and -Course-from -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-en)**.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. zero confidence check (check that nothing's false)
 
-To validate from outside internal suites that every block, anonymiza, detects at `alert.ids` and autorectimatates with actual malfunctions, check with the 8 empirical and destructive tests at **[Verificaciones -Jero-Consuanza -and -](Verificacion-Cero-Confianza-y-Auditorias-en)** Audits.
+To validate from outside the internal test suites that everything blocks, anonymizes, detects in `alert.ids` and self-heals after real failures, see the 8 empirical and destructive tests in **[Zero-Trust Verification and Audits](Verificacion-Cero-Confianza-y-Auditorias-en)**.
 
 ---
 *Updated documentation at v2.2.10 Check [Languages](Idiomas-en) for the 12 gates and translated repository documents.*

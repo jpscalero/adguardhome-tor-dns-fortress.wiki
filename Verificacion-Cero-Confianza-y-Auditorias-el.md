@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-Στη συνέχεια, ελέγξτε κάθε κάπα **από έξω** μετά από αυτές τις δοκιμές **8 πραγματικές**:
+Στη συνέχεια, ελέγξτε κάθε κάπα **από έξω**μετά από αυτές τις δοκιμές**8 πραγματικές**:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. Ελέγξτε ότι ο περιηγητής δεν πηδάει με το δικό του DoH
 
-* Ανοίξτε **`chrome://policy`**, **`edge://policy`** ή **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* Ανοίξτε **`chrome://policy`**,**`edge://policy`**ή**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * Στο Firefox (`about:config`): `network.trr.mode` στο `0` ή `5`.
 
 ---

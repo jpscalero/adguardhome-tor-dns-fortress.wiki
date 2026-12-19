@@ -35,7 +35,7 @@ $ / sigma = qrt [ frac {1} {N} {N}/ sum {i = 1} {N} {N} {N}
 
 ### C Contextual Arbitration with Gemini AI
 عندما يُدرج نطاق ما على أنه يشتبه فيه منارة متنقلة أو دورية:
-1. **Unblocked**: المجال ومقاييسه ترسل إلى **Gemini AI** API (routed through Tor) SOCKS5 عندما `AI_USE_TOR=1` مع DPAPI' `config/.env` مفتاح التشفير المسمى (آداب) باستخدام محلل للطب الشرعي
+1. **Unblocked**: المجال ومقاييسه ترسل إلى**Gemini AI** API (routed through Tor) SOCKS5 عندما `AI_USE_TOR=1` مع DPAPI' `config/.env` مفتاح التشفير المسمى (آداب) باستخدام محلل للطب الشرعي
 2. **Cloud Infrastructure Consciousness**: ويميز هذا النموذج بين الحفر السحابية المشروعة (كلود ران، وأزور، ورابطة الدول المستقلة، وشبكة المعلومات الوطنية) ومجالات البرمجيات غير السليمة.
 3. **الحصار الجراحي**: فقط إذا كان النموذج يؤكد الحكم `MALICIOUS`قاعدة الغلق الساخن`||dominio^`سيحقن AdGuard Home (ب) استخدام جهاز تسجيل الدخول.
 4. **شاحنة حمراء`.onion`)** الاستبعاد: The Tor v3 domains (56 character random holes) are omitted by design to avoid false positive while browsing the Dark Web.
@@ -50,7 +50,7 @@ $ / sigma = qrt [ frac {1} {N} {N}/ sum {i = 1} {N} {N} {N}
 
 ### كيف يعمل (ديكوي)
 1. **كتالوج بينغين دومين:** تحتوي على أكثر من 50 وجهة محترمة وأفضل ملامحها (الجامعات الدولية، ومشاريع البرمجيات الحرة، ووكالات فضائية مثل وكالة ناسا/وكالة الفضاء الأوروبية، والمتاحف، والاتحادات المعيارية مثل فرقة العمل الدولية المعنية بالتنفيذ في مجال مكافحة الإرهاب وشركة W3C).
-2. **(جيتر ديناميك)** ولا تبث التحقيقات على فترات منتظمة. كل برنامج طلب يتضمن تأخيراً عشوائياً مستمراً **20 و 55 ثانية**.
+2. **(جيتر ديناميك)**ولا تبث التحقيقات على فترات منتظمة. كل برنامج طلب يتضمن تأخيراً عشوائياً مستمراً**20 و 55 ثانية**.
 3. **كسب الوجود:** The synthetic noise interminates with actual requests and keep them from browsing and preventing them from inferring as soon as they face the computer.
 
 ---

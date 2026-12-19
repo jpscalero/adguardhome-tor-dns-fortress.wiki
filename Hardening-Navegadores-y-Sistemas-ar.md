@@ -56,14 +56,14 @@ Clear-DnsClientCache
 المصفوفون الموجودون على أساس الكروم لديهم كومة شبكة متطورة من المفارقات`BuiltInDnsClient`للتنسيق مع الحصن المحلي
 
 ### A. تأمين المُنشأة البديلة لـ دي إن إس في بروزر
-* الذهاب إلى: **** (`brave://settings/security` or `chrome://settings/security`).
+* الذهاب إلى:  (`brave://settings/security` or `chrome://settings/security`).
 * في القسم **Use DNS secure**:
-  * **الخيار الموصى به:** مختارة **"مع مقدم الخدمات الحالي"**.
+  * **الخيار الموصى به:**مختارة**"مع مقدم الخدمات الحالي"**.
 *لماذا؟* أن يفوض هذا القرار إلى نظام التشغيل (`127.0.0.1:53`)، باستخدام AdGuard Homeذاكرة (رام) المتفائلة، ونفق (تور) و(آي سنتينيل)
   * **EVITAR:** الغش اليدوي `https://127.0.0.1/dns-query` In the browser unless a local SSL certificate with an extension SAN specific to the `127.0.0.1` IP has been issued and imported. Fold DoH إلى آي بي رقمي بدون إس يُثبتُ سببَ `DNS_PROBE_POSSIBLE` حصار
 
 ### B. Encrypt Clientello (ECH)
-ECH figure the domain name (SNI) during the *مصافحة يدوية* "أولاً "تي إل إس 1.3 منع الوسطاء من معرفة الخادم الذي تتصل به
+يشفّر ECH اسم النطاق (SNI) أثناء *مصافحة* TLS 1.3 الأولية، مما يمنع الوسطاء في الشبكة الفيزيائية من معرفة الخادم الذي تتصل به.
 * لتفقد إذا كان مركبك مصاباً بـ "إي سي" `https://crypto.cloudflare.com/cdn-cgi/trace` ويحصل على `sni=encrypted` الخط
 * في الحصن AdGuard Home تصميمات النظم الوطنية لسواتل الملاحة وتقديمها **النوع 65 (HTTPS / SVCB)** (ب) مطلوبة للتفاوض بشأن تكنولوجيا المعلومات دون التدخل في التشفير.
 
@@ -94,9 +94,9 @@ In Brave:
 
 يقوم القلعة بتشريح كل هذه التدابير دون تطبيق تغييرات يدوية واحدة تلو الأخرى
 
-*  `scripts\harden-network-protocols.ps1`: تم تعطيلها **LLMNR**, **TCP / IP NetBIOS**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1` و **SMBv1** على جميع الوصلات البينية النشطة
-*  `scripts\harden-browser-doh.ps1`: مع سياسات DoH و **الكروم**, **Edge** و **الشجاعة** منع *التجاوز* of of AdGuard Home + Tor.
-* `scripts\harden-browser-privacy.ps1`: التطبيع *بصمات أصابع*سياسات القياس عن بعد والعزلة في المستنقعات
+* `scripts\harden-network-protocols.ps1`: يعطّل **LLMNR** و**NetBIOS over TCP/IP** و**WPAD** (`AutoDetect=0` + `DisableWpad=1`) و**SMBv1** على جميع الواجهات النشطة.
+* `scripts\harden-browser-doh.ps1`: يحجب DoH المدمج في **Chrome** و**Edge** و**Brave** عبر سياسات التسجيل لمنع تجاوز AdGuard Home + Tor.
+* `scripts\harden-browser-privacy.ps1`: يوحّد *البصمة الرقمية* والقياس عن بُعد وسياسات العزل في المتصفحات.
 * **passive network audit with Snort 2.9.x ids (`config/local.rules`):** Even if the host has LLMNR / NBT-NS / WPAD disabled, other LAN devices can issue `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137` / `138`) or `wpad` polls. Snort records these events at `C:\Snort\log\alert.ids` (`SID 1000060` - `1000071`) to confirm in real time that there are no leaks or active suplantations on the local network.
 
 إذا كنت تفضل أن تطبق فقط تشديد بروتوكولات ويندوز من PowerShell مدير:

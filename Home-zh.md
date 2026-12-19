@@ -17,7 +17,7 @@
 
 ### 🏛️ 建筑和安全
 * **[建筑与数据流](Arquitectura-y-Flujo-de-Datos-zh):**临时序列图(Mermaid),包含从应用到DoH / Tor桥,Unbound递归和被动相 Snort ids的包路.
-* **[Snort 2.9.x IDS 原生到 Windows 11](Snort-IDS-Nativo-Windows-11-zh):** 被动结合 **Npcap** 与 `WinDivert` (GoodbyeDPI)),55条地方规则(`config/local.rules`), `ntfy` DPAPI 通过 Tor 和干净的还原提醒(C)`revert_snort.ps1`).
+* **[Snort 2.9.x IDS 原生到 Windows 11](Snort-IDS-Nativo-Windows-11-zh):**被动结合**Npcap** 与 `WinDivert` (GoodbyeDPI)),55条地方规则(`config/local.rules`), `ntfy` DPAPI 通过 Tor 和干净的还原提醒(C)`revert_snort.ps1`).
 * **[撕裂图解 DNSSEC & Bogus NXDOMAIN](Criptografia-DNSSEC-y-Seguridad-Criptografica-zh):**加密信任链(KSK, ZSK, RRSIG),并解除ISP对不存在域的商业劫持.
 * **[Windows 11 的最终端口 53 解决方案](Solucion-Puerto-53-Windows-11-zh):** 低水平法医程序和反向工程 `ipnathlp.dll` 解决劫持 `SharedAccess` (ICS / Hyper-V) (中文(简体)).
 
@@ -30,7 +30,7 @@
 ---
 
 ### 🚀 部署和硬化
-* **[快速安装指南(1-Click)](Guia-de-Instalacion-zh):**部署1-Click with **`INSTALAR-TODO.cmd`**(SHA-256 / Authenticode检查,AdGuard Home在命令行没有浏览器和密码,DNS配置,可选Snort和28检查套件).
+* **[快速安装指南(1-Click)](Guia-de-Instalacion-zh):**部署1-Click with**`INSTALAR-TODO.cmd`**(SHA-256 / Authenticode检查,AdGuard Home在命令行没有浏览器和密码,DNS配置,可选Snort和28检查套件).
 * **[硬化水手和](Hardening-Navegadores-y-Sistemas-zh)系统:**优化配置Brave,Chrome,Edge和Firefox加密客户端 Hello (ECH) 自动解除LLMNR,NetBIOS和WPAD的Windows.
 * **[集成到路由器和](Integracion-en-Router-y-Dispositivos-Moviles-zh)移动设备中:** 如何保护整个国内网络(Smart TV,控制台,Android Mobile和iOS)以及带有WireGuard / Tailscale的移动隧道配置.
 
@@ -55,14 +55,14 @@
 
 * **全权证书委员会助理:** `asistente-adguard.ps1`屏蔽ACL后将实际的面板密码(`$panelSecret`)写到`PANEL-CREDENCIALES.txt`,清理内存变量,并验证`$LASTEXITCODE`.
 * **通知中ACL未关闭:** `snort-notify.ps1` 创建空 `.curlcfg`,应用 `icacls` 带有有效ASids(`S-1-5-18`, `S-1-5-32-544`, `S-1-5-19`),检查 `$LASTEXITCODE` 然后只写证书。如果错过返回 `acl-failed-<código>`.
-* **在`C:\Snort`的对等和清洁:** EOL CRLF设定于`.gitattributes`,9个共享文件中的SHA-256散列相同,`VER_SNORT.exe`(没有签名)被移除和支持,`AdGuardHome.exe` v1.0.2在文件上签名,对应pin v1.0.0.
+* **`C:\Snort` 中的一致性与清理：** 在 `.gitattributes` 中固定 EOL 为 CRLF，9 个共享文件的 SHA-256 哈希一致，`VER_SNORT.exe`（未签名查看器）已移除并备份，且已记录签名的 `AdGuardHome.exe` v1.0.2，与固定版本 v1.0.2 对应。
 * **UX 和 线条:** `test_fortress.ps1` 添加 `-Pause` 和交互式暂停(Lint / PSSA 除外) `.git`, `node_modules` 和 `dist` `tools/check-i18n.py` block stubs, 需要等值的 \\ 80% 部分和当前版本。 完整的翻译为 12 Repository 和 Wiki 语言。
 
 ### v2.2.9 - 继承基础(前一次审计)
 
 * **失败关闭隐私:** `snort-notify.ps1`没有使用Active Tor的无声回落`https-direct`. 仅与 `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1` 。 退休时,有身份证明的旋转式SOCKS,60s后卫,并一直注册为`[WARN]`.
-* **受控安装器:** `descargar-componentes.ps1` 修正版本和SHA-256(AdGuard Home v1.0.0, Tor 16.0.4, (英语). GoodbyeDPI 2.2.2和0.2.2. 运输 Authenticode 有效的从 `AdGuardHome.exe` 如果有东西不匹配,则中止代码1。
+* **受控安装器：** `descargar-componentes.ps1` 固定版本与 SHA-256（AdGuard Home v1.0.2、Tor 16.0.4、GoodbyeDPI 0.2.2），并验证 `AdGuardHome.exe` 的 Authenticode 签名；任何不匹配都会以代码 1 中止。
 * **保护机密:**密码通过ephemeral文件使用独家ACL,即时ACL使用`PANEL-CREDENCIALES.txt`和`.env` Without `-SkipEnvAcl`.
 * **不安全宽容:**实际使用`TimeoutMs=6500`的UDP DNS探测器,在启用紧急情况前进行重试和服务检查/SOCKS 9050.
-* 统一 **鼻音:** 55规则调谐(`1000103`和`1000110` - `1000112` rev.2),NSSM日志旋转,mutex表狗/`Snort_Health`,`verify_snort.ps1`和`snort-manager.ps1`与`jpscalero/snort-fortress` v1.1.1.1.g.
-* **质量和12种语言:** CI带有通用BOM,PSSA屏蔽,版本验证器,链接和i18N. 在寄存器中12种语言的文档,并按语言覆盖在这个维基语([](Idiomas-zh)语言).
+* 统一 **鼻音:** 55规则调谐(`1000103`和`1000110` - `1000112` rev.2),NSSM日志旋转,mutex表狗/`Snort_Health`,`verify_snort.ps1`和`snort-manager.ps1`与`jpscalero/snort-fortress` v1.1.0.
+* **质量和12种语言:** CI带有通用BOM,PSSA屏蔽,版本验证器,链接和i18N. 在寄存器中12种语言的文档,并按语言覆盖在这个维基语([语言](Idiomas-zh)语言).

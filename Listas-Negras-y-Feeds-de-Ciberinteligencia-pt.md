@@ -15,7 +15,7 @@ O forte inclui uma seleção curva de filtros de bloco que combinam proteção c
 | :--- | :--- | :--- | :---: |
 | **AdGuard DNS Filter** | Equipe AdGuard | Anúncios, banners de telemetria e análises globais da web. | ~60.000 |
 | **AdWay Blocklist padrão** | Código Aberto da Comunidade | Domínios de publicidade e telemetria específicos para ecossistemas móveis e aplicações. | ~15.000 |
-| **OISD Blocklist Pequena** | Stephan Schilders (OISD) | Lista de aposentadoria com **zero falso** positivo. Bloqueia a pista sem quebrar a navegação legítima. | ~45.000 |
+| **OISD Blocklist Pequena**| Stephan Schilders (OISD) | Lista de aposentadoria com**zero falso** positivo. Bloqueia a pista sem quebrar a navegação legítima. | ~45.000 |
 | **A Grande Lista de Blocos** | Dreadwing | Consolidação abrangente de servidores de métrica, telemetria e publicidade invasiva. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Endereços e domínios com atividade confirmada de distribuição de proezas e Trojan. | ~1.500 |
 | **Phying Army** | Projeto do Exército de Fiação | Campanhas ativas com roubo de crédito, suplantação bancária e malware bancário. | ~35.000 |
@@ -85,8 +85,8 @@ Exportação de impulsos de ameaça no formato da lista de máquinas.
 
 ### Como as adicionar:
 1. Digite o Painel AdGuard Home em `http://127.0.0.1`.
-2. **** Filtros > **Zacking Listas**.
-3. Clique em **Adicionar** > **Adicionar uma lista personalizada**.
+2. Aceda a **Filtros** > **Listas de bloqueio de DNS**.
+3. Clique em **Adicionar**>**Adicionar uma lista personalizada**.
 4. Digite o nome e URL da fonte. AdGuard Home irá baixar e compilar a lista automaticamente na memória RAM e atualizá-la em intervalos agendados.
 
 ---

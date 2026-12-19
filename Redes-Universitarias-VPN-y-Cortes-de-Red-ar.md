@@ -13,11 +13,11 @@
 
 ```mermaid
 flowchart TD
-    Red["🏫 Red Universitaria / VPN"] --> Gate{"¿Portal cautivo o bloqueo Tor/53?"}
-    Gate -->|"Portal cautivo / Sin internet previo"| Fail1["⚠️ Failsafe ve 127.0.0.1:53 TCP vivo<br/>No pasa a EMERGENCIA; Firewall bloquea :53 DHCP"]
-    Gate -->|"Firewall NGFW bloquea Tor o UDP :53"| Fail2["⚠️ Tor 9050 o Unbound 5335 bloqueados<br/>Puente 5336 devuelve SERVFAIL"]
-    Gate -->|"VPN Split-DNS o Kill-Switch activa"| Fail3["⚠️ failsafe/analyzer fuerzan 127.0.0.1 en NIC VPN<br/>Bloqueo :53/NRPT rompe intranet o Kill-Switch"]
-    Gate -->|"Filtro HaGeZi + GoodbyeDPI MTU"| Fail4["⚠️ filter_52 bloquea host VPN o WinDivert<br/>fragmenta paquetes con MTU bajo"]
+    Red["🏫 شبكة جامعية / VPN"] --> Gate{"بوابة التقاط أم حظر Tor/53؟"}
+    Gate -->|"بوابة التقاط / لا إنترنت مسبق"| Fail1["⚠️ يرى failsafe أن 127.0.0.1:53 TCP حي<br/>لا ينتقل إلى EMERGENCY؛ الجدار الناري يحظر :53 DHCP"]
+    Gate -->|"جدار NGFW يحظر Tor أو UDP :53"| Fail2["⚠️ Tor 9050 أو Unbound 5335 محظور<br/>الجسر 5336 يعيد SERVFAIL"]
+    Gate -->|"VPN بتقسيم DNS أو مفتاح إيقاف نشط"| Fail3["⚠️ failsafe/analyzer يفرضان 127.0.0.1 على بطاقة VPN<br/>حظر :53/NRPT يقطع الشبكة الداخلية أو مفتاح الإيقاف"]
+    Gate -->|"مرشح HaGeZi + MTU الخاص بـ GoodbyeDPI"| Fail4["⚠️ filter_52 يحظر مضيف VPN أو WinDivert يجزئ الحزم عند MTU منخفض"]
 ```
 
 ---
@@ -45,7 +45,7 @@ flowchart TD
 
 ## 3 القضية باء: المحكمة تَستعملُ VPN + The Fortress DNS في الجامعةِ أَو الشركة
 
-عندما ينشط **VPN** (الجامعة) *Cisco AnyConnect*, *الحماية العالمية*, *FortiClient*, *OpenVPN*, *WireGuard* and or commercial as *مولفاد*, *PrononVPN*, *Tailscale* أعلاه **الحصن** متفاعل **7 حالات متزامنة** وهذا يقطع شبكة الإنترانت والإنترنت على السواء:
+عندما ينشط **VPN** (الجامعة) *Cisco AnyConnect*, *الحماية العالمية*, *FortiClient*, *OpenVPN*, *WireGuard* and or commercial as *مولفاد*, *ProtonVPN*, *Tailscale* أعلاه **الحصن**متفاعل**7 حالات متزامنة** وهذا يقطع شبكة الإنترانت والإنترنت على السواء:
 
 1. **VPN virtual adapter hijacking by `failsafe-dns.ps1` and `fortress-analyzer.ps1`**:
    - كلاهما `Get-TargetAdapters` (`failsafe-dns.ps1` كما `Get-FortressAdapters` (`fortress-analyzer.ps1` اختيار **كل شيء** المكيفات `Get-NetAdapter -IncludeHidden` مع IP الذي لا يحتوي `*Loopback*`:: الحصول على البطاقات الافتراضية للشبكة (VPN) `Wintun`, `TAP-Windows`, `WireGuard`, `AnyConnect`, `FortiSSL`, `Tailscale`).
@@ -60,7 +60,7 @@ flowchart TD
 5. **Tor-over-VPN and `5s` vs. `12s`** circuit reset:
    - "إتصال شبكة المُراقبة" "تغيير باب "ويندوز `tor.exe` (`9050`الدوائر يتيمة ويجب إعادة بنائها إلى 3 *يقفز داخل* من النفق (10-30 س) مع وجود راحة عالية `upstream_timeout: 5s` في "أدغارد" يقطع الطلبات `12s` من `doh-tor-bridge.js` الجسر
 6. **Double fragmentation by `GoodbyeDPI` + MTU reduced from VPN**:
-   - WireGuard ()`MTU ~1420`IPsec`MTU 1280–1380`شجار مع `WinDivert`طرود مجزأة/مغيرة، محاصرة *مصافحة يدوية* TLS.
+   - يتعارض WireGuard (`MTU ~1420`) وOpenVPN/IPsec (`MTU 1280–1380`) مع الحزم المجزأة/المعدّلة بواسطة `WinDivert`، ما يعطّل *مصافحة* TLS.
 7. **`VirtualAddrNetworkIPv4 10.192.0.0/10` collision with Tor**:
    - At `config/torrc.template`, `.onion` is mapped at `10.192.0.0/10`. If the university network or VPN pool assign addresses at `10.192.0.0` - `10.255.255.255`, local and Tor routes overlap.
 
@@ -148,7 +148,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 
 | السبب | الرمز | السبب التقني/الحل |
 |---|---|---|
-| **بوابة أسرية (هاتف/مطار/قطار)** | "التواصل بدون إنترنت" لا يفتح بوابة على الشبكة | `failsafe-dns.ps1` انظر `:53` TCP على قيد الحياة وحجب DHCP `:53` UDP. تستخدمه بشكل مؤقت **الخيار باء** ويعيد تنشيطها بالتوثيق. |
+| **بوابة أسرية (هاتف/مطار/قطار)**| "التواصل بدون إنترنت" لا يفتح بوابة على الشبكة | `failsafe-dns.ps1` انظر `:53` TCP على قيد الحياة وحجب DHCP `:53` UDP. تستخدمه بشكل مؤقت**الخيار باء** ويعيد تنشيطها بالتوثيق. |
 | **Fast system clock (NTP / CMOS / dual-boot)** | كل مجال تقريباً `SERVFAIL` و(تور) يفتقد الحذاء | يرفض تور توافق الآراء بعد ساعة DNSSEC (`enable_dnssec: true`بطلان `RRSIG`ساعة سينونيزا`w32tm /resync /force`) واعادة تحديد `tor` + `AdGuardHome`. |
 | **Profile `privacy` blocked at UDP `:53` outgoing** | يقطع كل شيء بعد مروره `-Profile privacy` لقد عاد `tor`. | Unbound `5335` يجب أن يكون واضحا `53/UDP` العديد من الشبكات تمنعه عودي `apply-dns-profile.ps1 -Profile tor -Restart`. |
 | **Network IPv6-only or RDNSS `fec0:...` vs. `aaaa_disabled: true`** | Connecting only IPv6 or DNS IPv6 from the operator with no IPv4 output. | تحقّق من `Get-DnsClientServerAddress`, `ClientUseIPv6` at `torrc` and `aaaa_disabled` at `AdGuardHome.yaml`, or use Option B. |
@@ -156,7 +156,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 | **bridge DoH / Tor `5336` stopped or saturated** | `:53` الاستماع ولكن المجالات الجديدة تعطي `SERVFAIL`. | اختبار `Test-NetConnection 127.0.0.1 -Port 5336` و `doh-bridge.log` تشغيل `fortress-analyzer.ps1 -Once` أو إعادة ضبط `AdGuardHome_Fortress_DoHBridge`. |
 | **2 min window after manual fall of `AdGuardHome`** | قطع بشكل مفاجئ كما يتوقف أدغارد يدوياً | النشاط `AdGuard_Block_Outbound_DNS_*` القواعد حتى `failsafe-dns.ps1` ابدأوا `AdGuardHome` أو الهرب `failsafe-dns.ps1 -Trace`. |
 | **Incompatibility `GoodbyeDPI` with EDR / Anticheat / DPI** | DNS resolves (DNS)`127.0.0.1`"لكن "هاتيبس" تعطي `ERR_CONNECTION_RESET`. | توقف `Stop-Service GoodbyeDPI -Force` نفق DNS حول تور لا يزال محمية. |
-| **False selective block (`ERR_ADDRESS_INVALID` / `HaGeZi` / IA)** | تفشل مواقع محددة أو أجهزة مدمجة تبدو مثل سقوط الشبكة | تحقق ** محضر المشاورات `http://127.0.0.1:3000` (`blocked_services` أو `ai_dns_guard.js` الحجر الصحي، افتح الباب واهرب `Clear-DnsClientCache`. |
+| **حظر انتقائي خاطئ (`ERR_ADDRESS_INVALID` / `HaGeZi` / AI)** | تفشل مواقع أو شبكات CDN محددة وتبدو كأنها انقطاع شبكة. | راجع *سجل الاستعلامات* على `http://127.0.0.1:3000` (`blocked_services` أو حجر `ai_dns_guard.js`)، وأزل الحظر ثم نفّذ `Clear-DnsClientCache`. |
 | **خفر الدخول يسقط أو يخنق** | `tor` `Running` at `9050` but `check.torproject.org` fails. | ينشط الجسور مع `scripts\tor-bridges.ps1 -Apply snowflake -Restart`. |
 
 أيضا تفقد التفاصيل كاملة في [docs/TROUBLESHOOTING.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.md).

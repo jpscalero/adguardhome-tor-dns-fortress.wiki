@@ -14,50 +14,50 @@ Avsnittet betecknar noggrant livscykeln för en DNS-konsultation och hur nätver
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as 💻 Aplicación / Navegador
+    participant App as 💻 Applikation / webbläsare
     participant AGH as 🛡️ AdGuard Home (127.0.0.1:53)
-    participant Cache as ⚡ RAM Optimistic Cache
-    participant AI as 🤖 Centinela AI (Gemini vía Tor)
-    participant Bridge as 🔐 Puente DoH/Tor (:5336 / Unbound :5335)
+    participant Cache as ⚡ Optimistisk RAM-cache
+    participant AI as 🤖 AI-väktare (Gemini via Tor)
+    participant Bridge as 🔐 DoH/Tor-brygga (:5336 / Unbound :5335)
     participant TorSocks as 🧅 Tor SOCKS5 (127.0.0.1:9050)
     participant TorDNS as 🧅 Tor DNSPort (127.0.0.1:5350)
     participant GDPI as ⚡ GoodbyeDPI (WinDivert64.sys)
     participant Snort as 🔎 Snort 2.9.x IDS (Npcap)
-    participant TorExit as 🌐 Nodos de Salida Tor
-    participant Upstream as 🌍 DoH Neutrales (Quad9 / Cloudflare)
+    participant TorExit as 🌐 Tor-utgångsnoder
+    participant Upstream as 🌍 Neutral DoH (Quad9 / Cloudflare)
 
-    App->>AGH: Consulta DNS UDP (ej. github.com o servicio.onion)
-    alt Dominio .onion (Servicio Oculto Dark Web)
-        AGH->>TorDNS: Enruta consulta hacia 127.0.0.1:5350
-        TorDNS-->>AGH: Devuelve IP virtual sintética (10.192.0.0/10)
-        AGH-->>App: Entrega IP virtual mapeada para navegación anónima
-    else Dominio en Caché RAM
-        AGH->>Cache: Búsqueda en memoria
-        Cache-->>AGH: Registro A/HTTPS válido
-        AGH-->>App: Respuesta Instantánea (0 ms)
-        Note over AGH,Upstream: Si el TTL expiró, refresca en segundo plano vía Tor
-    else Dominio Nuevo (Sin Caché)
-        AGH->>AI: Inspección heurística y filtrado por listas negras
-        alt Dominio Malicioso / DGA / Telemetría
-            AGH-->>App: NXDOMAIN / 0.0.0.0 (Bloqueado)
-        else Dominio Legítimo
-            AGH->>Bridge: Consulta DoH local o Unbound recursivo (:5335)
+    App->>AGH: UDP DNS-fråga (t.ex. github.com eller tjänst.onion)
+    alt .onion-domän (dold tjänst i Dark Web)
+        AGH->>TorDNS: Dirigerar frågan till 127.0.0.1:5350
+        TorDNS-->>AGH: Returnerar syntetisk virtuell IP (10.192.0.0/10)
+        AGH-->>App: Returnerar mappad virtuell IP för anonym surfning
+    else Domän i RAM-cache
+        AGH->>Cache: Sökning i minnet
+        Cache-->>AGH: Giltig A/HTTPS-post
+        AGH-->>App: Omedelbart svar (0 ms)
+        Note over AGH,Upstream: Om TTL har löpt ut uppdateras i bakgrunden via Tor
+    else Ny domän (inte cachad)
+        AGH->>AI: Heuristisk inspektion och blocklistefiltrering
+        alt Skadlig / DGA- / telemetridomän
+            AGH-->>App: NXDOMAIN / 0.0.0.0 (Blockerad)
+        else Legitim domän
+            AGH->>Bridge: Lokal DoH-fråga eller rekursiv Unbound (:5335)
             Bridge->>TorSocks: EDNS0 Padding RFC 8467 + IsolateSOCKSAuth
-            TorSocks->>GDPI: Flujo TCP local hacia Guard Nodes de Tor
-            GDPI->>TorExit: Evasión de DPI en kernel (fragmentación SNI / TCP)
-            TorExit->>Upstream: Entrega consulta cifrada DoH
-            Upstream-->>TorExit: Respuesta DoH con firma DNSSEC
-            TorExit-->>TorSocks: Retorna por el circuito de 3 saltos
-            TorSocks-->>Bridge: Respuesta verificada
-            Bridge-->>AGH: Devuelve respuesta limpia
-            AGH->>Cache: Almacena en RAM (32 MB / TTL optimista)
-            AGH-->>App: Entrega dirección IP verificada al cliente
+            TorSocks->>GDPI: Lokalt TCP-flöde till Tor-guardnoder
+            GDPI->>TorExit: Kärn-DPI-undvikande (SNI- / TCP-fragmentering)
+            TorExit->>Upstream: Levererar krypterad DoH-fråga
+            Upstream-->>TorExit: DoH-svar med DNSSEC-signatur
+            TorExit-->>TorSocks: Återvänder genom 3-hops-kretsen
+            TorSocks-->>Bridge: Verifierat svar
+            Bridge-->>AGH: Returnerar rent svar
+            AGH->>Cache: Lagrar i RAM (32 MB / optimistisk TTL)
+            AGH-->>App: Levererar verifierad IP-adress till klienten
         end
     end
 
-    Note over GDPI,Snort: Capa pasiva Npcap (sin interferir con WinDivert ni puerto 53)
-    Snort-->>Snort: Detecta escaneos Nmap, SSH/RDP, WPAD y fugas :53/:853
-    Snort->>TorSocks: Envía alertas ntfy DPAPI sanitizadas (snort-notify.ps1)
+    Note over GDPI,Snort: Passivt Npcap-lager (stör inte WinDivert eller port 53)
+    Snort-->>Snort: Upptäcker Nmap-, SSH/RDP-skanningar, WPAD och :53/:853-läckor
+    Snort->>TorSocks: Skickar sanerade DPAPI-ntfy-larm (snort-notify.ps1)
 ```
 
 ---
@@ -81,7 +81,7 @@ sequenceDiagram
 * De passiva IPS-censursystemen i IPS kan inte bygga om det fragmenterade paketet och tillåta anslutningen.
 
 ### 4. Fyllning, Evasion och Anonym Transport Layer (`doh-tor-bridge.js`, Unbound och Tor)
-* Varje uppströms begäran reser som standard genom lokal bro **DoH / Tor (`127.0.0.1:5336`)** på `socks5://127.0.0.1:9050`, utan unik `User-Agent`, med **EDNS0 pounding RFC 8467** (128 bytet block) och SOCKS5 credentials rotation var 10: e minut (`IsolateSOCKSAuth`). Valfritt, `privacy`-profilen delegerar utvägen till **Unbound (`127.0.0.1:5335`)**.
+* Varje uppströms begäran reser som standard genom lokal bro **DoH / Tor (`127.0.0.1:5336`)**på `socks5://127.0.0.1:9050`, utan unik `User-Agent`, med**EDNS0 pounding RFC 8467**(128 bytet block) och SOCKS5 credentials rotation var 10: e minut (`IsolateSOCKSAuth`). Valfritt, `privacy`-profilen delegerar utvägen till**Unbound (`127.0.0.1:5335`)**.
 * **Flow and Control Isolation autentiseras:** med `IsolateDestAddr IsolateDestPort` och `CookieAuthentication 1` på `ControlPort 9051`, varje DoH beslutsfattare använder en oberoende Tor-krets och lokala övervakningskonsultationer är begränsade.
 * **Native Hidden Services Resolution:** Förfrågningar till `.onion` domäner omdirigeras till `127.0.0.1:5350`där Tor dynamiskt genererar en virtuell IP-kartläggning i `10.192.0.0/10` subnetwork med `AutomapHostsOnResolve 1`.
 * **Zero Disk skriver:** `AvoidDiskWrites 1`-direktivet hindrar Tor från att registrera diskaktivitet, vilket maximerar motståndet mot rättsmedicinsk analys.

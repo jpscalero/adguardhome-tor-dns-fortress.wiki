@@ -24,7 +24,7 @@
 ## ⚡ التركيب الآلي
 
 ### الخيار ألف - التركيب في خطوة (المعدات الجديدة الموصى بها
-رقيق مزدوج **`INSTALAR-TODO.cmd`** على أساس المستودع: رفع الامتيازات والتحميل **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.0.4** و **GoodbyeDPI 0.2.2** مع **SHA-256 set and Authenticode** تم فحصه AdGuard Home من قبل منظمة العفو الدولية دون فتح المصفح وتجاوز كلمات السر عبر خط القيادة (الملف نصفي مع شركة ACL `SYSTEM` / `Administradores` تطبيق الحصن وتحقق من النتيجة
+انقر نقرًا مزدوجًا على **`INSTALAR-TODO.cmd`** في جذر المستودع: يرفع الامتيازات، وينزّل **AdGuard Home v1.0.2** و**Tor Expert Bundle 16.0.4** و**GoodbyeDPI 0.2.2** مع التحقق من **SHA-256 المثبّت وAuthenticode** (يتوقف بالرمز 1 عند عدم التطابق)، ثم يكمل معالج AdGuard Home عبر API دون فتح المتصفح ودون تمرير كلمات المرور عبر سطر الأوامر (ملف مؤقت بصلاحيات ACL `SYSTEM`/`Administradores`)، ويطبّق إعدادات الحصن ويتحقق من النتيجة. Snort اختياري ويُسأل عنه في النهاية.
 
 > **الأخبار الأمنية ضد 2.2.10:** `asistente-adguard.ps1` يكتب كلمة السر الفعلية`$panelSecret`في `PANEL-CREDENCIALES.txt` مع ACL مدرعة ويزيل متغير الذاكرة. `snort-notify.ps1` يخلق فارغا `.curlcfg`, Valids ACL with real ASIs and `$LASTEXITCODE` وبعد ذلك فقط يكتب وثائق التفويض. Hashes SHA-256 ↔ `C:\Snort` (CRLF) و `VER_SNORT.exe` بدون علامة `failsafe-dns.ps1` Use actual UDP probe with 6.5 s of timeout and reattempts `test_fortress.ps1` الدعم `-Pause` The SHA-256 manifold regains at the end. الدليل مع `INSTALAR.cmd` يظل متاحاً كخيار باء.
 
@@ -43,7 +43,7 @@
 The script will automatically care about:
 * التطبيق `IcsDnsEnabled` إصلاح التسجيل في الميناء 53 (دون تغييره) `ServiceDll`).
 * Departure `AdGuardHome.template.yaml`, DoH / Tor bridge (`5336`), Rye AI, Decoy, Watchdog and `fortress-analyzer.ps1`.
-* نثق في جميع المكيفين الناشطين من غير النوافذ إلى الهدف `127.0.0.1` (`::1` فقط إذا تم تفعيل IPv6 وتشديد البروتوكولات ()`LLMNR`, `NetBIOS`, `WPAD`, `SMBv1`).
+* اضبط جميع المحوّلات النشطة غير المحلية (non-loopback) لتشير إلى `127.0.0.1` (`::1` فقط عند تفعيل IPv6)، وشدّد البروتوكولات (`LLMNR`، `NetBIOS`، `WPAD`، `SMBv1`).
 * لمعرفة أسرار `config\.env` مع **DPAPI** (`protect-env-secrets.ps1` SHA-256 (SHA-256) `protect-fortress.ps1` () وتطبيق قواعد الحماية المضادة لإطلاق النار (و) `853/TCP`, `853/UDP`, `5353`, DoH `443`).
 * إنشاء مهام مقررة`Watchdog`, `Analyzer`, `Watchdog_Guard`, `Failsafe`التناوب والاختيار **Snort ids** (`scripts\setup-snort.ps1`).
 * لإطلاق `test_fortress.ps1` جناح التشخيص**28** شيكات.
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## 🧪 State check
 
-* **الحصن الكامل لدائرة الأمن الوطني (28/28 شيك):** رقيق مزدوج **`COMPROBAR.cmd`** أو تشغيل:
+* **الحصن الكامل لدائرة الأمن الوطني (28/28 شيك):**رقيق مزدوج**`COMPROBAR.cmd`** أو تشغيل:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-*  **Snort 2.9.x IDS + 1-click fortress:** النقر المزدوج **`COMPROBAR_SNORT.cmd`** (أو) `GESTOR_SNORT.cmd` فيما يتعلق بخيارات الإدارة الـ 12) أو تشغيلها:
+*  **Snort 2.9.x IDS + 1-click fortress:**النقر المزدوج**`COMPROBAR_SNORT.cmd`** (أو) `GESTOR_SNORT.cmd` فيما يتعلق بخيارات الإدارة الـ 12) أو تشغيلها:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

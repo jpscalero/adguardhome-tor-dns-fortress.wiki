@@ -15,7 +15,7 @@ W forcie znajduje się zakrzywiony wybór filtrów blokowych łączących ochron
 | :--- | :--- | :--- | :---: |
 | **Filtr DNS AdGuard** | Zespół AdGuard | reklamy, banery telemetryczne i globalna analiza stron internetowych. | ~60.000 |
 | Domyślna lista bloków **AdWay** | Wspólnotowe otwarte źródło | Domeny reklamowe i telemetryczne właściwe dla ekosystemów mobilnych i aplikacji. | ~15.000 |
-| **OISD Blocklist Small** | Stefan Schilders (OISD) | Retiring list with **zero false** dodatni. Blokuje tor bez naruszania legalnej nawigacji. | ~45.000 |
+| **OISD Blocklist Small**| Stefan Schilders (OISD) | Retiring list with**zero false** dodatni. Blokuje tor bez naruszania legalnej nawigacji. | ~45.000 |
 | **The Big Blocklist** | Trzęsienie ziemi | Kompleksowa konsolidacja serwerów metrycznych, telemetrycznych i inwazyjnych. | ~80.000 |
 | **MalawayDomainList** | MalawaseDomainList.com | Adresy i domeny z potwierdzoną aktywnością dystrybucji wyczynów i trojan. | ~1.500 |
 | **Fying Army** | Projekt armii filmowej | Aktywne kampanie z kradzieżą kredytów, suplantacją bankową i złośliwym oprogramowaniem bankowym. | ~35.000 |
@@ -85,8 +85,8 @@ Eksport impulsów zagrożenia w formacie listy gospodarzy.
 
 ### Jak je dodać:
 1. Wprowadź AdGuard Home Panel `http://127.0.0.1`.
-2. **** Filtry > **Zacking Lists**.
-3. Kliknij **Dodaj** > **Aby dodać zwyczaj** lista.
+2. Przejdź do **Filtry** > **Listy blokowania DNS**.
+3. Kliknij **Dodaj**>**Aby dodać zwyczaj** lista.
 4. Wprowadź nazwę i adres URL kanału. AdGuard Home automatycznie pobiera i kompiluje listę do pamięci RAM i aktualizuje ją w regularnych odstępach czasu.
 
 ---

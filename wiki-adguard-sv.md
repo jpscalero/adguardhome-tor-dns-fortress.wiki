@@ -31,13 +31,13 @@
 8. [Performance och Caché Optimist](#8-prestanda-och-caché-optimist-optimering)
 9. [Vivo Verification och Diagnosis Suite](#9-vire-verification-och-diagnosis-suite)
 10. [Underhåll, säkerhetskopior och återställning](#10-underhåll-säkerhet-och-återhämtning-kopior)
-11. [Problem Resolution Matrix (Troublehooting)](#11-problemlösning-matrix-troublehooting)
+11. [Problem Resolution Matrix (Troubleshooting)](#11-problemlösning-matrix-troublehooting)
 
 ---
 
 ## 1. Allmän vision och filosofi av design
 
-Systemet **AdGuard Home Tor DNS Privacy Fortress** är en lokal perimetral försvarsstation utformad för att omvandla alla Windows-arbetsstationer till en nod med **immunitet från massövervakning**, **noll telemetri läckt**, **Fyllning av total censur av IAPA** och **proaktivt skydd mot hot genom artificiell intelligens**.
+Systemet **AdGuard Home Tor DNS Privacy Fortress**är en lokal perimetral försvarsstation utformad för att omvandla alla Windows-arbetsstationer till en nod med**immunitet från massövervakning**,**noll telemetri läckt**,**Fyllning av total censur av IAPA**och**proaktivt skydd mot hot genom artificiell intelligens**.
 
 Till skillnad från traditionella DNS-inställningar där förfrågningar är blint delegerade till offentliga beslutsfattare från stora företag (Cloudflare, Google) eller till teleoperatören själv (IAPA):
 * **noll förtroende för operatören:** IAPA tittar bara på TCP / UDP-trafiken oskiljbar och krypterad till Tor-nätverket. Kan inte läsa vilka domännamnskonsultationer, vilken tid och hur ofta.
@@ -51,13 +51,13 @@ Till skillnad från traditionella DNS-inställningar där förfrågningar är bl
 
 | Hot Vector | Traditionell Attack Mechanism | Mitigation implementerad i fortet |
 | :--- | :--- | :--- |
-| **IAPA Spieling /** Data Retention | Passiv registrering av DNS UDP-konsultationer platt text (port 53) och navigationsmetadata. | **Tunnel Tor SOCKS5**: DoH-konsultationerna reser genom 3 Joniserade språng. För IAPA finns inte lokal DNS-trafik. |
+| **IAPA Spieling /**Data Retention | Passiv registrering av DNS UDP-konsultationer platt text (port 53) och navigationsmetadata. |**Tunnel Tor SOCKS5**: DoH-konsultationerna reser genom 3 Joniserade språng. För IAPA finns inte lokal DNS-trafik. |
 | **Deep Package Inspection (DPI)** | Statlig eller ISP-analys av SNI (*Server Name Indication*) och RST kapning. | **GoodbyeDPI + WinDivert**: TCP fragmentering på kärnnivå, tippning av SYN / ACK paket och värd header förfalskning. |
-| **Fitted av** Traffic Correlation | Statistiska modeller av timing som associerar nätverksaktivitet med en personlig identitet. | **Decoy DNS Whitewashing**: Asymptomatisk kontinuerlig DNS-brusgenerering till akademiska källor med *jitter* randomiserad från 20 till 55 sekunder. |
-| **Malware DGA och dåliga DNS Tunes** | Trojaner som genererar hög order slumpmässiga domäner för att hoppa svartlistor. | **Sentinel AI (Shannons Entropy)**: Heuristisk upptäckt av DGA-domäner med $ H (X) > $ 3,8 och omedelbar förebyggande förvisning med `NXDOMAIN`. |
+| **Fitted av**Traffic Correlation | Statistiska modeller av timing som associerar nätverksaktivitet med en personlig identitet. |**Decoy DNS Whitewashing**: Asymptomatisk kontinuerlig DNS-brusgenerering till akademiska källor med *jitter* randomiserad från 20 till 55 sekunder. |
+| **Malware DGA och dåliga DNS Tunes**| Trojaner som genererar hög order slumpmässiga domäner för att hoppa svartlistor. |**Sentinel AI (Shannons Entropy)**: Heuristisk upptäckt av DGA-domäner med $ H (X) > $ 3,8 och omedelbar förebyggande förvisning med `NXDOMAIN`. |
 | **Balizas C2 (Command & Control)** | malware implantat som avger *beacons vanliga* vid regelbundna tidsintervaller. | **Sentinel AI (Temporary Variance Analysis)**: Standardavvikelse beräkning ($\ sigma < 400\ text {ms} $) vid samrådsintervaller. |
-| **Port 53 kapning av Windows 11** | `SharedAccess`-tjänsten (ICS / Hyper-V) blockerar port 53 för AdGuard Home. | **Injektion i `IcsDnsEnabled = 0`** Record: DNS proxy deaktivering vid `ipnathlp.dll` och explicit uttagsuppdrag. |
-| **Faking och Faking** | Bedrägerliga DNS-svar (DNS Spoofing / man-in-the-Middle). | **DNSSEC Stängt + Parallel DoH**: Kryptografisk validering av RRSIG och multijurisdiktionell konkurrenskraft |
+| **Port 53 kapning av Windows 11**| `SharedAccess`-tjänsten (ICS / Hyper-V) blockerar port 53 för AdGuard Home. |**Injektion i `IcsDnsEnabled = 0`** Record: DNS proxy deaktivering vid `ipnathlp.dll` och explicit uttagsuppdrag. |
+| **Faking och Faking**| Bedrägerliga DNS-svar (DNS Spoofing / man-in-the-Middle). |**DNSSEC Stängt + Parallel DoH**: Kryptografisk validering av RRSIG och multijurisdiktionell konkurrenskraft |
 
 ---
 
@@ -65,49 +65,50 @@ Till skillnad från traditionella DNS-inställningar där förfrågningar är bl
 
 ```mermaid
 flowchart TD
-    subgraph Host ["💻 Host Local (Windows 11)"]
-        Browser["🌐 Navegador (Brave / Chrome / Firefox)"]
-        Decoy["🎲 Decoy DNS Noise (decoy_dns.js)"]
-        Apps["📦 Aplicaciones del Sistema Operativo"]
-        
-        Browser -->|Petición UDP/TCP 0ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
-        Decoy -->|Tráfico Señuelo Jitter 20-55s| AGH
-        Apps -->|Petición UDP/TCP 0ms| AGH
+    subgraph Host ["💻 Lokal värd (Windows 11)"]
+        Browser["🌐 Webbläsare (Brave / Chrome / Firefox)"]
+        Decoy["🎲 Lockbetes-DNS-brus (decoy_dns.js)"]
+        Apps["📦 Systemapplikationer"]
 
-        subgraph LocalDefense ["🧠 Módulos de Defensa Local"]
-            Centinela["🤖 Centinela AI (ai_dns_guard.js)<br/>• Entropía de Shannon DGA<br/>• Detección de Balizas C2<br/>• Inyección de Reglas NXDOMAIN"]
-            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Escaneos Nmap, SSH, RDP<br/>• Fugas DNS/DoT, WPAD, mDNS"]
-            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI, SnortIDS)<br/>• Arbitraje Puerto 53"]
-            Cache["⚡ RAM Optimistic Cache<br/>• 32 MB de RAM (~100k registros)<br/>• TTL Optimista 1m - 24h"]
+        Browser -->|UDP/TCP-begäran 0 ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
+        Decoy -->|Jitter för lockbetestrafik 20-55 s| AGH
+        Apps -->|UDP/TCP-begäran 0 ms| AGH
+
+        subgraph LocalDefense ["🧠 Lokala försvarsmoduler"]
+            Centinela["🤖 AI-väktare (ai_dns_guard.js)<br/>• Shannon DGA-entropi<br/>• C2-beacon-detektering<br/>• NXDOMAIN-regelinjektion"]
+            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Nmap-, SSH-, RDP-skanningar<br/>• DNS/DoT-läckor, WPAD, mDNS"]
+            Watchdog["🐕 Självläkande watchdog (watchdog.ps1)<br/>• Tjänsteövervakning (Tor, AGH, GDPI, SnortIDS)<br/>• Port 53-arbitrage"]
+            Cache["⚡ Optimistisk RAM-cache<br/>• 32 MB RAM (~100k poster)<br/>• Optimistisk TTL 1 min - 24 h"]
         end
 
         AGH <--> Centinela
         AGH <--> Cache
-        Watchdog -.->|Supervisa y Auto-Repara| AGH
-        Watchdog -.->|Supervisa y Auto-Repara| TorProxy
-        Watchdog -.->|Supervisa y Auto-Repara| GDPI
-        Watchdog -.->|Supervisa y Auto-Repara| Snort
-        Snort -->|Alertas DPAPI vía SOCKS5| TorProxy
+        Watchdog -.->|Övervakar och reparerar automatiskt| AGH
+        Watchdog -.->|Övervakar och reparerar automatiskt| TorProxy
+        Watchdog -.->|Övervakar och reparerar automatiskt| GDPI
+        Watchdog -.->|Övervakar och reparerar automatiskt| Snort
+        Snort -->|DPAPI-larm via SOCKS5| TorProxy
     end
 
-    subgraph EvasionLayer ["🛡️ Capa Anti-Inspección (Kernel Space)"]
-        GDPI["⚡ GoodbyeDPI (WinDivert.sys)<br/>• Segmentación TCP de paquetes SNI<br/>• Inyección de cabeceras HTTP desfasadas<br/>• Evasión de Bloqueos Regionales"]
+    subgraph EvasionLayer ["🛡️ Anti-inspektionslager (kärnrymd)"]
+        GDPI["⚡ GoodbyeDPI (WinDivert64.sys)<br/>• TCP-segmentering av SNI-paket<br/>• Falsk Host-rubrik<br/>• SNI-obfuskering"]
     end
 
-    subgraph AnonymityLayer ["🧅 Capa de Anonimización (Tor Network)"]
-        TorProxy["🧅 Tor SOCKS5 Gateway (127.0.0.1:9050)"]
-        OnionDNS["🧅 Tor Native DNS Resolver (127.0.0.1:5350)"]
+    subgraph AnonymityLayer ["🧅 Anonymiseringslager (Tor-nätverket)"]
+        DoHBridge["🔌 DoH/Tor-brygga (127.0.0.1:5336)"]
+        TorProxy["🧅 Tor SOCKS5-gateway (127.0.0.1:9050)"]
+        OnionDNS["🧅 Inbyggd Tor DNS-resolver (127.0.0.1:5350)"]
     end
 
-    subgraph Internet ["🌍 Red Externa (DNS-over-HTTPS)"]
-        Resolvers["🔒 Quad9 primario + Cloudflare respaldo vía Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare fallback)<br/>• EDNS0 Padding + DNSSEC validado"]
-        OnionNet["🧅 Servicios Ocultos (.onion Hidden Services)"]
+    subgraph Internet ["🌍 Externt nätverk (DNS-over-HTTPS)"]
+        Resolvers["🔒 Quad9 primär + Cloudflare-reserv via Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare)<br/>• EDNS0 Padding + validerad DNSSEC"]
+        OnionNet["🧅 Tor-nätverket (.onion-dolda tjänster)"]
     end
 
-    AGH -->|Puente local 5336| TorProxy
-    AGH -->|Consultas específicas .onion| OnionDNS
-    TorProxy --> GDPI
-    GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
+    AGH -->|DNS-loopback 5336| DoHBridge
+    DoHBridge -->|SOCKS5 9050| TorProxy
+    AGH -->|.onion-frågor| OnionDNS
+    TorProxy -->|Krypterad 3-hops-tunnel| Resolvers
     OnionDNS --> OnionNet
 ```
 
@@ -123,7 +124,7 @@ AdGuard Home fungerar som den samordnande arkitekturhjärnan:
 * **högrisk TLDS blockering:** De nekas automatiskt av `$deny`-domäner som är färdiga på `.zip` och `.mov` för att förhindra *autograf phishing* och utföra skadliga filer.
 
 ### 4.2. DoH brygga över Tor (SOCKS5 + DNS.ion)
-* **Varför inte? `http_proxy` direkt för DNS:** I AdGuard Home `http_proxy: socks5://127.0.0.1:9050` täcker endast HTTP-hanteringskunden (nedladdning av listor / uppdateringar); `dnsproxy` kan inte stå `socks5://` som uppströms DNS. Det är därför alla standardfrågor reser med **`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** med rotation `IsolateSOCKSAuth`.
+* **Varför inte? `http_proxy` direkt för DNS:**I AdGuard Home `http_proxy: socks5://127.0.0.1:9050` täcker endast HTTP-hanteringskunden (nedladdning av listor / uppdateringar); `dnsproxy` kan inte stå `socks5://` som uppströms DNS. Det är därför alla standardfrågor reser med**`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** med rotation `IsolateSOCKSAuth`.
 * **Native Domain Resolution `.onion`:**
   ```yaml
   - '[/onion/]127.0.0.1:5350'
@@ -159,7 +160,7 @@ En kontinuerlig loopövervakningsprocess som körs under `NT AUTHORITY\SYSTEM`-k
 4. Den håller `GoodbyeDPI`, `Centinela AI`, `Decoy Traffic` och, om Snort installeras, övervakar NSSM `SnortIDS` service, `C:\Snort\log\alert.ids` tillväxt / existens och `Snort_Notify_Watcher` klocka.
 
 ### 4.7. IRS skulder och säkerhetsvarningar (`Snort 2.9.x Win64 + Npcap`)
-* **Native partnerskap:** `scripts/setup-snort.ps1` distribuerar **Snort 2.9.x Win64** i passivt läge om LAN-fysisk adapter av **Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), som existerar utan konflikt med `WinDivert64.sys` (`GoodbyeDPI`) och med en automatisk avvikelse från Winpchap x86 till `legacy-x86-winpcap-bak\`.
+* **Native partnerskap:**`scripts/setup-snort.ps1` distribuerar**Snort 2.9.x Win64**i passivt läge om LAN-fysisk adapter av**Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), som existerar utan konflikt med `WinDivert64.sys` (`GoodbyeDPI`) och med en automatisk avvikelse från Winpchap x86 till `legacy-x86-winpcap-bak\`.
 *  **55 lokala regler (`config/local.rules`):** De upptäcker tillgång till övervakade domäner, CRI-pings på LAN, Nmap-skanningar (SYN / FIN / XMAS / NULL / Payload), SSH-försök (`:22` och RDP (`:3389` DNS läckage (DNS) `:53`) / DoT (`:853`), trafik `mDNS` / `LLMNR` / `NBT-NS` och attacker `WPAD`.
 * **Notifications `ntfy` DPAPI via Tor (`scripts/snort-notify.ps1`) och Rotation (`scripts/snort-logrotate.ps1`):** Vigila `alert.ids` under minsta privilegier (`S-1-5-19`), siffra URL / ämne med DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`), sanerar interna ips och roterar komprimerad inloggning på `C:\Snort\log\archive\`. En komplett guide till [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11-sv).
 
@@ -168,7 +169,7 @@ En kontinuerlig loopövervakningsprocess som körs under `NT AUTHORITY\SYSTEM`-k
 ## 5. Pensionering av Port 53 vid Windows 11 (`ipnathlp.dll`)
 
 ### Kriminalteknisk diagnos
-På Windows 11 och Windows 10, samtidigt som komponenter som **Hyper-V**, **WSL2** och **Mobile Wireless Coverage Zone (Hotspot)**, genererar operativsystemet virtuella nätverksadaptrar (som `vEthernet (Default Switch)`).
+På Windows 11 och Windows 10, samtidigt som komponenter som **Hyper-V**,**WSL2**och**Mobile Wireless Coverage Zone (Hotspot)**, genererar operativsystemet virtuella nätverksadaptrar (som `vEthernet (Default Switch)`).
 
 För att ge anslutning till dessa virtuella adaptrar, startar Windows **`SharedAccess` (**) tjänst. Det ansvariga biblioteket (`C:\Windows\System32\ipnathlp.dll`) innehåller en arkaisk proxy DNS-server som länkar till `0.0.0.0:53 UDP` med hjälp av `SO_EXCLUSIVEADDRUSE`-uttagsflaggan.
 
@@ -239,7 +240,7 @@ Installationsprogrammet ska köras i enlighet med följande:
 1. **Undvik DoH Internal Forced på Numeric IPS:**
 Chromium validerar strikt SSL-certifikat när du använder DNS-Over-HTTPS direkt. För att utnyttja fästningens Tor-rörledning på 0 ms:
    * Gå till: `Configuración` > `Privacidad y Seguridad` > `Seguridad`.
-   * I **med** säker DNS-sektion, välj **"med din nuvarande tjänsteleverantör"** (eller ta bort den för tydlig användning av `127.0.0.1` OS).
+   * I **med**säker DNS-sektion, välj**"med din nuvarande tjänsteleverantör"** (eller ta bort den för tydlig användning av `127.0.0.1` OS).
 2. **Encrypted Customer Hello (ECH):**
 Brave och Chrome har ECH stöd. Efter AdGuard Home: s upplösning av HTTPS (Type 65) förfrågningar med uppströms serverparametrar, kommer webbläsaren automatiskt förhandla ECH med stödda webbplatser (t.ex. CloudFlare och GitHub), chiffer SNI i TLS handskakning.
 3. **Återlansering av webbläsaren:**
@@ -323,7 +324,7 @@ Copy-Item "C:\AdGuardHome\AdGuardHome.yaml" "C:\AdGuardHome\AdGuardHome.backup.$
 
 ---
 
-## 11. Problemlösning Matrix (Troublehooting)
+## 11. Problemlösning Matrix (Troubleshooting)
 
 | Observerade symtom | sannolik grundorsak | Omedelbar lösning |
 | :--- | :--- | :--- |

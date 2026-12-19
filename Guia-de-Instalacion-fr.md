@@ -10,7 +10,7 @@ Ce guide décrit la procédure de déploiement de la forteresse DNS à une stati
 
 ## 📋 Exigences antérieures
 
-1. Système d'exploitation **:** Windows 11 ou 10 (64 bits).
+1. **Système d'exploitation:** Windows 11 ou 10 (64 bits).
 2. **PowerShell:** Version 5.1 (Windows) ou PowerShell 7 +.
 3. **Logiciel de base recommandé:**
    * **[AdGuard Home](https://github.com/AdguardTeam/AdguardHome/releases):** Extraire dans `C:\AdGuardHome` (déchargement et vérification automatiques (SHA-256 + Authenticode) par `INSTALAR-TODO.cmd` s'il manque).
@@ -24,7 +24,7 @@ Ce guide décrit la procédure de déploiement de la forteresse DNS à une stati
 ## Installation automatisée ⚡
 
 ### Option A - Installation à une étape (Nouveaux équipements, recommandation v2.2.110)
-Double-cliquez sur **`INSTALAR-TODO.cmd`** à la racine du dépôt: Augmente les privilèges, télécharge **AdGuard Home v1.0.0**, **Tor Expert Bundle 16.4.4** et **GoodbyeDPI 0.2.2** avec **SHA-256 set et Authenticode** coché (code 1 avorter s'ils ne correspondent pas), complète le AdGuard Home par API sans ouvrir le navigateur et en passant les mots de passe à travers la ligne de commande (fichier éphémère avec ACL `SYSTEM` / `Administradores`), en appliquant la forteresse et vérifie le résultat. Snort est facultative et elle se demande à la fin.
+Double-cliquez sur **`INSTALAR-TODO.cmd`** à la racine du dépôt : il élève les privilèges, télécharge **AdGuard Home v1.0.2**, **Tor Expert Bundle 16.0.4** et **GoodbyeDPI 0.2.2** avec **SHA-256 épinglé et Authenticode** vérifié (abandonne avec le code 1 en cas de non-concordance), termine l’assistant AdGuard Home via l’API sans ouvrir le navigateur et sans transmettre les mots de passe en ligne de commande (fichier éphémère avec ACL `SYSTEM`/`Administradores`), applique la forteresse et vérifie le résultat. Snort est facultatif et proposé à la fin.
 
 > **Security news v2.2.10:** `asistente-adguard.ps1` écrit le mot de passe réel (`$panelSecret`) dans `PANEL-CREDENCIALES.txt` avec ACL blindé et supprime la variable mémoire. `snort-notify.ps1` crée un `.curlcfg` vide, valide l'ACL avec de vrais ASI et `$LASTEXITCODE` et écrit des identifiants. Hashes SHA-256 identique repo ↔ `C:\Snort` (CRLF) et `VER_SNORT.exe` sans signe retiré `failsafe-dns.ps1` utilise la sonde UDP réelle avec 6,5 s de délai et réattente `test_fortress.ps1` supporte `-Pause` Le collecteur SHA-256 reprend à la fin. Le manuel avec `INSTALAR.cmd` reste disponible en option B.
 
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## 🧪 Contrôle d'état
 
-* **forteresse complète DNS (28 / 28 contrôles):** Double-cliquez sur **`COMPROBAR.cmd`** ou exécutez:
+* **forteresse complète DNS (28 / 28 contrôles):**Double-cliquez sur**`COMPROBAR.cmd`** ou exécutez:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-* **Snort 2.9.x IDS + forteresse à 1 clic:** Double clic **`COMPROBAR_SNORT.cmd`** (ou `GESTOR_SNORT.cmd` pour les 12 options de gestion) ou exécuter:
+* **Snort 2.9.x IDS + forteresse à 1 clic:**Double clic**`COMPROBAR_SNORT.cmd`** (ou `GESTOR_SNORT.cmd` pour les 12 options de gestion) ou exécuter:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

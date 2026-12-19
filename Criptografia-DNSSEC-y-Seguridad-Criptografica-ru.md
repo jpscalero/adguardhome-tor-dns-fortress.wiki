@@ -5,9 +5,9 @@
 > **Обновленный v2.2.10 (2026-12-18):** Криптографический мониторинг установщика (SHA-256) Authenticode `AdGuardHome.exe`), SHA-256 многообразие целостности 49 файлов в `C:\AdGuardHome` и DPAPI поколение ntfy Тема. [Языки](Idiomas-ru) [Изменить](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-В архитектуре крепости шифрование транспортного канала (DoH о Tor) разрешает **конфиденциальность** и **анонимность** но аутентичность **информация** у его источника.
+В архитектуре крепости шифрование транспортного канала (DoH о Tor) разрешает **конфиденциальность**и**анонимность**но аутентичность**информация** у его источника.
 
-Чтобы гарантировать, что никто не сможет изменить ответ DNS, система реализует **DNSSEC (расширение систем безопасности доменных имен)** и **Bugus NXDOMAIN** Модуль обнаружения.
+Чтобы гарантировать, что никто не сможет изменить ответ DNS, система реализует **DNSSEC (расширение систем безопасности доменных имен)**и**Bugus NXDOMAIN** Модуль обнаружения.
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC добавляет цифровые подписи в реестры DNS 
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Корневая зона (.) / корневой KSK (ICANN)"] -->|Подпись DS| TLD["🔑 Зона TLD (.org / .com) / ZSK / KSK зоны"]
+    TLD -->|Подпись DS| Domain["🔑 Зона домена (github.com) / публичный ключ домена"]
+    Domain -->|Подпись RRSIG| Record["📄 Записи A / AAAA / HTTPS (проверенные данные)"]
+
+    subgraph ValidacionLocal ["🛡️ Криптографическая проверка в AdGuard Home"]
+        Record -.->|Проверка RRSIG| Validator["Локальное криптографическое вычисление (enable_dnssec: true)"]
+        Validator -->|Корректная подпись| Trust["✅ Подлинно и не изменено"]
+        Validator -->|Неверная подпись / подмена| Drop["🚨 SERVFAIL (атака заблокирована)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **RRSIG (Ресурсная запись):** Содержит вычисленную цифровую подпись на наборе журналов (RRset) с использованием закрытого ключа области.
 2. **DNSKEY:** содержит открытый ключ, используемый AdGuard Home для проверки подписи `RRSIG`.
 3.  **DS (подписывающий делегацию):** The *хэш* криптографический ключ `DNSKEY` опубликовано в районе отца (например, в `.com` для домена `ejemplo.com`), создание непрерывной цепи вплоть до корневого ключа ICANN.
-4. **NSEC/NSEC3 (Next Secure Record):** Криптографическая демонстрация того, что **домена не существует**, не позволяя посредникам придумывать ответы или отменять законные домены.
+4. **NSEC/NSEC3 (Next Secure Record):**Криптографическая демонстрация того, что**домена не существует**, не позволяя посредникам придумывать ответы или отменять законные домены.
 
 ---
 
@@ -86,7 +86,7 @@ dns:
 | **DNS Plano (UDP 53)** | ❌ | ❌ | ❌ No (IP для IPS и сервера) | ❌ Нула |
 | **DNS-over-TLSDoT 853)** | ✅ TLS | ⚠️, если есть DNSSEC | ❌ No (IP для сервера) | ⚠️ Poor (порт 853 легко блокируется) |
 | **DNS-Over-HTTPSDoH 443)**| ✅ TLS | ⚠️, если есть DNSSEC | ❌ No (IP для сервера) | 🟡 Media (в сочетании с 443 веб-трафиком) |
-| **ФорталезаDoH + Тор + DNSSEC + ВВПI** | ✅ TLS + Tor | ✅ **Рипография DNSSEC** | ✅ **100% Anonymous (Tor Departure Node IP)** | ✅ **МаксимальноWinDivert Фрагментация TCP** |
+| **ФорталезаDoH + Тор + DNSSEC + ВВПI**| ✅ TLS + Tor | ✅**Рипография DNSSEC**| ✅**100% Anonymous (Tor Departure Node IP)**| ✅**МаксимальноWinDivert Фрагментация TCP** |
 
 ---
 *Обновленная документация по адресу v2.2.10 Check [Языки](Idiomas-ru) для 12 ворот и переведенных документов хранилища.*

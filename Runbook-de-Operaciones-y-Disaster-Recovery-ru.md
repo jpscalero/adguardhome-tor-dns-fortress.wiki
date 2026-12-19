@@ -2,7 +2,7 @@
 
 [Español](Runbook-de-Operaciones-y-Disaster-Recovery) · [English](Runbook-de-Operaciones-y-Disaster-Recovery-en) · [Français](Runbook-de-Operaciones-y-Disaster-Recovery-fr) · [Deutsch](Runbook-de-Operaciones-y-Disaster-Recovery-de) · [Português](Runbook-de-Operaciones-y-Disaster-Recovery-pt) · [Italiano](Runbook-de-Operaciones-y-Disaster-Recovery-it) · [Polski](Runbook-de-Operaciones-y-Disaster-Recovery-pl) · [Русский](Runbook-de-Operaciones-y-Disaster-Recovery-ru) · [中文](Runbook-de-Operaciones-y-Disaster-Recovery-zh) · [العربية](Runbook-de-Operaciones-y-Disaster-Recovery-ar) · [Ελληνικά](Runbook-de-Operaciones-y-Disaster-Recovery-el) · [Svenska](Runbook-de-Operaciones-y-Disaster-Recovery-sv)
 
-> **Updated v2.2.10 (2026-12-18):** `snort-notify` потерпел неудачу (проверьте `[WARN]` в `C:\Snort\log\notify\snort-notify.log`), толерантный Failsecure (`scripts\failsafe-dns.ps1 -DryRun -Trace`, `-Restore`), `verify_snort.ps1`, `GESTOR_SNORT.cmd` (12 опций), `integrity-check.ps1 -Create/-Verify` и внешние резервные копии перед игрой `C:\AdGuardHome` или `C:\Snort`. Языки [](Idiomas-ru) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Updated v2.2.10 (2026-12-18):** `snort-notify` потерпел неудачу (проверьте `[WARN]` в `C:\Snort\log\notify\snort-notify.log`), толерантный Failsecure (`scripts\failsafe-dns.ps1 -DryRun -Trace`, `-Restore`), `verify_snort.ps1`, `GESTOR_SNORT.cmd` (12 опций), `integrity-check.ps1 -Create/-Verify` и внешние резервные копии перед игрой `C:\AdGuardHome` или `C:\Snort`. Языки [Языки](Idiomas-ru) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 В документе описаны стандартные операционные процедуры (SOP) для ежедневного обслуживания, криптографического вращения, бинарного обновления и аварийного восстановления форта.
@@ -68,7 +68,7 @@ Start-Service AdGuardHome
 ## 🛠️ 4. Руководство по восстановлению после стихийных бедствий (Playbooks)
 
 ### Сценарий А: Налог или коррупционная ошибка YAML
-Симптомы **:** AdGuard Home не запускается и сервис дает плохое время ожидания.
+**Симптомы:** AdGuard Home не запускается и сервис дает плохое время ожидания.
 **Диагностика:**
 ```powershell
 & "C:\AdGuardHome\AdGuardHome.exe" --check-config -c "C:\AdGuardHome\AdGuardHome.yaml"
@@ -111,11 +111,11 @@ Clear-DnsClientCache
 ---
 
 ### Сценарий С: Tor SOCKS5 закрыт, цензура или истощение сокетов
-Симптомы **:** AdGuard Home активен, но консультации не решают (`SERVFAIL` непрерывный) или Tor не получает конца.
+**Симптомы:** AdGuard Home активен, но консультации не решают (`SERVFAIL` непрерывный) или Tor не получает конца.
 **Восстановление:**
 Watchdog (`watchdog.ps1`) и `fortress-analyzer.ps1` перезапускают сервисы и при необходимости переходят на настроенный запасной вариант. Для ручного вмешательства:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# Диагностика выхода Tor и управляемое включение мостов obfs4/snowflake, если провайдер блокирует Tor
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -127,16 +127,16 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 ---
 
 ### Сценарий D: Образцы браузера `ERR_ADDRESS_INVALID` на сайте Legitimer (p. 3) е. G Netflix
-Симптомы **:** `ERR_ADDRESS_INVALID` появляется при обычной загрузке других сайтов и активации сервиса `SnortIDS`.
+**Симптомы:** `ERR_ADDRESS_INVALID` появляется при обычной загрузке других сайтов и активации сервиса `SnortIDS`.
 **Диагностика и решение:**
 **Snort работает в пассивном режиме IDS и никогда не блокирует веб-трафик.** Эта ошибка возникает, когда AdGuard Home отвечать `0.0.0.0` Поскольку сервис заблокирован в `filtering.blocked_services.ids` или обычай `C:\AdGuardHome\AdGuardHome.yaml` Правило:
-1. Проверьте `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) или веб-панель `http://127.0.0.1` > **Filters** > **Closed Services**.
+1. Проверьте `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) или веб-панель `http://127.0.0.1` > **Filters**>**Closed Services**.
 2. Сложите сервис или добавьте исключение **таможенные правила** бегать `Clear-DnsClientCache`.
 
 ---
 
 ### Сценарий E: Отключение интернета в университете, создание портала или использование VPN + DNS
-Если ноутбук теряет свою сеть в университете (*eduroam*, закрытый портал, брандмауэр, блокирующий Tor) или при активации VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *PrononVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` сила `127.0.0.1` на VPN-интерфейсе и правила WFP блокируют `:53` / NRPT или `HaGeZi filter_52` блокируют VPN-сервер, ознакомьтесь с полной плейбуком сосуществования и четкой временной паузой в **[Rees-Universitary-VPN- и -Course-from -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-ru)**.
+Если ноутбук теряет свою сеть в университете (*eduroam*, закрытый портал, брандмауэр, блокирующий Tor) или при активации VPN (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *ProtonVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` сила `127.0.0.1` на VPN-интерфейсе и правила WFP блокируют `:53` / NRPT или `HaGeZi filter_52` блокируют VPN-сервер, ознакомьтесь с полной плейбуком сосуществования и четкой временной паузой в **[Rees-Universitary-VPN- и -Course-from -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-ru)**.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. Проверка на отсутствие доверия (проверить, что нет ничего ложного)
 
-Чтобы проверить из внешних внутренних наборов, что каждый блок, анонимиза, обнаруживает в `alert.ids` и ауторектиматизирует с фактическими неисправностями, проверьте 8 эмпирических и разрушительных тестов в **[Verificaciones -Jero-Consuanza - и -](Verificacion-Cero-Confianza-y-Auditorias-ru)** Audits.
+Чтобы проверить вне внутренних наборов тестов, что всё блокируется, анонимизируется, обнаруживается в `alert.ids` и самовосстанавливается после реальных сбоев, см. 8 эмпирических и разрушительных тестов в **[Проверка Zero Trust и аудит](Verificacion-Cero-Confianza-y-Auditorias-ru)**.
 
 ---
 *Обновленная документация по адресу v2.2.10 Check [Языки](Idiomas-ru) для 12 ворот и переведенных документов хранилища.*

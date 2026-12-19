@@ -11,7 +11,7 @@ That article document the low-level technical procedure to solve the collision b
 
 ## 🔍 Problem description
 
-On Windows 11, the `SharedAccess` (Internet Sharing) system service is consistently initiated by the **Host Network Service (`hns`)** or by the **Default Switch from Hyper-V** (`vEthernet (Default Switch)`).
+On Windows 11, the `SharedAccess` (Internet Sharing) system service is consistently initiated by the **Host Network Service (`hns`)**or by the**Default Switch from Hyper-V** (`vEthernet (Default Switch)`).
 
 The `C:\Windows\System32\ipnathlp.dll` library starts a proxy DNS server at `0.0.0.0:53 UDP` with the `SO_EXCLUSIVEADDRUSE` directive.
 

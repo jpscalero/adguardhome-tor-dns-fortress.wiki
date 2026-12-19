@@ -5,9 +5,9 @@
 > **Aktualisiert v2.2.10 (2026-12-18):** kryptographische Überwachung des Installationsprogramms (SHA-256 und Authenticode `AdGuardHome.exe`), SHA-256 Integrität Mannigfaltigkeit von 49 Dateien in `C:\AdGuardHome` und DPAPI Generation von ntfy Thema. [Sprachen](Idiomas-de) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-In der Architektur der Festung löst die Verschlüsselung des Transportkanals (DoH über Tor) **Vertraulichkeit** und **Anonymität**, aber die **Authentizität** Informationen an seiner Quelle.
+In der Architektur der Festung löst die Verschlüsselung des Transportkanals (DoH über Tor) **Vertraulichkeit**und**Anonymität**, aber die**Authentizität** Informationen an seiner Quelle.
 
-Um sicherzustellen, dass niemand die DNS-Antwort verfälschen kann, implementiert das System **DNSSEC (Domain Name System Security Extensions)** und ein **Bugus NXDOMAIN** Erkennungsmodul.
+Um sicherzustellen, dass niemand die DNS-Antwort verfälschen kann, implementiert das System **DNSSEC (Domain Name System Security Extensions)**und ein**Bugus NXDOMAIN** Erkennungsmodul.
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC fügt DNS-Registern digitale Signaturen hinzu, die auf asymmetrischer Sch
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Root-Zone (.) / Root-KSK (ICANN)"] -->|DS-Signatur| TLD["🔑 TLD-Zone (.org / .com) / Zonen-ZSK / KSK"]
+    TLD -->|DS-Signatur| Domain["🔑 Domain-Zone (github.com) / öffentlicher Domain-Schlüssel"]
+    Domain -->|RRSIG-Signatur| Record["📄 A- / AAAA- / HTTPS-Einträge (verifizierte Daten)"]
+
+    subgraph ValidacionLocal ["🛡️ Kryptografische Validierung in AdGuard Home"]
+        Record -.->|RRSIG-Prüfung| Validator["Lokale kryptografische Berechnung (enable_dnssec: true)"]
+        Validator -->|Gültige Signatur| Trust["✅ Authentisch und unverändert"]
+        Validator -->|Ungültige Signatur / Manipulation| Drop["🚨 SERVFAIL (Angriff blockiert)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **RRSIG (Resource Record Signatur):** Enthält eine berechnete digitale Signatur in einem Satz von Protokollen (RRset) unter Verwendung des privaten Schlüssels des Bereichs.
 2. **DNSKEY:** enthält den öffentlichen Schlüssel, der von AdGuard Home zur Validierung der `RRSIG`-Signatur verwendet wird.
 3. **DS (Unterzeichner der Delegation):** Der *Hash* kryptographische Schlüssel `DNSKEY` veröffentlicht im Vaterbereich (e). g. in `.com` für Domäne `ejemplo.com`), Erstellen einer ununterbrochenen Kette bis zum Wurzelschlüssel von ICANN.
-4. **NSEC / NSEC3 (Nächster Secure Record):** Eingedrungene kryptographische Demonstration, dass eine **-Domäne nicht existiert**, was Intermediäre daran hindert, Antworten zu erfinden oder legitime Domänen abzuschaffen.
+4. **NSEC / NSEC3 (Nächster Secure Record):**Eingedrungene kryptographische Demonstration, dass eine**-Domäne nicht existiert**, was Intermediäre daran hindert, Antworten zu erfinden oder legitime Domänen abzuschaffen.
 
 ---
 
@@ -86,7 +86,7 @@ dns:
 | **DNS Plano (UDP 53)** | ❌ Nr. | ❌ Nr. | ❌ No (IP ausgesetzt IPS und Server) | ❌ |
 | **DNS-over-TLS (DoT 853)** | ✅ | ⚠️ Nur wenn es DNSSEC gibt | ❌-Nr. (IP ausgesetzt Server) | ⚠️ Arm (Port 853 leicht blockiert) |
 | **DNS-Over-HTTPSDoH 443)**| ✅ | ⚠️ Nur wenn es DNSSEC gibt | ❌-Nr. (IP ausgesetzt Server) | 🟡 Media (gemischt mit 443 Web-Traffic) |
-| **FortalezaDoH + Tor + DNSSEC + BIPI** | ✅ TLS + Tor | ✅ **Riptographie DNSSEC** | ✅ **100% Anonym (Tor Departure Node IP)** | ✅ **HöchstwertWinDivert Fragmentierung TCP** |
+| **FortalezaDoH + Tor + DNSSEC + BIPI**| ✅ TLS + Tor | ✅**Riptographie DNSSEC**| ✅**100% Anonym (Tor Departure Node IP)**| ✅**HöchstwertWinDivert Fragmentierung TCP** |
 
 ---
 *Aktualisierte Dokumentation unter v2.2.10 Check [Sprachen](Idiomas-de) für die 12 Gates und übersetzten Repository-Dokumente.*

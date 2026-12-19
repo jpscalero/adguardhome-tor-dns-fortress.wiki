@@ -14,50 +14,50 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as 💻 Aplicación / Navegador
+    participant App as 💻 应用程序 / 浏览器
     participant AGH as 🛡️ AdGuard Home (127.0.0.1:53)
-    participant Cache as ⚡ RAM Optimistic Cache
-    participant AI as 🤖 Centinela AI (Gemini vía Tor)
-    participant Bridge as 🔐 Puente DoH/Tor (:5336 / Unbound :5335)
+    participant Cache as ⚡ 乐观 RAM 缓存
+    participant AI as 🤖 AI 哨兵（Gemini 经 Tor）
+    participant Bridge as 🔐 DoH/Tor 桥接 (:5336 / Unbound :5335)
     participant TorSocks as 🧅 Tor SOCKS5 (127.0.0.1:9050)
     participant TorDNS as 🧅 Tor DNSPort (127.0.0.1:5350)
     participant GDPI as ⚡ GoodbyeDPI (WinDivert64.sys)
     participant Snort as 🔎 Snort 2.9.x IDS (Npcap)
-    participant TorExit as 🌐 Nodos de Salida Tor
-    participant Upstream as 🌍 DoH Neutrales (Quad9 / Cloudflare)
+    participant TorExit as 🌐 Tor 出口节点
+    participant Upstream as 🌍 中立 DoH（Quad9 / Cloudflare）
 
-    App->>AGH: Consulta DNS UDP (ej. github.com o servicio.onion)
-    alt Dominio .onion (Servicio Oculto Dark Web)
-        AGH->>TorDNS: Enruta consulta hacia 127.0.0.1:5350
-        TorDNS-->>AGH: Devuelve IP virtual sintética (10.192.0.0/10)
-        AGH-->>App: Entrega IP virtual mapeada para navegación anónima
-    else Dominio en Caché RAM
-        AGH->>Cache: Búsqueda en memoria
-        Cache-->>AGH: Registro A/HTTPS válido
-        AGH-->>App: Respuesta Instantánea (0 ms)
-        Note over AGH,Upstream: Si el TTL expiró, refresca en segundo plano vía Tor
-    else Dominio Nuevo (Sin Caché)
-        AGH->>AI: Inspección heurística y filtrado por listas negras
-        alt Dominio Malicioso / DGA / Telemetría
-            AGH-->>App: NXDOMAIN / 0.0.0.0 (Bloqueado)
-        else Dominio Legítimo
-            AGH->>Bridge: Consulta DoH local o Unbound recursivo (:5335)
+    App->>AGH: UDP DNS 查询（例如 github.com 或 service.onion）
+    alt .onion 域名（暗网隐藏服务）
+        AGH->>TorDNS: 将查询路由到 127.0.0.1:5350
+        TorDNS-->>AGH: 返回合成虚拟 IP (10.192.0.0/10)
+        AGH-->>App: 返回映射的虚拟 IP 以匿名浏览
+    else 域名在 RAM 缓存中
+        AGH->>Cache: 内存查找
+        Cache-->>AGH: 有效的 A/HTTPS 记录
+        AGH-->>App: 即时响应 (0 ms)
+        Note over AGH,Upstream: 若 TTL 过期，经 Tor 在后台刷新
+    else 新域名（未缓存）
+        AGH->>AI: 启发式检测与黑名单过滤
+        alt 恶意 / DGA / 遥测域名
+            AGH-->>App: NXDOMAIN / 0.0.0.0（已拦截）
+        else 合法域名
+            AGH->>Bridge: 本地 DoH 查询或递归 Unbound (:5335)
             Bridge->>TorSocks: EDNS0 Padding RFC 8467 + IsolateSOCKSAuth
-            TorSocks->>GDPI: Flujo TCP local hacia Guard Nodes de Tor
-            GDPI->>TorExit: Evasión de DPI en kernel (fragmentación SNI / TCP)
-            TorExit->>Upstream: Entrega consulta cifrada DoH
-            Upstream-->>TorExit: Respuesta DoH con firma DNSSEC
-            TorExit-->>TorSocks: Retorna por el circuito de 3 saltos
-            TorSocks-->>Bridge: Respuesta verificada
-            Bridge-->>AGH: Devuelve respuesta limpia
-            AGH->>Cache: Almacena en RAM (32 MB / TTL optimista)
-            AGH-->>App: Entrega dirección IP verificada al cliente
+            TorSocks->>GDPI: 发往 Tor 守卫节点的本地 TCP 流
+            GDPI->>TorExit: 内核 DPI 规避（SNI / TCP 分段）
+            TorExit->>Upstream: 发送加密 DoH 查询
+            Upstream-->>TorExit: 带 DNSSEC 签名的 DoH 响应
+            TorExit-->>TorSocks: 经 3 跳回路返回
+            TorSocks-->>Bridge: 已验证的响应
+            Bridge-->>AGH: 返回干净响应
+            AGH->>Cache: 存入 RAM（32 MB / 乐观 TTL）
+            AGH-->>App: 向客户端交付已验证的 IP 地址
         end
     end
 
-    Note over GDPI,Snort: Capa pasiva Npcap (sin interferir con WinDivert ni puerto 53)
-    Snort-->>Snort: Detecta escaneos Nmap, SSH/RDP, WPAD y fugas :53/:853
-    Snort->>TorSocks: Envía alertas ntfy DPAPI sanitizadas (snort-notify.ps1)
+    Note over GDPI,Snort: 被动 Npcap 层（不干扰 WinDivert 或 53 端口）
+    Snort-->>Snort: 检测 Nmap、SSH/RDP 扫描、WPAD 及 :53/:853 泄漏
+    Snort->>TorSocks: 发送脱敏的 DPAPI ntfy 告警 (snort-notify.ps1)
 ```
 
 ---
@@ -80,7 +80,7 @@ sequenceDiagram
 * 使用`WinDivert.sys`驱动程序,选择向Tor的*Guard Nodes*(*Server Name*)发送的TCP包.
 * IPS的被动式IPS审查系统无法重建破碎的套件并允许连接.
 
-### 4. 填充、撤离和匿名运输层(`doh-tor-bridge.js`, Unbound 页:1
+### 4. 加密传输、规避与匿名化层（`doh-tor-bridge.js`、Unbound 和 Tor）
 * 任何上游请求都默认通过本地桥**DoH / Tor(`127.0.0.1:5336`)**前往`socks5://127.0.0.1:9050`,没有独特的`User-Agent`,其中**EDNS0 磅RFC 8467**(128字节区块)和SOCKS5证书每10分钟旋转一次(`IsolateSOCKSAuth`). 可选,`privacy`简介授权使用**Unbound(`127.0.0.1:5335`)**.
 * **流动和控制隔离认证:**与`IsolateDestAddr IsolateDestPort`和`CookieAuthentication 1`在`ControlPort 9051`,每个DoH解析器使用独立的Tor电路,局部监测咨询受到限制.
 * **本地隐藏服务解析:**问讯到`.onion`域被重定向到`127.0.0.1:5350`,Tor在`10.192.0.0/10`子网络中动态生成一个虚拟IP映射与`AutomapHostsOnResolve 1`.

@@ -20,7 +20,7 @@ Entropia de Shannon mede a taxa de aleatoriedade ou transtorno de informação e
 
 $H (X) = -\ soma   {i = 1} ^ {n} P (x   i)\ log   2 P (x   i) $
 
-* Domínios Humanos Legais **:** tem estruturas lexicais legíveis (e. g. `wikipedia.org`, `github.com`) com uma entropia típica entre $2.1 e $3.2.
+* **Domínios Humanos Legais:** tem estruturas lexicais legíveis (e. g. `wikipedia.org`, `github.com`) com uma entropia típica entre $2.1 e $3.2.
 * Domínios **DGA / Malware:** pseudo- cadeias aleatórias (e. g. `x7k9p2mqz1b4.com`, `a99fd83b2c1.biz`) com uma entropia tipicamente acima de $3,85.
 * Extração de domínio inteligente do Apex do **(`extractApexLabel`):** Ao contrário de algoritmos ingênuos que inspecionam o primeiro subdomínio (liderando a plataformas de nuvem falsas positivas, como Cloud Run, AWS ou Azure que atribuem hash ids aos containers), o Sentinel remove o domínio raiz registrável real (SLD) considerando ccTLDs (`.co.uk`, `.com.es`, etc).
 
@@ -35,7 +35,7 @@ $$\ sigma =\ sqrt (# frac {1} {N}\ soma   {i = 1} {N} (\ Delta t   i -\ bar {t})
 
 ### C Arbitragem contextual com AI Gemini
 Quando um domínio é listado como suspeito de alta entropia ou baliza periódica:
-1. **** desbloqueado: O domínio e suas métricas são enviados para a API **Gemini AI** (roteada através de Tor SOCKS5 quando `AI_USE_TOR=1` com DPAPI chave de criptografia API `config/.env`) usando um alerta analista forense ameaça.
+1. **desbloqueado:**O domínio e suas métricas são enviados para a API**Gemini AI** (roteada através de Tor SOCKS5 quando `AI_USE_TOR=1` com DPAPI chave de criptografia API `config/.env`) usando um alerta analista forense ameaça.
 2. **Cloud Infrastructure Consciousness**: O modelo distingue os legítimos poços de nuvem (Cloud Run, Azure, AWS, CDNs) e os domínios de malware genuínos.
 3. **Bloqueio cirúrgico**: Somente se o modelo confirmar o veredicto como `MALICIOUS`, a regra de bloqueio quente (`||dominio^`) será injetada no AdGuard Home usando sua API.
 4. **Red Tor (`.onion`)** exclusão: Os domínios Tor v3 (56 poços aleatórios de caracteres) são omitidos pelo design para evitar falsos positivos ao navegar na Dark Web.
@@ -50,8 +50,8 @@ Mesmo usando DNS criptografado em Tor, um observador de rede com acesso a teleco
 
 ### Como ele opera a isca
 1. Catálogo **de Domínios Benignes:** contém mais de 50 destinos respeitados e de melhor reputação (universidades internacionais, projetos de software livre, agências espaciais como NASA / ESA, museus e consórcios padrão como IETF e W3C).
-2. **Jitter Dynamic Anti- Finger: Os inquéritos** não são transmitidos em intervalos regulares. Cada programa de solicitação segue o seguinte com um atraso aleatório consistente entre **20 e 55 segundos**.
-3. Ganho de presença do **:** O ruído sintético termina com pedidos reais e os impede de navegar e impedi-los de inferir assim que enfrentam o computador.
+2. **Jitter Dynamic Anti- Finger: Os inquéritos**não são transmitidos em intervalos regulares. Cada programa de solicitação segue o seguinte com um atraso aleatório consistente entre**20 e 55 segundos**.
+3. **Ganho de presença:** O ruído sintético termina com pedidos reais e os impede de navegar e impedi-los de inferir assim que enfrentam o computador.
 
 ---
 

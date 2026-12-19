@@ -17,8 +17,8 @@
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA 计划(莫维斯塔/沃达丰)** | 12米 - 28米) | 🔴 Nil (斯皮亚多) | 快速但拦截和审查。 |
 | **DNS 公营公司(CloudFlare 1.1.1.1)** | 14米 - 35米) | 南🟡(DoH) | 快 但你的IP在Cloudflare注册了 |
-| **福塔莱萨: 仙女缓存(通过 Tor 第一次访问)** | 160毫秒 - 290毫秒 | 🟢 **最大** 最大 | 初始登录时只略微延迟~0.2s. |
-| **福塔莱萨:** | **0毫秒 - 2毫秒** | 🟢 **最大** 最大 | **即时.** 比IAPA自己的DNS更快. |
+| **福塔莱萨: 仙女缓存(通过 Tor 第一次访问)**| 160毫秒 - 290毫秒 | 🟢**最大** 最大 | 初始登录时只略微延迟~0.2s. |
+| **福塔莱萨:**|**0毫秒 - 2毫秒**| 🟢**最大**最大 |**即时.** 比IAPA自己的DNS更快. |
 
 ---
 
@@ -33,21 +33,21 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 浏览器 (Brave / Chrome / Firefox)
+    participant RAM as ⚡ RAM 缓存 (AdGuard Home)
+    participant Tor as 🧅 Tor 网络（3 跳）
+    participant Upstream as 🌍 DoH 服务器
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: 查询 'wikipedia.org'（TTL 已过期）
+    RAM-->>Browser: 🚀 返回内存中的记录 (0 ms)
+    Note over Browser: 网页立即开始加载
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: 后台进程（异步）
+    RAM->>Tor: 并行刷新查询
+    Tor->>Upstream: 加密 DoH 请求
+    Upstream-->>Tor: 新 TTL 与 DNSSEC 签名
+    Tor-->>RAM: 更新 RAM 中的记录
     end
 ```
 
@@ -69,7 +69,7 @@ sequenceDiagram
 | **座椅交通(`decoy_dns.js`)** | ~ 20 MB - 28 MB | 0.0% | 0.1% |
 | **监视犬 + 分析器 (`watchdog.ps1`)** | ~ 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + 监视器(可选)** | ~ 25 MB - 45 MB | 0.1% | 0.5% |
-| **太福塔莱萨公司** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **太福塔莱萨公司**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > 整个防御套件的总内存消耗量大约等于**的消耗量一个**网页浏览器标签,这使得套件即使使用微小的硬件(4GB或8GB RAM)也完全可行.

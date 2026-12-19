@@ -2,7 +2,7 @@
 
 [Español](Hardening-Navegadores-y-Sistemas) · [English](Hardening-Navegadores-y-Sistemas-en) · [Français](Hardening-Navegadores-y-Sistemas-fr) · [Deutsch](Hardening-Navegadores-y-Sistemas-de) · [Português](Hardening-Navegadores-y-Sistemas-pt) · [Italiano](Hardening-Navegadores-y-Sistemas-it) · [Polski](Hardening-Navegadores-y-Sistemas-pl) · [Русский](Hardening-Navegadores-y-Sistemas-ru) · [中文](Hardening-Navegadores-y-Sistemas-zh) · [العربية](Hardening-Navegadores-y-Sistemas-ar) · [Ελληνικά](Hardening-Navegadores-y-Sistemas-el) · [Svenska](Hardening-Navegadores-y-Sistemas-sv)
 
-> **Updated v2.2.10 (2026-12-18):** Проверяется сеть хоста Hardening: `EnableMulticast=0` (LLMNR), `AutoDetect=0`/WPAD и `NetbiosOptions=2` в активных адаптерах; Snort оповещает `1000060` - `1000062` / `1000070` поступают из синтетических `verify_snort.ps1` и mDNS из другого оборудования LAN, они показаны нескрытыми и имеют фильтр `threshold.conf` (300 с / 120 с). Языки [](Idiomas-ru) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Updated v2.2.10 (2026-12-18):** Проверяется сеть хоста Hardening: `EnableMulticast=0` (LLMNR), `AutoDetect=0`/WPAD и `NetbiosOptions=2` в активных адаптерах; Snort оповещает `1000060` - `1000062` / `1000070` поступают из синтетических `verify_snort.ps1` и mDNS из другого оборудования LAN, они показаны нескрытыми и имеют фильтр `threshold.conf` (300 с / 120 с). Языки [Языки](Idiomas-ru) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 Для архитектуры DNS, такой как **AdGuard Home + Tor** для достижения максимального потенциала конфиденциальности и безопасности, местные клиенты (операционная система и веб-браузеры) должны быть правильно настроены, чтобы избежать вторичных каналов выхода (побочные каналы *утечка*).
@@ -56,14 +56,14 @@ Clear-DnsClientCache
 Браузеры на основе хрома имеют расширенную асинхронную сеть (`BuiltInDnsClient`) для координации с локальной крепостью.
 
 ### А. Безопасная оптимальная настройка DNS в браузере
-* Перейти к: **** конфигурация`brave://settings/security` или `chrome://settings/security`).
+* Перейти к:  **конфигурация**`brave://settings/security` или `chrome://settings/security`).
 * В разделе **используйте DNS Secure**:
-  * Рекомендуемый вариант **:** Выберите **«с вашим текущим поставщиком услуг»**.
+  * **Рекомендуемый вариант:**Выберите**«с вашим текущим поставщиком услуг»**.
 *Почему?*, который делегирует разрешение операционной системе (`127.0.0.1:53`), используя AdGuard Home, оптимистичную оперативную память (0 мс), туннель Tor и AI Sentinel.
   * **EVITAR:** вручную настраивает `https://127.0.0.1/dns-query` в браузере, если не был выдан и импортирован локальный SSL-сертификат с расширением SAN, характерным для IP-адреса `127.0.0.1`. Сложите DoH в числовой IP без заверения SAN, чтобы вызвать блокаду `DNS_PROBE_POSSIBLE`.
 
 ### Б. Зашифровать клиент Hello (ECH)
-ECH фигурирует доменное имя (SNI) во время *рукопожатие* TLS 1.3 не позволяет посредникам узнать, к какому серверу вы подключаетесь.
+ECH шифрует имя домена (SNI) во время начального *рукопожатия* TLS 1.3, не позволяя посредникам в физической сети узнать, к какому серверу вы подключаетесь.
 * Чтобы проверить, есть ли у вашего браузера активный ECH: Перейдите в `https://crypto.cloudflare.com/cdn-cgi/trace` и получите линию `sni=encrypted`.
 * В крепости AdGuard Home разрешает и доставляет DNS **Type 65 (HTTPS / SVCB)**, необходимый для переговоров ECH без вмешательства в шифрование.
 
@@ -94,9 +94,9 @@ Firefox использует независимую сеть (Necko) с расш
 
 Установщик форта автоматизирует все эти меры без применения ручных изменений по одному:
 
-*  `scripts\harden-network-protocols.ps1`: деактивирован **LLMNR**, **TCP/IP NetBIOS**, **WPAD** (`AutoDetect = 0` + `DisableWpad = 1`) и **SMBv1** Все активные интерфейсы.
-* `scripts\harden-browser-doh.ps1`: с политиками DoH и **Chrome**, **Edge** и **Brave** для предотвращения обхода ** AdGuard Home + Tor.
-* `scripts\harden-browser-privacy.ps1`нормализует *отпечатки пальцев*Политика телеметрии и изоляции в браузерах.
+* `scripts\harden-network-protocols.ps1`: отключает **LLMNR**, **NetBIOS over TCP/IP**, **WPAD** (`AutoDetect=0` + `DisableWpad=1`) и **SMBv1** на всех активных интерфейсах.
+* `scripts\harden-browser-doh.ps1`: блокирует встроенный DoH в **Chrome**, **Edge** и **Brave** политиками реестра, чтобы предотвратить обход AdGuard Home + Tor.
+* `scripts\harden-browser-privacy.ps1`: нормализует *fingerprinting*, телеметрию и политики изоляции в браузерах.
 * **пассивный сетевой аудит с использованием идентификаторов Snort 2.9.x`config/local.rules`):** Даже если хозяин имеет LLMNR / NBT-NS / WPAD отключены, другие устройства LAN могут `mDNS` (`5353`), `LLMNR` (`5355`), `NBT-NS` (`137` / `138`или `wpad` Снорт записывает эти события на `C:\Snort\log\alert.ids` (`SID 1000060` - `1000071`) подтвердить в режиме реального времени, что в локальной сети отсутствуют утечки или активные суплантации.
 
 Если вы предпочитаете повторно использовать только ужесточение протоколов Windows от PowerShell в качестве Администратора:

@@ -5,7 +5,7 @@
 > **Aktualisiert v2.2.10 (2026-12-18):** Unitary Suite mit 32 Tests ohne Netzwerk (`npm test`) und Live Suite mit 28 Checks (`test_fortress.ps1`); `snort-notify.ps1` nennt jeden Tor-Versuch bei 8 s und Anwendung Backoff von 60 s. · [Sprachen](Idiomas-de) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Es wird oft falsch angenommen, dass das Routing von DNS durch das Tor-Netzwerk das Web-Browsing-Erlebnis beeinträchtigt. Das Papier legt die tatsächlichen Leistungsmetriken, den Verbrauch von Hardwareressourcen und die **Gaple- und Asynchrone**-Technologien fest, die Antworten bei **0 ms** erhalten können.
+Es wird oft falsch angenommen, dass das Routing von DNS durch das Tor-Netzwerk das Web-Browsing-Erlebnis beeinträchtigt. Das Papier legt die tatsächlichen Leistungsmetriken, den Verbrauch von Hardwareressourcen und die **Gaple- und Asynchrone**-Technologien fest, die Antworten bei**0 ms** erhalten können.
 
 ---
 
@@ -17,8 +17,8 @@ Folgende Messungen wurden mit einer Standardfaseroptik (1 Gbps) Verbindung unter
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 Nil (Spiado) | Schnell, aber abgefangen und zensiert. |
 | **DNS Public Corporate (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | Süd-🟡 (DoH) | Schnell, aber Ihre IP ist bei Cloudflare registriert. |
-| **Fortaleza: Fairy Cache (Erster Zugang über Tor)** | 160 ms - 290 ms | 🟢 **Maximal** | Eine leichte Verzögerung von ~ 0,2s nur beim ersten Login. |
-| **Fortaleza:** | **0 ms - 2 ms** | 🟢 **Maximal** | **Instant.** schneller als IAPAs eigenes DNS. |
+| **Fortaleza: Fairy Cache (Erster Zugang über Tor)**| 160 ms - 290 ms | 🟢**Maximal** | Eine leichte Verzögerung von ~ 0,2s nur beim ersten Login. |
+| **Fortaleza:**|**0 ms - 2 ms**| 🟢**Maximal**|**Instant.** schneller als IAPAs eigenes DNS. |
 
 ---
 
@@ -33,25 +33,25 @@ Bei **Fortaleza AdGuard Home + Tor**:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 Browser (Brave / Chrome / Firefox)
+    participant RAM as ⚡ RAM-Cache (AdGuard Home)
+    participant Tor as 🧅 Tor-Netzwerk (3 Hops)
+    participant Upstream as 🌍 DoH-Server
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Abfrage 'wikipedia.org' (TTL abgelaufen)
+    RAM-->>Browser: 🚀 Liefert Eintrag aus dem Speicher (0 ms)
+    Note over Browser: Webseite beginnt sofort zu laden
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Hintergrundprozess (asynchron)
+    RAM->>Tor: Parallele Aktualisierungsabfrage
+    Tor->>Upstream: Verschlüsselte DoH-Anfrage
+    Upstream-->>Tor: Neues TTL und DNSSEC-Signatur
+    Tor-->>RAM: Aktualisiert RAM-Eintrag
     end
 ```
 
-**Ergebnis:** Benutzer **erfährt niemals die Verzögerung von Tor** in den Domains, die Sie normalerweise besuchen. Die täglich empfundene Latenz ist **0 Milliegonds**.
+**Ergebnis:**Benutzer**erfährt niemals die Verzögerung von Tor**in den Domains, die Sie normalerweise besuchen. Die täglich empfundene Latenz ist**0 Milliegonds**.
 
 ---
 
@@ -64,12 +64,12 @@ Die Architektur ist so konzipiert, dass sie einen nicht wahrnehmbaren Hintergrun
 | **AdGuard Home Kern** | ~ 55 MB - 75 MB | 0.0% | 0.4% - 1.2% |
 | **Brücke DoH / Tor (`doh-tor-bridge.js`)** | ~ 15 MB - 22 MB | 0.0% | 0.2% |
 | **Tor Win32 Service** | ~ 25 MB - 35 MB | 0.0% | 0.2% - 0.8% |
-| **GoodbyeDPI Fahrer (WinDivert)** | ~ 12 MB - 18 MB | 0.0% | 0.1% |
+| **GoodbyeDPI Treiber (WinDivert)** | ~ 12 MB - 18 MB | 0.0% | 0.1% |
 | **Sentinel AI`ai_dns_guard.js`)** | ~ 30 MB - 40 MB | 0.1% | 0.5% |
 | **Sitzplatzverkehr`decoy_dns.js`)** | ~ 20 MB - 28 MB | 0.0% | 0.1% |
 | **Watchdog + Analysator`watchdog.ps1`)** | ~ 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Watcher (optional)** | ~ 25 MB - 45 MB | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINADA** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINADA**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > Der Gesamtspeicherverbrauch der gesamten Verteidigungssuite entspricht ungefähr dem Verbrauch von **einer einzigen**-Webbrowser-Registerkarte, wodurch die Suite auch mit bescheidener Hardware (4 GB oder 8 GB RAM) perfekt machbar ist.

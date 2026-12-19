@@ -13,11 +13,11 @@
 
 ```mermaid
 flowchart TD
-    Red["🏫 Red Universitaria / VPN"] --> Gate{"¿Portal cautivo o bloqueo Tor/53?"}
-    Gate -->|"Portal cautivo / Sin internet previo"| Fail1["⚠️ Failsafe ve 127.0.0.1:53 TCP vivo<br/>No pasa a EMERGENCIA; Firewall bloquea :53 DHCP"]
-    Gate -->|"Firewall NGFW bloquea Tor o UDP :53"| Fail2["⚠️ Tor 9050 o Unbound 5335 bloqueados<br/>Puente 5336 devuelve SERVFAIL"]
-    Gate -->|"VPN Split-DNS o Kill-Switch activa"| Fail3["⚠️ failsafe/analyzer fuerzan 127.0.0.1 en NIC VPN<br/>Bloqueo :53/NRPT rompe intranet o Kill-Switch"]
-    Gate -->|"Filtro HaGeZi + GoodbyeDPI MTU"| Fail4["⚠️ filter_52 bloquea host VPN o WinDivert<br/>fragmenta paquetes con MTU bajo"]
+    Red["🏫 大学网络 / VPN"] --> Gate{"强制门户还是 Tor/53 被封锁？"}
+    Gate -->|"强制门户 / 之前无法上网"| Fail1["⚠️ Failsafe 发现 127.0.0.1:53 TCP 存活<br/>不进入 EMERGENCY；防火墙封锁 :53 DHCP"]
+    Gate -->|"NGFW 防火墙封锁 Tor 或 UDP :53"| Fail2["⚠️ Tor 9050 或 Unbound 5335 被封锁<br/>桥接 5336 返回 SERVFAIL"]
+    Gate -->|"Split-DNS VPN 或终止开关启用"| Fail3["⚠️ failsafe/analyzer 在 VPN 网卡上强制 127.0.0.1<br/>:53/NRPT 封锁导致内网或终止开关中断"]
+    Gate -->|"HaGeZi 过滤 + GoodbyeDPI MTU"| Fail4["⚠️ filter_52 封锁 VPN 主机，或 WinDivert 在低 MTU 下分片数据包"]
 ```
 
 ---
@@ -45,7 +45,7 @@ flowchart TD
 
 ## 3个 案例B: 法院使用VPN + 堡垒在大学或公司的DNS
 
-当激活 a **虚拟网络** (大学为 *Cisco AnyConnect 游戏*, *全球保护组织*, *堡垒*, *打开VPN*, *线导* 或商业 *穆尔瓦德*, *PrononVPN 计划*, *缩放* 页:1 **堡垒** 交互 **7个同时处理的案件** 这切断了内联网和互联网:
+启用 **VPN**（高校常用 *Cisco AnyConnect*、*GlobalProtect*、*FortiClient*、*OpenVPN*、*WireGuard*，商业常用 *Mullvad*、*ProtonVPN*、*Tailscale*）叠加在 **Fortress** 之上时，**七个原因会同时出现**，切断内网和外网：
 
 1. **VPN 虚拟适配器劫持 `failsafe-dns.ps1` 和 `fortress-analyzer.ps1`**:
    - 两者 `Get-TargetAdapters` (`failsafe-dns.ps1` 作为 `Get-FortressAdapters` (`fortress-analyzer.ps1` 选择 **全部** 适配器(`Get-NetAdapter -IncludeHidden`)与不包含 IP 的 IP `*Loopback*`,捕获 VPN 虚拟卡(`Wintun`, `TAP-Windows`, `WireGuard`, `AnyConnect`, `FortiSSL`, `Tailscale`).
@@ -60,7 +60,7 @@ flowchart TD
 5. **超声波反射和 `5s` 报告 `12s`** 电路重置:
    - 连接 VPN 更改 Windows 默认链接门 `tor.exe` (`9050`电路成为孤儿,必须重建为3 *跳转到内部* 从地道(10-30秒)上, `upstream_timeout: 5s` 在AdGuard公司削减之前的请求 `12s` 从 `doh-tor-bridge.js` 桥。
 6. **由 `GoodbyeDPI` + MTU 从 VPN** 减少:
-   - WireGuard(`MTU ~1420`)和OpenVPN / IPsec(`MTU 1280–1380`)与`WinDivert`的零碎/更改包冲突,阻断了*握手* TLS.
+   - WireGuard（`MTU ~1420`）和 OpenVPN/IPsec（`MTU 1280–1380`）会与 `WinDivert` 分片/修改后的数据包冲突，阻断 TLS *握手*。
 7. **`VirtualAddrNetworkIPv4 10.192.0.0/10`与Tor**的碰撞:
    - 时 `config/torrc.template`, `.onion` 绘制为 `10.192.0.0/10`。如果大学网络或 VPN 池在 `10.192.0.0` - `10.255.255.255`,本地路线和Tor路线重叠。
 
@@ -148,7 +148,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 
 | 原因 | 症状 | 技术原因/解决办法 |
 |---|---|---|
-| **专用门户(旅馆/机场/火车)** | "无互联网连接"不开放网络门户. | `failsafe-dns.ps1`看到`:53` TCP还活着,并屏蔽了DHCP的`:53` UDP. 它暂时使用**Option B**,并通过认证重新启动. |
+| **专用门户(旅馆/机场/火车)**| "无互联网连接"不开放网络门户. | `failsafe-dns.ps1`看到`:53` TCP还活着,并屏蔽了DHCP的`:53` UDP. 它暂时使用**Option B**,并通过认证重新启动. |
 | **快系统时钟(NTP / CMOS / 双启动)** | 几乎每个域都给出了`SERVFAIL`和Tor错过了靴子陷阱. | Tor拒绝小时后共识,DNSSEC(`enable_dnssec: true`)宣布`RRSIG`无效. Synonyza小时(`w32tm /resync /force`)并重置`tor` + `AdGuardHome`. |
 | **Profile `privacy` 封锁UDP `:53` 离任** | 它在经过`-Profile privacy`后削减了一切 他回到了`tor`. | Unbound `5335`应该清楚`53/UDP` 许多网络封杀他. 滚回`apply-dns-profile.ps1 -Profile tor -Restart` |
 | **网络 IPv6 或 RDNSS `fec0:...` 报告 `aaaa_disabled: true`** | 仅从没有IPv4输出的操作员连接IPv6或DNS IPv6. | 请检查access-date=中的日期值 (帮助) `Get-DnsClientServerAddress`,`ClientUseIPv6` at `torrc`和`aaaa_disabled` at `AdGuardHome.yaml`,或使用选项B. |
@@ -156,7 +156,7 @@ powershell -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 | **桥 DoH / Tor `5336` 停止或饱和** | `:53`听,但新域给予`SERVFAIL`. | 测试`Test-NetConnection 127.0.0.1 -Port 5336`和`doh-bridge.log`运行`fortress-analyzer.ps1 -Once`或重置`AdGuardHome_Fortress_DoHBridge`. |
 | **手动倒下2分钟窗口 `AdGuardHome`** | 随着AdGuard手动停止,Abrupt切. | 活动`AdGuard_Block_Outbound_DNS_*`规则直到`failsafe-dns.ps1`运行. 启动`AdGuardHome`或运行`failsafe-dns.ps1 -Trace`. |
 | **与 EDR / Anticheat / DPI** 的不兼容性 `GoodbyeDPI` | DNS解析(`127.0.0.1`)但HTTPS给予`ERR_CONNECTION_RESET`. | 别闹了 `Stop-Service GoodbyeDPI -Force` 关于Tor的DNS隧道仍然受到保护. |
-| **错误的选择性块`ERR_ADDRESS_INVALID` / `HaGeZi` / 内 容 提 要** | 特定网站或CDN看起来像网络坠落失败. | 请检查access-date=中的日期值 (帮助) **咨询记录在`http://127.0.0.1:3000`(`blocked_services`或`ai_dns_guard.js`隔离),解锁并运行`Clear-DnsClientCache`. |
+| **误选择性封锁（`ERR_ADDRESS_INVALID` / `HaGeZi` / AI）** | 特定网站或 CDN 失败，看起来像网络中断。 | 在 `http://127.0.0.1:3000` 查看*查询日志*（`blocked_services` 或 `ai_dns_guard.js` 隔离），解除封锁并运行 `Clear-DnsClientCache`。 |
 | **入境警卫队 坠落或扼杀** | `tor` `Running`位于`9050`,但`check.torproject.org`失败. | 它与`scripts\tor-bridges.ps1 -Apply snowflake -Restart`激活桥梁. |
 
 还要查查所有细节 [docs/TROUBLESHOOTING.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/TROUBLESHOOTING.md).

@@ -17,7 +17,7 @@
 
 ### 🏛️ Αρχιτεκτονική και Ασφάλεια
 * **[Αρχιτεκτονική και ροή δεδομένων](Arquitectura-y-Flujo-de-Datos-el):** Προσωρινό διάγραμμα ακολουθίας (Mermaid) με διαδρομή πακέτου από την εφαρμογή σε DoH / Tor γέφυρα, Unbound αναδρομική και παθητική φάση Snort ids.
-* **[Snort 2.9.x IDS Native to Windows 11](Snort-IDS-Nativo-Windows-11-el):** Παθητική ενσωμάτωση με **Npcap** συνυπάρχουν με `WinDivert` (GoodbyeDPI), 55 τοπικούς κανόνες (`config/local.rules`), `ntfy` DPAPI ειδοποιήσεις μέσω Tor και καθαρής επαναφοράς (`revert_snort.ps1`).
+* **[Snort 2.9.x IDS Native to Windows 11](Snort-IDS-Nativo-Windows-11-el):**Παθητική ενσωμάτωση με**Npcap** συνυπάρχουν με `WinDivert` (GoodbyeDPI), 55 τοπικούς κανόνες (`config/local.rules`), `ntfy` DPAPI ειδοποιήσεις μέσω Tor και καθαρής επαναφοράς (`revert_snort.ps1`).
 * **[Ριπτογραφία DNSSEC & Bogus NXDOMAIN](Criptografia-DNSSEC-y-Seguridad-Criptografica-el):** Κρυπτογραφική αλυσίδα εμπιστοσύνης (KSK, ZSK, RRSIG) και εξουδετέρωση της εμπορικής αεροπειρατείας ανύπαρκτων τομέων από ISPs.
 * **[Τελική Θύρα 53 στα Windows 11](Solucion-Puerto-53-Windows-11-el):** χαμηλού επιπέδου εγκληματολογική διαδικασία και αντίστροφη μηχανική του `ipnathlp.dll` για την επίλυση της αεροπειρατείας του `SharedAccess` (ICS / Hyper-V).
 
@@ -30,7 +30,7 @@
 ---
 
 ### Ανάπτυξη και σκλήρυνση 🚀
-* **[Οδηγός ταχείας εγκατάστασης (1-Click)](Guia-de-Instalacion-el):** Deplation 1-Click with **`INSTALAR-TODO.cmd`** (SHA-256 / Authenticode check, AdGuard Home assist without browser and passwords at command line, DNS profiles, προαιρετικό Snort and 28 check suite).
+* **[Οδηγός ταχείας εγκατάστασης (1-Click)](Guia-de-Instalacion-el):**Deplation 1-Click with**`INSTALAR-TODO.cmd`** (SHA-256 / Authenticode check, AdGuard Home assist without browser and passwords at command line, DNS profiles, προαιρετικό Snort and 28 check suite).
 * **[Χάρνινγκ Ναύτες και](Hardening-Navegadores-y-Sistemas-el) Συστήματα:** Βέλτιστη ρύθμιση του Brave, Chrome, Edge και Firefox Κρυπτογραφημένος Πελάτης Γεια σας (ECH) Αυτόματη απενεργοποίηση των LLMNR, NetBIOS και WPAD με Windows.
 * **[Ενσωμάτωση σε Router και](Integracion-en-Router-y-Dispositivos-Moviles-el) Κινητές Συσκευές:** Πώς να προστατεύσετε ολόκληρο το εγχώριο δίκτυο σας (Έξυπνες τηλεοράσεις, κονσόλες, κινητά Android και iOS) και ρυθμίσεις κινητής σήραγγας με WireGuard / Tailscale.
 
@@ -61,8 +61,8 @@
 ### v2.2.9 - κληρονομική βάση (προηγούμενος έλεγχος)
 
 * **Αποτυχία κλειστού απορρήτου:** `snort-notify.ps1` δεν έχει ένα σιωπηλό Fallback σε `https-direct` με ενεργό Tor. Μόνο με `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1`. Ανασύνταξη με πτερύγια, πιστοποιημένη περιστροφική SOCKS, εφεδρική 60 s και πάντα καταχωρημένη `[WARN]`.
-* Έλεγχος εγκατάστασης **:** `descargar-componentes.ps1` διορθώνει την έκδοση και SHA-256 (AdGuard Home v1.0,0, Tor 16.0.4, GoodbyeDPI 0.2.2) και Authenticode ισχύει από `AdGuardHome.exe` Abort με κωδικό 1 αν κάτι δεν ταιριάζει.
+* **Επαληθευμένος εγκαταστάτης:** το `descargar-componentes.ps1` καθορίζει έκδοση και SHA-256 (AdGuard Home v1.0.2, Tor 16.0.4, GoodbyeDPI 0.2.2) και επαληθεύει το Authenticode του `AdGuardHome.exe`· διακόπτει με κωδικό 1 αν κάτι δεν ταιριάζει.
 * **Προστατευόμενα μυστικά:** κωδικούς πρόσβασης από εφήμερο αρχείο με αποκλειστικό ACL και άμεση ACL με `PANEL-CREDENCIALES.txt` και `.env` Χωρίς `-SkipEnvAcl`.
 * **Failsafe ανεκτική:** πραγματική UDP DNS καθετήρα με `TimeoutMs=6500`, reattemps και τον έλεγχο υπηρεσιών / SOCKS 9050 πριν την ενεργοποίηση έκτακτης ανάγκης.
 * Ενοποιημένο **Σνορτ:** 55 κανόνες συντονισμένοι (`1000103` και `1000110` - `1000112` rev.2), NSSM log περιστροφή, mutex ρολόι σκύλος / `Snort_Health`, `verify_snort.ps1` και `snort-manager.ps1` ευθυγραμμισμένα με `jpscalero/snort-fortress` v1.1.1.g.
-* **Ποιότητα και 12 γλώσσες:** CI με καθολική BOM, PSSA μπλοκάρισμα, επικυρωτή έκδοσης, συνδέσμους και i18N. τεκμηρίωση σε 12 γλώσσες στο αποθετήριο και κάλυψη ανά γλώσσα σε αυτό το Wiki (γλώσσες [](Idiomas-el)).
+* **Ποιότητα και 12 γλώσσες:** CI με καθολική BOM, PSSA μπλοκάρισμα, επικυρωτή έκδοσης, συνδέσμους και i18N. τεκμηρίωση σε 12 γλώσσες στο αποθετήριο και κάλυψη ανά γλώσσα σε αυτό το Wiki (γλώσσες [Γλώσσες](Idiomas-el)).

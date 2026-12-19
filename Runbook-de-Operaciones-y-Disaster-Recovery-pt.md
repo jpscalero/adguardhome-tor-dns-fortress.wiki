@@ -68,12 +68,12 @@ Start-Service AdGuardHome
 ## 🛠️ 4. Diretrizes de recuperação de desastres (Playbooks)
 
 ### Cenário A: Intax ou erro YAML corrompido
-Sintomas de **:** AdGuard Home não começa e o serviço dá mau tempo de espera.
-Diagnóstico de **:**
+**Sintomas:** AdGuard Home não começa e o serviço dá mau tempo de espera.
+**Diagnóstico:**
 ```powershell
 & "C:\AdGuardHome\AdGuardHome.exe" --check-config -c "C:\AdGuardHome\AdGuardHome.yaml"
 ```
-Recuperação **:**
+**Recuperação:**
 Reforma o modelo original ou último backup:
 ```powershell
 Copy-Item "C:\AdGuardHome\AdGuardHome.yaml.bak" "C:\AdGuardHome\AdGuardHome.yaml" -Force
@@ -83,8 +83,8 @@ Restart-Service AdGuardHome -Force
 ---
 
 ### Cenário B: Um Windows Updating Reanudó `SharedAccess` na porta 53
-Sintomas de **:** Após um patch de acumulação ou o reset do Windows Update, o navegador lança o `DNS_PROBE_POSSIBLE`.
-Diagnóstico de **:**
+**Sintomas:** Após um patch de acumulação ou o reset do Windows Update, o navegador lança o `DNS_PROBE_POSSIBLE`.
+**Diagnóstico:**
 ```powershell
 Get-NetUDPEndpoint -LocalPort 53 | Format-Table
 ```
@@ -111,11 +111,11 @@ Clear-DnsClientCache
 ---
 
 ### Cenário C: Tor SOCKS5 Fechado, Censura ou Exaustão de Suporte
-Sintomas de **:** AdGuard Home está ativo, mas as consultas não resolvem (`SERVFAIL` contínuo) ou Tor não tem um fim.
-Recuperação **:**
+**Sintomas:** AdGuard Home está ativo, mas as consultas não resolvem (`SERVFAIL` contínuo) ou Tor não tem um fim.
+**Recuperação:**
 O Watchdog (`watchdog.ps1`) e `fortress-analyzer.ps1` reiniciam os serviços e mudam para o backback configurado, se necessário. Para intervenção manual:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# Diagnosticar a saída Tor e ativar de forma assistida pontes obfs4/snowflake se o ISP bloquear o Tor
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -127,16 +127,16 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 ---
 
 ### Cenário D: O navegador samples `ERR_ADDRESS_INVALID` em um sítio legitímero (p. 3) e. g Netflix)
-Sintomas de **:** `ERR_ADDRESS_INVALID` aparece enquanto outros sites normalmente carregam e o serviço `SnortIDS` é ativado.
+**Sintomas:** `ERR_ADDRESS_INVALID` aparece enquanto outros sites normalmente carregam e o serviço `SnortIDS` é ativado.
 **Diagnóstico e solução:**
-O **Snort opera no modo IDS passivo e nunca bloqueia o tráfego web.** Esse erro acontece quando AdGuard Home responde `0.0.0.0` porque o serviço está bloqueado em `filtering.blocked_services.ids` ou uma regra personalizada `C:\AdGuardHome\AdGuardHome.yaml`:
-1. Verificar `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) ou `http://127.0.0.1` painel web > **Filtros** > **Serviços fechados**.
-2. Dobre o serviço ou adicione exceção às regras personalizadas **** e execute `Clear-DnsClientCache`.
+O **Snort opera no modo IDS passivo e nunca bloqueia o tráfego web.** Esse erro acontece quando AdGuard Home responde `0.0.0.0` porque o serviço está indisponível em `filtering.blocked_services.ids` ou uma regra personalizada `C:\AdGuardHome\AdGuardHome.yaml`:
+1. Verificar `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) ou `http://127.0.0.1` painel web > **Filtros**>**Serviços fechados**.
+2. Dobre o serviço ou adicione exceção às regras personalizadas  e execute `Clear-DnsClientCache`.
 
 ---
 
 ### Cenário E: Corte de Internet na Universidade, Causando Portal ou usando VPN + DNS
-Se o laptop perder sua rede em uma universidade (*eduroam*, portal cativo, firewall bloqueando Tor) ou enquanto ativa uma VPN (*Cisco AnyConnect*, *GlobalProtect*, *Guarda- Fios*, *PrononVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` força `127.0.0.1` na interface VPN e bloco de regras do PAM `:53` / NRPT ou `HaGeZi filter_52` bloquear o servidor VPN, verificar o playbook completo de coexistência e pausa de tempo clara em **[Rees-Universitário-VPN-e-Curso-de-Vermelho](Redes-Universitarias-VPN-y-Cortes-de-Red-pt)**.
+Se o laptop perder sua rede em uma universidade (*eduroam*, portal cativo, firewall bloqueando Tor) ou enquanto ativa uma VPN (*Cisco AnyConnect*, *GlobalProtect*, *Guarda- Fios*, *ProtonVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` força `127.0.0.1` na interface VPN e bloco de regras do PAM `:53` / NRPT ou `HaGeZi filter_52` bloquear o servidor VPN, verificar o playbook completo de coexistência e pausa de tempo clara em **[Rees-Universitário-VPN-e-Curso-de-Vermelho](Redes-Universitarias-VPN-y-Cortes-de-Red-pt)**.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. verificação de confiança zero (verifique se nada é falso)
 
-Para validar a partir de suítes internas externas que cada bloco, anonymiza, detecta em `alert.ids` e autorrecita com falhas reais, verifique com os 8 testes empíricos e destrutivos em **[Verificaciones -Jero-Consuanza - e -](Verificacion-Cero-Confianza-y-Auditorias-pt)** Audits.
+Para validar fora das suítes internas que tudo bloqueia, anonimiza, deteta em `alert.ids` e se autorrecupera após falhas reais, consulte os 8 testes empíricos e destrutivos em **[Verificação Zero Trust e Auditorias](Verificacion-Cero-Confianza-y-Auditorias-pt)**.
 
 ---
 *Updated documentation at v2.2.10 Check [Languages](Idiomas-pt) for the 12 gates and traduzed repository documents.*

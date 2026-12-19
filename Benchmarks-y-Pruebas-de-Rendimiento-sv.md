@@ -5,7 +5,7 @@
 > **uppdaterad v2.2.10 (2026-12-18):** Unitary svit med 32 tester utan nätverk (`npm test`) och live svit med 28 kontroller (`test_fortress.ps1`); `snort-notify.ps1` citerar varje Tor-försök på 8 s och tillämpar backoff på 60 s. [språk](Idiomas-sv) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Det är ofta felaktigt att routing DNS genom Tor-nätverket försämrar webbläsningsupplevelsen. Papperet anger de faktiska prestandamätningarna, konsumtionen av hårdvaruresurser och **Gaple och Asynkron**-tekniken som kan få svar på **0 ms**.
+Det är ofta felaktigt att routing DNS genom Tor-nätverket försämrar webbläsningsupplevelsen. Papperet anger de faktiska prestandamätningarna, konsumtionen av hårdvaruresurser och **Gaple och Asynkron**-tekniken som kan få svar på**0 ms**.
 
 ---
 
@@ -17,8 +17,8 @@ Följande mätningar registrerades med en standard fiberoptik (1 Gbps) anslutnin
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 Nil (Spiado) | Snabb men avlyssnad och censurerad. |
 | **DNS Public Corporate (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | South 🟡 (DoH) | Snabbt, men din IP är registrerad hos Cloudflare. |
-| **Fortaleza: Fairy cache (First Access via Tor)** | 160 ms - 290 ms | 🟢 **Maximal** | En liten fördröjning av ~ 0,2s endast vid första inloggningen. |
-| **Fortaleza:** | **0 ms - 2 ms** | 🟢 **Maximal** | **direkt.** snabbare än IAPA:s egna DNS. |
+| **Fortaleza: Fairy cache (First Access via Tor)**| 160 ms - 290 ms | 🟢**Maximal** | En liten fördröjning av ~ 0,2s endast vid första inloggningen. |
+| **Fortaleza:**|**0 ms - 2 ms**| 🟢**Maximal**|**direkt.** snabbare än IAPA:s egna DNS. |
 
 ---
 
@@ -33,25 +33,25 @@ På **Fortaleza AdGuard Home + Tor**:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 Webbläsare (Brave / Chrome / Firefox)
+    participant RAM as ⚡ RAM-cache (AdGuard Home)
+    participant Tor as 🧅 Tor-nätverket (3 hopp)
+    participant Upstream as 🌍 DoH-server
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Fråga 'wikipedia.org' (TTL utgången)
+    RAM-->>Browser: 🚀 Returnerar post i minnet (0 ms)
+    Note over Browser: Webbsidan börjar laddas omedelbart
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Bakgrundsprocess (asynkron)
+    RAM->>Tor: Parallell uppdateringsfråga
+    Tor->>Upstream: Krypterad DoH-begäran
+    Upstream-->>Tor: Ny TTL och DNSSEC-signatur
+    Tor-->>RAM: Uppdaterar RAM-post
     end
 ```
 
-**Resultat:** Användare **upplever aldrig Tor**s fördröjning i de domäner du normalt besöker. Latency kändes dagligen är **0 milliegonds**.
+**Resultat:**Användare**upplever aldrig Tor**s fördröjning i de domäner du normalt besöker. Latency kändes dagligen är**0 milliegonds**.
 
 ---
 
@@ -69,7 +69,7 @@ Arkitekturen är utformad för att ha en oupptäckbar bakgrundsdrift med någon 
 | **Seat Traffic (`decoy_dns.js`)** | 20 MB - 28 MB | 0.0% | 0.1% |
 | **Watchdog + Analyzer (`watchdog.ps1`)** | 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Watcher (tillval)** | 25 MB - 45 MB | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINADA** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINADA**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > Den totala minnesförbrukningen för hela försvarspaketet motsvarar ungefär konsumtionen av **en enda**-webbläsarflik, vilket gör Suite helt genomförbart även med blygsam hårdvara (4 GB eller 8 GB RAM).

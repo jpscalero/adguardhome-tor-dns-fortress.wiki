@@ -10,9 +10,9 @@ Questa guida descrive la procedura per la distribuzione della fortezza DNS in un
 
 ## 📋 Requisiti precedenti
 
-1. Sistema operativo **:** Windows 11 o 10 (64 bit).
+1. **Sistema operativo:** Windows 11 o 10 (64 bit).
 2. **PowerShell:** Versione 5.1 (Windows) o PowerShell 7 +.
-3. Il software di base raccomandato **:**
+3. **Il software di base raccomandato:**
    * **[AdGuard Home](https://github.com/AdguardTeam/AdguardHome/releases):** Extract in `C:\AdGuardHome` (automaticamente scaricato e verificato (SHA-256 + Authenticode) da `INSTALAR-TODO.cmd` se mancante).
    * **[Tor Expert Bundle](https://www.torproject.org/download/tor/):** Per installare come servizio (`tor.exe --service install`).
    * **[GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI):** Per installare come servizio (`WinDivert64.sys`).
@@ -24,7 +24,7 @@ Questa guida descrive la procedura per la distribuzione della fortezza DNS in un
 ## Installazione automatica ⚡
 
 ### Opzione A - Installazione ad un passo (Nuova attrezzatura, consigliata v2.2.10)
-Doppio clic **`INSTALAR-TODO.cmd`** alla radice del repository: eleva privilegi, download **AdGuard Home V1.0.0**, **Tor Expert Bundle 16.0.4** e **GoodbyeDPI 0.2.2** con **Set SHA-256 e Authenticode** controllato (codice 1 annullare se non corrispondono), completare il AdGuard Home da API senza aprire il browser e passare le password attraverso la riga di comando (file effimero con ACL `SYSTEM` / `Administradores`), applicando la fortezza e controlla il risultato. Snort e' facoltativo e si chiede alla fine.
+Fai doppio clic su **`INSTALAR-TODO.cmd`** nella radice del repository: eleva i privilegi, scarica **AdGuard Home v1.0.2**, **Tor Expert Bundle 16.0.4** e **GoodbyeDPI 0.2.2** con **SHA-256 fissato e Authenticode** verificato (interrompe con codice 1 se non coincidono), completa la procedura guidata di AdGuard Home via API senza aprire il browser e senza passare password da riga di comando (file effimero con ACL `SYSTEM`/`Administradores`), applica la fortezza e verifica il risultato. Snort è facoltativo e viene richiesto alla fine.
 
 > **Notizie di sicurezza v2.2.10:** `asistente-adguard.ps1` scrive la password effettiva (`$panelSecret`) in `PANEL-CREDENCIALES.txt` con ACL corazzato e rimuove la variabile di memoria. `snort-notify.ps1` crea un `.curlcfg` vuoto, convalida ACL con ASI reali e `$LASTEXITCODE` e solo allora scrive le credenziali. Hashes SHA-256 identico repo ↔ `C:\Snort` (CRLF) e `VER_SNORT.exe` senza segno ritirato `failsafe-dns.ps1` utilizza la sonda UDP reale con 6.5 s di timeout e reattempts `test_fortress.ps1` supporta `-Pause` Il collettore SHA-256 riacquista alla fine. Il manuale con `INSTALAR.cmd` rimane disponibile come Option B.
 
@@ -59,11 +59,11 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\setup-snort.ps1
 
 ## Controllo di stato 🧪
 
-* **fortezza DNS completa (28 / 28 assegni):** Fare doppio clic su **`COMPROBAR.cmd`** o eseguire:
+* **fortezza DNS completa (28 / 28 assegni):**Fare doppio clic su**`COMPROBAR.cmd`** o eseguire:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\scripts\test_fortress.ps1
   ```
-* **Snort 2.9.x IDS + 1-click fortezza:** Fare doppio clic su **`COMPROBAR_SNORT.cmd`** (o `GESTOR_SNORT.cmd` per le 12 opzioni di gestione) o eseguire:
+* **Snort 2.9.x IDS + 1-click fortezza:**Fare doppio clic su**`COMPROBAR_SNORT.cmd`** (o `GESTOR_SNORT.cmd` per le 12 opzioni di gestione) o eseguire:
   ```powershell
   powershell.exe -ExecutionPolicy Bypass -File C:\adguardhome-tor-dns-fortress\verify_snort.ps1
   ```

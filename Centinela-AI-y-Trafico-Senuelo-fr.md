@@ -2,7 +2,7 @@
 
 [Español](Centinela-AI-y-Trafico-Senuelo) · [English](Centinela-AI-y-Trafico-Senuelo-en) · [Français](Centinela-AI-y-Trafico-Senuelo-fr) · [Deutsch](Centinela-AI-y-Trafico-Senuelo-de) · [Português](Centinela-AI-y-Trafico-Senuelo-pt) · [Italiano](Centinela-AI-y-Trafico-Senuelo-it) · [Polski](Centinela-AI-y-Trafico-Senuelo-pl) · [Русский](Centinela-AI-y-Trafico-Senuelo-ru) · [中文](Centinela-AI-y-Trafico-Senuelo-zh) · [العربية](Centinela-AI-y-Trafico-Senuelo-ar) · [Ελληνικά](Centinela-AI-y-Trafico-Senuelo-el) · [Svenska](Centinela-AI-y-Trafico-Senuelo-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18):** Harden Secret Management (sans mots de passe / jetons en ligne de commande, fichiers éphémères avec ACL exclusif, `.env` protégé) et la transparence `AI_MODE=off` quand il n'y a pas de configuration Gemini / Olama. Langues [](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18):** Harden Secret Management (sans mots de passe / jetons en ligne de commande, fichiers éphémères avec ACL exclusif, `.env` protégé) et la transparence `AI_MODE=off` quand il n'y a pas de configuration Gemini / Olama. Langues [Langues](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 La forteresse intègre deux modules autonomes conçus pour fournir une défense active intelligente avec l'intelligence artificielle et l'effusation statistique de navigation.
@@ -35,7 +35,7 @@ $$\ sigma =\ squrt {\ frac {1} {N}\ sum   {i = 1} {N} (\ Delta t   i -\ bar {t})
 
 ### C Arbitrage contextuel avec Gemini AI
 Lorsqu'un domaine est répertorié comme suspecté par une entropie élevée ou une balise périodique:
-1. **Débloqué**: Le domaine et ses paramètres sont envoyés à l'API **Gemini AI** (par l'intermédiaire de Tor SOCKS5 lorsque `AI_USE_TOR=1` avec l'API DPAPI de clé de chiffrement `config/.env`) en utilisant une demande d'analyse médico-légale de menace.
+1. **Débloqué**: Le domaine et ses paramètres sont envoyés à l'API**Gemini AI** (par l'intermédiaire de Tor SOCKS5 lorsque `AI_USE_TOR=1` avec l'API DPAPI de clé de chiffrement `config/.env`) en utilisant une demande d'analyse médico-légale de menace.
 2. **Conscience de l'infrastructure nuageuse**: Le modèle fait la distinction entre les zones de cloud légitimes (Cloud Run, Azure, AWS, CDN) et les domaines logiciels malveillants réels.
 3. **blocus chirurgical**: Seulement si le modèle confirme le verdict comme `MALICIOUS`, la règle du blocage à chaud (`||dominio^`) sera injecté dans AdGuard Home utilisant son API.
 4. **Tor rouge (`.onion`) exclusion**: Les domaines Tor v3 (56 caractères au hasard) sont omis par la conception pour éviter les faux positifs tout en parcourant le Dark Web.
@@ -50,7 +50,7 @@ Même en utilisant le DNS chiffré sur Tor, un observateur réseau ayant accès 
 
 ### Comment il opère la déco
 1. **Catalogue des domaines bénins:** Contient plus de 50 destinations respectées et les mieux réputées (universités internationales, projets de logiciels libres, agences spatiales telles que NASA / ESA, musées et consortiums standards tels que IETF et W3C).
-2. **Jitter Anti-doigt dynamique:** Les demandes de renseignements ne sont pas diffusées à intervalles réguliers. Chaque demande programme ce qui suit avec un délai randomisé cohérent entre **20 et 55 secondes**.
+2. **Jitter Anti-doigt dynamique:**Les demandes de renseignements ne sont pas diffusées à intervalles réguliers. Chaque demande programme ce qui suit avec un délai randomisé cohérent entre**20 et 55 secondes**.
 3. **Gain de présence:** Le bruit synthétique s'intermine avec des requêtes réelles et les empêche de naviguer et de les empêcher d'inférer dès qu'ils font face à l'ordinateur.
 
 ---
@@ -63,4 +63,4 @@ Les deux modules sont surveillés en permanence par **Watchdog of Self Reparatio
 * Il supprime automatiquement toute instance dupliquée pour optimiser les ressources du système.
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

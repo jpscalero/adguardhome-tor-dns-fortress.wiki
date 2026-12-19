@@ -14,50 +14,50 @@ Sekcja ostrożnie określa cykl życiowy konsultacji DNS i sposób, w jaki pakie
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as 💻 Aplicación / Navegador
+    participant App as 💻 Aplikacja / przeglądarka
     participant AGH as 🛡️ AdGuard Home (127.0.0.1:53)
-    participant Cache as ⚡ RAM Optimistic Cache
-    participant AI as 🤖 Centinela AI (Gemini vía Tor)
-    participant Bridge as 🔐 Puente DoH/Tor (:5336 / Unbound :5335)
+    participant Cache as ⚡ Cache RAM optymistyczny
+    participant AI as 🤖 Strażnik AI (Gemini przez Tor)
+    participant Bridge as 🔐 Most DoH/Tor (:5336 / Unbound :5335)
     participant TorSocks as 🧅 Tor SOCKS5 (127.0.0.1:9050)
     participant TorDNS as 🧅 Tor DNSPort (127.0.0.1:5350)
     participant GDPI as ⚡ GoodbyeDPI (WinDivert64.sys)
     participant Snort as 🔎 Snort 2.9.x IDS (Npcap)
-    participant TorExit as 🌐 Nodos de Salida Tor
-    participant Upstream as 🌍 DoH Neutrales (Quad9 / Cloudflare)
+    participant TorExit as 🌐 Węzły wyjściowe Tor
+    participant Upstream as 🌍 Neutralny DoH (Quad9 / Cloudflare)
 
-    App->>AGH: Consulta DNS UDP (ej. github.com o servicio.onion)
-    alt Dominio .onion (Servicio Oculto Dark Web)
-        AGH->>TorDNS: Enruta consulta hacia 127.0.0.1:5350
-        TorDNS-->>AGH: Devuelve IP virtual sintética (10.192.0.0/10)
-        AGH-->>App: Entrega IP virtual mapeada para navegación anónima
-    else Dominio en Caché RAM
-        AGH->>Cache: Búsqueda en memoria
-        Cache-->>AGH: Registro A/HTTPS válido
-        AGH-->>App: Respuesta Instantánea (0 ms)
-        Note over AGH,Upstream: Si el TTL expiró, refresca en segundo plano vía Tor
-    else Dominio Nuevo (Sin Caché)
-        AGH->>AI: Inspección heurística y filtrado por listas negras
-        alt Dominio Malicioso / DGA / Telemetría
-            AGH-->>App: NXDOMAIN / 0.0.0.0 (Bloqueado)
-        else Dominio Legítimo
-            AGH->>Bridge: Consulta DoH local o Unbound recursivo (:5335)
+    App->>AGH: Zapytanie DNS UDP (np. github.com lub usługa.onion)
+    alt Domena .onion (usługa ukryta Dark Web)
+        AGH->>TorDNS: Kieruje zapytanie do 127.0.0.1:5350
+        TorDNS-->>AGH: Zwraca syntetyczny wirtualny adres IP (10.192.0.0/10)
+        AGH-->>App: Zwraca zmapowany wirtualny adres IP do anonimowego przeglądania
+    else Domena w cache RAM
+        AGH->>Cache: Wyszukiwanie w pamięci
+        Cache-->>AGH: Ważny rekord A/HTTPS
+        AGH-->>App: Natychmiastowa odpowiedź (0 ms)
+        Note over AGH,Upstream: Jeśli TTL wygasł, odświeża w tle przez Tor
+    else Nowa domena (poza cache)
+        AGH->>AI: Inspekcja heurystyczna i filtrowanie list blokujących
+        alt Domena złośliwa / DGA / telemetria
+            AGH-->>App: NXDOMAIN / 0.0.0.0 (Zablokowany)
+        else Domena legalna
+            AGH->>Bridge: Lokalne zapytanie DoH lub rekurencyjny Unbound (:5335)
             Bridge->>TorSocks: EDNS0 Padding RFC 8467 + IsolateSOCKSAuth
-            TorSocks->>GDPI: Flujo TCP local hacia Guard Nodes de Tor
-            GDPI->>TorExit: Evasión de DPI en kernel (fragmentación SNI / TCP)
-            TorExit->>Upstream: Entrega consulta cifrada DoH
-            Upstream-->>TorExit: Respuesta DoH con firma DNSSEC
-            TorExit-->>TorSocks: Retorna por el circuito de 3 saltos
-            TorSocks-->>Bridge: Respuesta verificada
-            Bridge-->>AGH: Devuelve respuesta limpia
-            AGH->>Cache: Almacena en RAM (32 MB / TTL optimista)
-            AGH-->>App: Entrega dirección IP verificada al cliente
+            TorSocks->>GDPI: Lokalny strumień TCP do węzłów strażniczych Tor
+            GDPI->>TorExit: Omijanie DPI w jądrze (fragmentacja SNI / TCP)
+            TorExit->>Upstream: Wysyła zaszyfrowane zapytanie DoH
+            Upstream-->>TorExit: Odpowiedź DoH z podpisem DNSSEC
+            TorExit-->>TorSocks: Powrót przez obwód 3 przeskoków
+            TorSocks-->>Bridge: Zweryfikowana odpowiedź
+            Bridge-->>AGH: Zwraca czystą odpowiedź
+            AGH->>Cache: Zapisuje w RAM (32 MB / optymistyczny TTL)
+            AGH-->>App: Dostarcza zweryfikowany adres IP do urządzenia
         end
     end
 
-    Note over GDPI,Snort: Capa pasiva Npcap (sin interferir con WinDivert ni puerto 53)
-    Snort-->>Snort: Detecta escaneos Nmap, SSH/RDP, WPAD y fugas :53/:853
-    Snort->>TorSocks: Envía alertas ntfy DPAPI sanitizadas (snort-notify.ps1)
+    Note over GDPI,Snort: Pasywna warstwa Npcap (bez zakłócania WinDivert ani portu 53)
+    Snort-->>Snort: Wykrywa skany Nmap, SSH/RDP, WPAD i wycieki :53/:853
+    Snort->>TorSocks: Wysyła oczyszczone powiadomienia ntfy DPAPI (snort-notify.ps1)
 ```
 
 ---
@@ -81,7 +81,7 @@ sequenceDiagram
 * bierne systemy cenzury IPS nie są w stanie odbudować fragmentarycznego pakietu i umożliwić połączenia.
 
 ### 4. Wypełnienie, uchylenie i anonimowa warstwa transportowa (`doh-tor-bridge.js`, Unbound i Tor)
-* Wszelkie wcześniejsze żądania podróżują domyślnie przez lokalny most **DoH / Tor (`127.0.0.1:5336`)** na `socks5://127.0.0.1:9050`, bez unikalnego `User-Agent`, z **EDNS0 uderzając RFC 8467** (128 bloków bajtowych) i SOCKS5 rotacja referencji co 10 minut (`IsolateSOCKSAuth`). Opcjonalnie profil `privacy` przekazuje ośrodek **Unbound (`127.0.0.1:5335`)**.
+* Wszelkie wcześniejsze żądania podróżują domyślnie przez lokalny most **DoH / Tor (`127.0.0.1:5336`)**na `socks5://127.0.0.1:9050`, bez unikalnego `User-Agent`, z**EDNS0 uderzając RFC 8467**(128 bloków bajtowych) i SOCKS5 rotacja referencji co 10 minut (`IsolateSOCKSAuth`). Opcjonalnie profil `privacy` przekazuje ośrodek**Unbound (`127.0.0.1:5335`)**.
 * Izolacja **uwierzytelniona:** z `IsolateDestAddr IsolateDestPort` i `CookieAuthentication 1` w `ControlPort 9051`, każdy rozrusznik DoH wykorzystuje niezależny obwód Tor i lokalne konsultacje monitorujące są ograniczone.
 * **Rezolucja Native Hidden Services:** Pytania `.onion` domeny są przekierowywane do `127.0.0.1:5350`, gdzie Tor dynamicznie generuje wirtualne mapowanie IP w `10.192.0.0/10` podsieć `AutomapHostsOnResolve 1`.
 * **Zero Disk Writes:** W `AvoidDiskWrites 1` Dyrektywa uniemożliwia Tor rejestrowanie aktywności dysku, maksymalizując odporność na analizę sądową.
@@ -93,7 +93,7 @@ sequenceDiagram
 
 ### 6. Peleryna antymanipulacyjna, Watchdog i Analyzer (`v2.2.x`)
 * **Tajemnica DPAPI i kolektor:** `protect-env-secrets.ps1` figuruje wrażliwe klawisze do `config/.env` `integrity-check.ps1` weryfikuje SHA- 256 i Authenticode Podpisy.
-* Monitorowanie wielopoziomowe **:** `watchdog.ps1`, `watchdog-guard.ps1` i `fortress-analyzer.ps1` (1-minutowy cykl z automatycznym obrotem i sprawdzianem `SnortIDS` + `alert.ids`).
+* **Monitorowanie wielopoziomowe:** `watchdog.ps1`, `watchdog-guard.ps1` i `fortress-analyzer.ps1` (1-minutowy cykl z automatycznym obrotem i sprawdzianem `SnortIDS` + `alert.ids`).
 * **Przeciw-bypass WFP / Firewall:** wyraźna blokada DoT (`853/TCP`), DoQ (`853/UDP`), mDNS (`5353`) oraz publiczne Ips DoH (`443`), koordynowany z Linuksem `nftables-fortress.sh`.
 
 ---

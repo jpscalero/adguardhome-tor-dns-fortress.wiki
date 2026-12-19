@@ -5,7 +5,7 @@
 > **Aktualizacja v2.2.10 (2026- 12- 18):** Unitarny apartament z 32 testami bez sieci (`npm test`) i na żywo apartament z 28 kontrolami (`test_fortress.ps1`); `snort-notify.ps1` cytuje każdą próbę Tor 8 s i stosuje backup 60 s. · [Languages](Idiomas-pl) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Często błędnie zakłada się, że przekierowanie DNS przez sieć Tor degraduje doświadczenie przeglądania stron internetowych. W dokumencie przedstawiono rzeczywiste wskaźniki wydajności, zużycie zasobów sprzętowych oraz technologie **Gaple i Asynchroniczne**, które mogą uzyskać odpowiedzi na **0 ms**.
+Często błędnie zakłada się, że przekierowanie DNS przez sieć Tor degraduje doświadczenie przeglądania stron internetowych. W dokumencie przedstawiono rzeczywiste wskaźniki wydajności, zużycie zasobów sprzętowych oraz technologie **Gaple i Asynchroniczne**, które mogą uzyskać odpowiedzi na**0 ms**.
 
 ---
 
@@ -17,8 +17,8 @@ Poniższe pomiary zarejestrowano przy użyciu standardowego połączenia świat�
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 Nil (Spiado) | Szybkie, ale przechwycone i cenzurowane. |
 | **DNS Public Corporate (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | South 🟡 (DoH) | Szybko, ale twój IP jest zarejestrowany na Cloudflare. |
-| **Fortaleza: Fairy cache (pierwszy dostęp przez Tor)** | 160 ms - 290 ms | 🟢 **Maksymalna** | Niewielkie opóźnienie ~ 0.2 tylko przy pierwszym zalogowaniu. |
-| **Fortaleza:** | **0 ms - 2 ms** | 🟢 **Maksymalna** | **Natychmiast.** szybciej niż własne DNS IAPA. |
+| **Fortaleza: Fairy cache (pierwszy dostęp przez Tor)**| 160 ms - 290 ms | 🟢**Maksymalna** | Niewielkie opóźnienie ~ 0.2 tylko przy pierwszym zalogowaniu. |
+| **Fortaleza:**|**0 ms - 2 ms**| 🟢**Maksymalna**|**Natychmiast.** szybciej niż własne DNS IAPA. |
 
 ---
 
@@ -33,25 +33,25 @@ W **Fortaleza AdGuard Home + Tor**:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 Przeglądarka (Brave / Chrome / Firefox)
+    participant RAM as ⚡ Cache RAM (AdGuard Home)
+    participant Tor as 🧅 Sieć Tor (3 przeskoki)
+    participant Upstream as 🌍 Serwer DoH
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Zapytanie 'wikipedia.org' (TTL wygasł)
+    RAM-->>Browser: 🚀 Zwraca rekord z pamięci (0 ms)
+    Note over Browser: Strona internetowa natychmiast zaczyna się ładować
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Proces w tle (asynchroniczny)
+    RAM->>Tor: Równoległe zapytanie odświeżające
+    Tor->>Upstream: Zaszyfrowane zapytanie DoH
+    Upstream-->>Tor: Nowy TTL i podpis DNSSEC
+    Tor-->>RAM: Aktualizuje rekord w RAM
     end
 ```
 
-**Wynik:** Użytkownik **nigdy nie doświadcza Tor**opóźnienia w domenach, które zwykle odwiedzasz. Opóźnienie odczuwane codziennie jest **0 miliegonds**.
+**Wynik:**Użytkownik**nigdy nie doświadcza Tor**opóźnienia w domenach, które zwykle odwiedzasz. Opóźnienie odczuwane codziennie jest**0 miliegonds**.
 
 ---
 
@@ -69,7 +69,7 @@ Architektura jest zaprojektowana tak, aby miała niezauważalną pracę w tle z 
 | **Seat Traffic (`decoy_dns.js`)** | ~ 20 MB - 28 MB | 0.0% | 0.1% |
 | **Watchdog + Analyzer (`watchdog.ps1`)** | ~ 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Watcher (opcjonalnie)** | 25 MB - 45 MB | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINADA** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINADA**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > Całkowite zużycie pamięci całego pakietu obronnego w przybliżeniu równa się zużyciu przez **jednej zakładki przeglądarki internetowej**, co sprawia, że Suite doskonale wykonalny nawet z skromnym sprzętem (4 GB lub 8 GB RAM).

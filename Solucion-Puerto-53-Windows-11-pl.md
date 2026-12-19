@@ -11,7 +11,7 @@ Artykuł ten dokumentuje procedurę techniczną niskiego poziomu w celu rozwiąz
 
 ## Opis problemu 🔍
 
-W systemie Windows 11 usługa systemowa `SharedAccess` (Internet Sharing) jest konsekwentnie inicjowana przez **Host Network Service (`hns`)** lub przez **Domyślny Przełącznik z Hyper- V** (`vEthernet (Default Switch)`).
+W systemie Windows 11 usługa systemowa `SharedAccess` (Internet Sharing) jest konsekwentnie inicjowana przez **Host Network Service (`hns`)**lub przez**Domyślny Przełącznik z Hyper- V** (`vEthernet (Default Switch)`).
 
 W `C:\Windows\System32\ipnathlp.dll` biblioteka uruchamia serwer proxy DNS w `0.0.0.0:53 UDP` z `SO_EXCLUSIVEADDRUSE` dyrektywy.
 

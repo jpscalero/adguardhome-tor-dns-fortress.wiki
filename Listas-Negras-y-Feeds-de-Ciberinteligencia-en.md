@@ -15,7 +15,7 @@ The fort includes a curved selection of block filters that combine protection fr
 | :--- | :--- | :--- | :---: |
 | **AdGuard DNS Filter** | AdGuard Team | Ads, telemetry banners and global web analytics. | ~60.000 |
 | **AdWay Default Blocklist** | Community Open Source | Advertising and telemetry domains specific to mobile and applications ecosystems. | ~15.000 |
-| **OISD Blocklist Small** | Stephan Schilders (OISD) | Retiring list with **zero false** positive. It blocks track without breaking legitimate navigation. | ~45.000 |
+| **OISD Blocklist Small**| Stephan Schilders (OISD) | Retiring list with**zero false** positive. It blocks track without breaking legitimate navigation. | ~45.000 |
 | **The Big Blocklist** | Dreadwing | Comprehensive consolidation of metric, telemetry and invasive advertising servers. | ~80.000 |
 | **MalawereDomainList** | MalawereDomainList.com | Addresses and domains with confirmed activity of distribution of exploits and Trojan. | ~1.500 |
 | **Phying Army** | Phying Army Project | Active campaigns with credit theft, banking suplantation and banking malware. | ~35.000 |
@@ -85,8 +85,8 @@ Export of threat pulses in host list format.
 
 ### How to add them:
 1. Enter the AdGuard Home Panel at `http://127.0.0.1`.
-2. **** Filters > **Zacking Lists**.
-3. Click **Add** > **To Add a custom** list.
+2. Go to **Filters** > **DNS blocklists**.
+3. Click **Add**>**To Add a custom** list.
 4. Enter the name and URL of the feed. AdGuard Home will download and compile the list automatically into RAM memory and update it at scheduled intervals.
 
 ---

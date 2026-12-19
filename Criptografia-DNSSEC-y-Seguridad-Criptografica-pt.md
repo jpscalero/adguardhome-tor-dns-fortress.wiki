@@ -2,12 +2,12 @@
 
 [Español](Criptografia-DNSSEC-y-Seguridad-Criptografica) · [English](Criptografia-DNSSEC-y-Seguridad-Criptografica-en) · [Français](Criptografia-DNSSEC-y-Seguridad-Criptografica-fr) · [Deutsch](Criptografia-DNSSEC-y-Seguridad-Criptografica-de) · [Português](Criptografia-DNSSEC-y-Seguridad-Criptografica-pt) · [Italiano](Criptografia-DNSSEC-y-Seguridad-Criptografica-it) · [Polski](Criptografia-DNSSEC-y-Seguridad-Criptografica-pl) · [Русский](Criptografia-DNSSEC-y-Seguridad-Criptografica-ru) · [中文](Criptografia-DNSSEC-y-Seguridad-Criptografica-zh) · [العربية](Criptografia-DNSSEC-y-Seguridad-Criptografica-ar) · [Ελληνικά](Criptografia-DNSSEC-y-Seguridad-Criptografica-el) · [Svenska](Criptografia-DNSSEC-y-Seguridad-Criptografica-sv)
 
-> **Actualizado v2.2.10 (2026-12-18): Monitoramento criptográfico** do instalador (SHA-256 e Authenticode `AdGuardHome.exe`), variedade de integridade SHA-256 de 49 arquivos na geração `C:\AdGuardHome` e DPAPI do tópico ntfy. [Línguas](Idiomas-pt) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Atualizado v2.2.10 (2026-12-18):** verificação de segurança do instalador (SHA-256 fixado e Authenticode de `AdGuardHome.exe`), manifesto de integridade SHA-256 de 49 ficheiros em `C:\AdGuardHome` e geração DPAPI do tópico ntfy. · [Idiomas](Idiomas-pt)
 
 
-Na arquitetura da fortaleza, a criptografia do canal de transporte (DoH about Tor) resolve a confidencialidade **** e o anonimato **** mas a autenticidade **** informações em sua fonte.
+Na arquitetura da fortaleza, a criptografia do canal de transporte (DoH about Tor) resolve a confidencialidade  e o anonimato  mas a autenticidade  informações em sua fonte.
 
-Para garantir que ninguém possa adulterar a resposta DNS, o sistema implementa **DNSSEC (Extensões de Segurança do Sistema de Nome de Domínio)** e um módulo de detecção **Bugus NXDOMAIN**.
+Para garantir que ninguém possa adulterar a resposta DNS, o sistema implementa **DNSSEC (Extensões de Segurança do Sistema de Nome de Domínio)**e um módulo de detecção**Bugus NXDOMAIN**.
 
 ---
 
@@ -17,14 +17,14 @@ DNSSEC adiciona assinaturas digitais aos registros DNS baseados em criptografia 
 
 ```mermaid
 graph TD
-    Root["🔑 Zona Raíz (.)<br/>Clave KSK Raíz (ICANN)"] -->|Firma DS| TLD["🔑 Zona TLD (.org / .com)<br/>Clave ZSK / KSK de Zona"]
-    TLD -->|Firma DS| Domain["🔑 Zona de Dominio (github.com)<br/>Clave Pública del Dominio"]
-    Domain -->|Firma RRSIG| Record["📄 Registros A / AAAA / HTTPS<br/>(Datos Verificados)"]
-    
-    subgraph ValidacionLocal ["🛡️ Validación Criptográfica en AdGuard Home"]
-        Record -.->|Comprobación RRSIG| Validator["Cálculo Criptográfico Local<br/>(enable_dnssec: true)"]
-        Validator -->|Firma Válida| Trust["✅ Auténtico y No Modificado"]
-        Validator -->|Firma Inválida / Tamper| Drop["🚨 SERVFAIL (Ataque Bloqueado)"]
+    Root["🔑 Zona raiz (.) / chave KSK raiz (ICANN)"] -->|Assinatura DS| TLD["🔑 Zona TLD (.org / .com) / chave ZSK / KSK da zona"]
+    TLD -->|Assinatura DS| Domain["🔑 Zona de domínio (github.com) / chave pública do domínio"]
+    Domain -->|Assinatura RRSIG| Record["📄 Registos A / AAAA / HTTPS (dados verificados)"]
+
+    subgraph ValidacionLocal ["🛡️ Validação criptográfica no AdGuard Home"]
+        Record -.->|Verificação RRSIG| Validator["Cômputo de criptografia local (enable_dnssec: true)"]
+        Validator -->|Assinatura válida| Trust["✅ Autêntico e não modificado"]
+        Validator -->|Assinatura inválida / adulteração| Drop["🚨 SERVFAIL (ataque impedido)"]
     end
 ```
 
@@ -32,7 +32,7 @@ graph TD
 1. **RRSIG (assinatura do registo de recursos):** contém assinatura digital computadorizada em um conjunto de logs (RRset) usando a chave privada da área.
 2. **DNSKEY:** contém a chave pública usada pelo AdGuard Home para validar a assinatura do `RRSIG`.
 3. **DS (assinador de delegação):** A chave criptográfica *Hash* `DNSKEY` publicada na área paterna (e. g. no `.com` para domínio `ejemplo.com`), criando uma cadeia ininterrupta até a chave raiz do ICANN.
-4. **NSEC / NSEC3 (próximo registo seguro):** Intruded demonstração criptográfica de que um domínio **não existe**, impedindo intermediários de inventar respostas ou abolir domínios legítimos.
+4. **NSEC / NSEC3 (próximo registo seguro):**Intruded demonstração criptográfica de que um domínio**não existe**, impedindo intermediários de inventar respostas ou abolir domínios legítimos.
 
 ---
 
@@ -51,7 +51,7 @@ graph TD
 ### Prática de Abuso da SIP
 Quando um usuário digita um domínio inexistente (e.g. `web-que-no-existe-12345.com`), o padrão DNS estabelece para devolver um código de resposta **`NXDOMAIN`** (domínio não existente).
 
-No entanto, numerosos provedores de Internet (Movistar / Telefónica, Vodafone, Orange, Comcast e Verizon) interceptam consultas que devem ser devolvidas `NXDOMAIN` e responderam com um endereço IP falso **** com seus próprios servidores de publicidade:
+No entanto, numerosos provedores de Internet (Movistar / Telefónica, Vodafone, Orange, Comcast e Verizon) interceptam consultas que devem ser devolvidas `NXDOMAIN` e responderam com um endereço IP falso  com seus próprios servidores de publicidade:
 * Redirecionar o navegador para portais com anúncios, links patrocinados e pixels de trilha.
 * Quebrar aplicativos que dependem de receber um `NXDOMAIN` legítimo para validar nomes ou detectar disponibilidade de serviço.
 
@@ -75,7 +75,7 @@ dns:
     - 63.251.179.17       # Qwest / CenturyLink Hijack
 ```
 
-Mecanismo de acção **:** Se algum servidor upstream retorna um endereço IP listado no `bogus_nxdomain`, AdGuard Home detecta sequestro comercial, descartar IP e dar ao cliente o código `NXDOMAIN` padrão claro.
+**Mecanismo de acção:** Se algum servidor upstream retorna um endereço IP listado no `bogus_nxdomain`, AdGuard Home detecta sequestro comercial, descartar IP e dar ao cliente o código `NXDOMAIN` padrão claro.
 
 ---
 
@@ -86,7 +86,7 @@ Mecanismo de acção **:** Se algum servidor upstream retorna um endereço IP li
 | **DNS Plano (UDP 53)** | ❌ N.o | ❌ N.o | ❌ No (IP exposto a IPS e servidor) | ❌ Nula |
 | **DNS-over-TLS (DoT 853)** | ✅ TLS | ⚠️ Só se houver DNSSEC | ❌ No (IP exposto ao servidor) | ⚠️ Pobre (porta 853 facilmente bloqueada) |
 | **DNS-Over-HTTPS (DoH 443)**| ✅ TLS | ⚠️ Só se houver DNSSEC | ❌ No (IP exposto ao servidor) | 🟡 Media (misturado com 443 tráfego web) |
-| **Fortaleza (DoH + Tor + DNSSEC + PIBI)** | ✅ TLS + Tor | ✅ **Riptografia DNSSEC** | ✅ **100% Anónimo (Tor Partida Node IP)** | ✅ **Máximo (fragmentação WinDivert TCP)** |
+| **Fortaleza (DoH + Tor + DNSSEC + PIBI)**| ✅ TLS + Tor | ✅**Riptografia DNSSEC**| ✅**100% Anónimo (Tor Partida Node IP)**| ✅**Máximo (fragmentação WinDivert TCP)** |
 
 ---
 *Updated documentation at v2.2.10 Check [Languages](Idiomas-pt) for the 12 gates and traduzed repository documents.*

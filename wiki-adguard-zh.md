@@ -37,7 +37,7 @@
 
 ## 1. 联合国 一般视野和设计哲学
 
-系统 **AdGuard Home + Tor DNS 隐私堡垒** 是一个局部近距离防御站,旨在将任何Windows工作站转变为节点 **免于大规模监视**, **零遥测泄露**, **IAPA 填补全部审查** 和 **通过人工智能主动防范威胁**.
+系统 **AdGuard Home + Tor DNS 隐私堡垒**是一个局部近距离防御站,旨在将任何Windows工作站转变为节点**免于大规模监视**,**零遥测泄露**,**IAPA 填补全部审查**和**通过人工智能主动防范威胁**.
 
 与传统的DNS环境不同,这种环境将请求盲目委托给大公司(Cloudflare,Google)或电信运营商本身(IAPA)的公共决策者:
 * **操作员的零信任:** IAPA只查看TCP / UDP 流量不可分,加密到Tor网络,无法读取什么域名咨询,时间和频率.
@@ -51,13 +51,13 @@
 
 | 威胁矢量 | 传统攻击机制 | 在堡垒执行的缓解措施 |
 | :--- | :--- | :--- |
-| **IAPA 间谍/** 数据保留 | 被动登记DNS UDP咨询平面文本(端口53)和导航元数据. | **隧道 Tor SOCKS5**: DoH咨询经过3次电离飞跃. 对于IAPA来说,当地DNS流量并不存在. |
+| **IAPA 间谍/**数据保留 | 被动登记DNS UDP咨询平面文本(端口53)和导航元数据. |**隧道 Tor SOCKS5**: DoH咨询经过3次电离飞跃. 对于IAPA来说,当地DNS流量并不存在. |
 | **深包检查(DPI)** | 国家或ISP对SNI的分析*服务器名称标识*和RST劫持。 | **GoodbyeDPI + WinDivert**: TCP在内核层面的破碎,尖端的SYN / ACK包和主机头伪造. |
-| **由** 交通关联 | 将网络活动与个人身份联系起来的时间统计模型。 | **Decoy DNS 白洗**: 不对称连续DNS噪声生成到学术来源,*jitter*随机化为20至55秒. |
-| **恶意 DGA 和 坏 DNS Tunes** | 生成高序随机域以跳跃黑名单的特洛伊人. | **Sentinel AI (Shannon's Entropy)**: han: 高血压检测DGA域的H(X) > 3.8美元,即时预防性驱逐`NXDOMAIN`。 |
+| **由**交通关联 | 将网络活动与个人身份联系起来的时间统计模型。 |**Decoy DNS 白洗**: 不对称连续DNS噪声生成到学术来源,*jitter*随机化为20至55秒. |
+| **恶意 DGA 和 坏 DNS Tunes**| 生成高序随机域以跳跃黑名单的特洛伊人. |**Sentinel AI (Shannon's Entropy)**: han: 高血压检测DGA域的H(X) > 3.8美元,即时预防性驱逐`NXDOMAIN`。 |
 | **Balizas C2(指挥和控制)** | 恶意软件植入 *经常信标* 在正常的时间间隔。 | **临时差异分析**: 标准偏差计算 (\ sigma < 400\ text {ms} $) 在协商间隔时间。 |
-| **Windows 11劫持的53号港口** | `SharedAccess`服务(ICS / Hyper-V)为AdGuard Home设置的53号区间. | **注入`IcsDnsEnabled = 0`**记录: 在 `ipnathlp.dll` 启用 DNS 代理服务器, 并指定明确的套接字 。 |
-| **装模作样** | 欺诈性的DNS反应(DNS Spoofing / man-in-the-Middle). | **DNSSEC 闭合+平行DoH**: RRSIG 加密验证和多法域竞争性解决 |
+| **Windows 11劫持的53号港口**| `SharedAccess`服务(ICS / Hyper-V)为AdGuard Home设置的53号区间. |**注入`IcsDnsEnabled = 0`**记录: 在 `ipnathlp.dll` 启用 DNS 代理服务器, 并指定明确的套接字 。 |
+| **装模作样**| 欺诈性的DNS反应(DNS Spoofing / man-in-the-Middle). |**DNSSEC 闭合+平行DoH**: RRSIG 加密验证和多法域竞争性解决 |
 
 ---
 
@@ -65,49 +65,50 @@
 
 ```mermaid
 flowchart TD
-    subgraph Host ["💻 Host Local (Windows 11)"]
-        Browser["🌐 Navegador (Brave / Chrome / Firefox)"]
-        Decoy["🎲 Decoy DNS Noise (decoy_dns.js)"]
-        Apps["📦 Aplicaciones del Sistema Operativo"]
-        
-        Browser -->|Petición UDP/TCP 0ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
-        Decoy -->|Tráfico Señuelo Jitter 20-55s| AGH
-        Apps -->|Petición UDP/TCP 0ms| AGH
+    subgraph Host ["💻 本地主机 (Windows 11)"]
+        Browser["🌐 浏览器 (Brave / Chrome / Firefox)"]
+        Decoy["🎲 诱饵 DNS 噪声 (decoy_dns.js)"]
+        Apps["📦 系统应用"]
 
-        subgraph LocalDefense ["🧠 Módulos de Defensa Local"]
-            Centinela["🤖 Centinela AI (ai_dns_guard.js)<br/>• Entropía de Shannon DGA<br/>• Detección de Balizas C2<br/>• Inyección de Reglas NXDOMAIN"]
-            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Escaneos Nmap, SSH, RDP<br/>• Fugas DNS/DoT, WPAD, mDNS"]
-            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI, SnortIDS)<br/>• Arbitraje Puerto 53"]
-            Cache["⚡ RAM Optimistic Cache<br/>• 32 MB de RAM (~100k registros)<br/>• TTL Optimista 1m - 24h"]
+        Browser -->|UDP/TCP 请求 0 ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
+        Decoy -->|诱饵流量抖动 20-55 秒| AGH
+        Apps -->|UDP/TCP 请求 0 ms| AGH
+
+        subgraph LocalDefense ["🧠 本地防御模块"]
+            Centinela["🤖 AI 哨兵 (ai_dns_guard.js)<br/>• Shannon DGA 熵值<br/>• C2 信标检测<br/>• NXDOMAIN 规则注入"]
+            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Nmap、SSH、RDP 扫描<br/>• DNS/DoT 泄漏、WPAD、mDNS"]
+            Watchdog["🐕 自愈看门狗 (watchdog.ps1)<br/>• 服务监控 (Tor、AGH、GDPI、SnortIDS)<br/>• 53 端口仲裁"]
+            Cache["⚡ 乐观 RAM 缓存<br/>• 32 MB 内存（约 10 万条记录）<br/>• 乐观 TTL 1 分钟 - 24 小时"]
         end
 
         AGH <--> Centinela
         AGH <--> Cache
-        Watchdog -.->|Supervisa y Auto-Repara| AGH
-        Watchdog -.->|Supervisa y Auto-Repara| TorProxy
-        Watchdog -.->|Supervisa y Auto-Repara| GDPI
-        Watchdog -.->|Supervisa y Auto-Repara| Snort
-        Snort -->|Alertas DPAPI vía SOCKS5| TorProxy
+        Watchdog -.->|监控并自动修复| AGH
+        Watchdog -.->|监控并自动修复| TorProxy
+        Watchdog -.->|监控并自动修复| GDPI
+        Watchdog -.->|监控并自动修复| Snort
+        Snort -->|通过 SOCKS5 发送 DPAPI 告警| TorProxy
     end
 
-    subgraph EvasionLayer ["🛡️ Capa Anti-Inspección (Kernel Space)"]
-        GDPI["⚡ GoodbyeDPI (WinDivert.sys)<br/>• Segmentación TCP de paquetes SNI<br/>• Inyección de cabeceras HTTP desfasadas<br/>• Evasión de Bloqueos Regionales"]
+    subgraph EvasionLayer ["🛡️ 反深度包检测层（内核空间）"]
+        GDPI["⚡ GoodbyeDPI (WinDivert64.sys)<br/>• SNI 数据包的 TCP 分段<br/>• 伪造 Host 请求头<br/>• SNI 混淆"]
     end
 
-    subgraph AnonymityLayer ["🧅 Capa de Anonimización (Tor Network)"]
-        TorProxy["🧅 Tor SOCKS5 Gateway (127.0.0.1:9050)"]
-        OnionDNS["🧅 Tor Native DNS Resolver (127.0.0.1:5350)"]
+    subgraph AnonymityLayer ["🧅 匿名层（Tor 网络）"]
+        DoHBridge["🔌 DoH/Tor 桥接 (127.0.0.1:5336)"]
+        TorProxy["🧅 Tor SOCKS5 网关 (127.0.0.1:9050)"]
+        OnionDNS["🧅 Tor 原生 DNS 解析器 (127.0.0.1:5350)"]
     end
 
-    subgraph Internet ["🌍 Red Externa (DNS-over-HTTPS)"]
-        Resolvers["🔒 Quad9 primario + Cloudflare respaldo vía Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare fallback)<br/>• EDNS0 Padding + DNSSEC validado"]
-        OnionNet["🧅 Servicios Ocultos (.onion Hidden Services)"]
+    subgraph Internet ["🌍 外部网络（DNS-over-HTTPS）"]
+        Resolvers["🔒 Quad9 主用 + Cloudflare 备用，经 Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare)<br/>• EDNS0 Padding + 已验证 DNSSEC"]
+        OnionNet["🧅 Tor 网络（.onion 隐藏服务）"]
     end
 
-    AGH -->|Puente local 5336| TorProxy
-    AGH -->|Consultas específicas .onion| OnionDNS
-    TorProxy --> GDPI
-    GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
+    AGH -->|DNS 回环 5336| DoHBridge
+    DoHBridge -->|SOCKS5 9050| TorProxy
+    AGH -->|.onion 查询| OnionDNS
+    TorProxy -->|加密 3 跳隧道| Resolvers
     OnionDNS --> OnionNet
 ```
 
@@ -123,7 +124,7 @@ AdGuard Home作为建筑的协调大脑:
 * **高风险 TLDS 屏蔽:**被`$deny`完成的`.zip`域和`.mov`自动拒绝,以防止*签名钓鱼*并进行恶意文件.
 
 ### 4.2 (英语). DoH桥过托尔(SOCKS5 + DNS.
-*  **为什么? `http_proxy` 直接用于 DNS:** 单位 AdGuard Home `http_proxy: socks5://127.0.0.1:9050` 只覆盖 HTTP 管理客户端(下载列表/ 更新); `dnsproxy` 无法忍受 `socks5://` 因此所有标准查询都会通过 **`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** 旋转 `IsolateSOCKSAuth`.
+*  **为什么? `http_proxy` 直接用于 DNS:**单位 AdGuard Home `http_proxy: socks5://127.0.0.1:9050` 只覆盖 HTTP 管理客户端(下载列表/ 更新); `dnsproxy` 无法忍受 `socks5://` 因此所有标准查询都会通过**`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** 旋转 `IsolateSOCKSAuth`.
 * **土著域分辨率 `.onion`:**
   ```yaml
   - '[/onion/]127.0.0.1:5350'
@@ -159,7 +160,7 @@ $H(X)= -\ sum {i=1} ^ {n} P(x i)\日志 2 P(x i)$
 4. 它保留了`GoodbyeDPI`,`Centinela AI`,`Decoy Traffic`,如果安装了Snort,则监视NSSM `SnortIDS`的服务,`C:\Snort\log\alert.ids`的生长/存在和`Snort_Notify_Watcher`的表.
 
 ### 4.7 (英语). IRS 负债和安全警报(`Snort 2.9.x Win64 + Npcap`)
-*  **土著伙伴关系:** `scripts/setup-snort.ps1` 部署数 **2.9.x 鼻涕虫 Win64** 关于局域网物理适配器的被动模式 **Npcap** (`LoopbackSupport=1`, `checksum_mode: none`),无冲突地共存 `WinDivert64.sys` (`GoodbyeDPI`),并自动从Winpchap x86向 `legacy-x86-winpcap-bak\`.
+*  **土著伙伴关系:**`scripts/setup-snort.ps1` 部署数**2.9.x 鼻涕虫 Win64**关于局域网物理适配器的被动模式**Npcap** (`LoopbackSupport=1`, `checksum_mode: none`),无冲突地共存 `WinDivert64.sys` (`GoodbyeDPI`),并自动从Winpchap x86向 `legacy-x86-winpcap-bak\`.
 *  **55项地方规则(`config/local.rules`):** 它们探测到被监测域的进入、局域网的CRI提示、Nmap扫描(SYN / FIN / XMAS / NULL / 有效载荷)、SSH尝试(`:22`)和RDP(`:3389`), DNS 泄漏(`:53`) / DoT (`:853`),流量 `mDNS` / `LLMNR` / `NBT-NS` 袭击 `WPAD`.
 * **通知 `ntfy` DPAPI 通过 Tor (`scripts/snort-notify.ps1`)和旋转(`scripts/snort-logrotate.ps1`):** 维吉拉 `alert.ids` 最低特权`S-1-5-19`),以 DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`),将内部自动消毒,并在 `C:\Snort\log\archive\`。完整的指南 [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11-zh).
 
@@ -168,7 +169,7 @@ $H(X)= -\ sum {i=1} ^ {n} P(x i)\日志 2 P(x i)$
 ## 5个 Windows 11(`ipnathlp.dll`)停用端口53
 
 ### 法医诊断
-在Windows 11和Windows 10上,同时启用组件,例如 **超V级**, **WSL2 维基月球** 和 **移动无线覆盖区(霍茨波特)**,操作系统生成虚拟网络适配器(例如 `vEthernet (Default Switch)`).
+在Windows 11和Windows 10上,同时启用组件,例如 **超V级**,**WSL2 维基月球**和**移动无线覆盖区(霍茨波特)**,操作系统生成虚拟网络适配器(例如 `vEthernet (Default Switch)`).
 
 为这些虚拟适配器提供连接, Windows 开始 **`SharedAccess` (**(a) 服务。`C:\Windows\System32\ipnathlp.dll`)包含一个过时的代理 DNS 服务器,可以链接到 `0.0.0.0:53 UDP` 使用 `SO_EXCLUSIVEADDRUSE` 插座旗帜 。
 
@@ -239,7 +240,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\install_fortress.ps1
 1. **避免 DoH 内部强制到数字 IPS:**
 Chromium在直接使用DNS-Over-HTTPS时严格验证SSL证书. 为了最好地利用堡垒的Tor输油管,在0ms:
    * 转到: `Configuración` > `Privacidad y Seguridad` > `Seguridad`. (原始内容存档于2019-09-04).
-   * 单位 **使用** 安全 DNS 区域, 选择 **"与你目前的服务供应商"** (或为明确用途而去掉) `127.0.0.1` (原始内容存档于2017-09-28). Official website.
+   * 单位 **使用**安全 DNS 区域, 选择**"与你目前的服务供应商"** (或为明确用途而去掉) `127.0.0.1` (原始内容存档于2017-09-28). Official website.
 2. **加密客户你好(ECH):**
 勇敢和Chrome得到了ECH的支持. 在AdGuard Home用上游服务器参数解析HTTPS(Type 65)请求后,浏览器会自动与所支持的网站(如CloudFlare和GitHub)谈判ECH,在TLS握手时对SNI进行密码.
 3. **重新启动浏览器:**

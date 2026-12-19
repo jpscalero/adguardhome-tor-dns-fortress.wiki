@@ -55,13 +55,13 @@ El documento enciclopédico principal que consolida en un solo artículo: filoso
 
 * **Asistente de credenciales:** `asistente-adguard.ps1` escribe la contraseña real del panel (`$panelSecret`) en `PANEL-CREDENCIALES.txt` tras blindar la ACL, limpia la variable de memoria y verifica `$LASTEXITCODE`.
 * **ACL fail-closed en notificaciones:** `snort-notify.ps1` crea el `.curlcfg` vacío, aplica `icacls` con SIDs válidos (`S-1-5-18`, `S-1-5-32-544`, `S-1-5-19`), comprueba `$LASTEXITCODE` y solo entonces escribe credenciales; si falla devuelve `acl-failed-<código>`.
-* **Paridad y limpieza en `C:\Snort`:** EOL CRLF fijado en `.gitattributes`, hashes SHA-256 idénticos en los 9 ficheros compartidos, `VER_SNORT.exe` (visor sin firma) retirado y respaldado, y `AdGuardHome.exe` v1.0.2 firmado documentado frente al pin v1.0.0.
+* **Paridad y limpieza en `C:\Snort`:** EOL CRLF fijado en `.gitattributes`, hashes SHA-256 idénticos en los 9 ficheros compartidos, `VER_SNORT.exe` (visor sin firma) retirado y respaldado, y `AdGuardHome.exe` v1.0.2 firmado documentado frente al pin v1.0.2.
 * **UX y lint:** `test_fortress.ps1` añade `-Pause` y pausa interactiva; lint/PSSA excluyen `.git`, `node_modules` y `dist`; `tools/check-i18n.py` bloquea stubs, exige paridad ≥80 % de secciones y versión actual; traducción completa en 12 idiomas del repositorio y de la Wiki.
 
 ### v2.2.9 — base heredada (auditoría anterior)
 
 * **Privacidad fail-closed:** `snort-notify.ps1` no hace fallback silencioso a `https-direct` con Tor activo; solo con `SNORT_NTFY_ALLOW_DIRECT_FALLBACK=1`. Reintento acotado, credencial SOCKS rotativa, backoff de 60 s y `[WARN]` siempre registrado.
-* **Instalador verificado:** `descargar-componentes.ps1` fija versión y SHA-256 (AdGuard Home v1.0.0, Tor 16.0.4, GoodbyeDPI 0.2.2) y valida Authenticode de `AdGuardHome.exe`; aborta con código 1 si algo no coincide.
+* **Instalador verificado:** `descargar-componentes.ps1` fija versión y SHA-256 (AdGuard Home v1.0.2, Tor 16.0.4, GoodbyeDPI 0.2.2) y valida Authenticode de `AdGuardHome.exe`; aborta con código 1 si algo no coincide.
 * **Secretos protegidos:** contraseñas por fichero efímero con ACL exclusiva y ACL inmediata en `PANEL-CREDENCIALES.txt` y `.env`; sin `-SkipEnvAcl`.
 * **Failsafe tolerante:** sonda UDP DNS real con `TimeoutMs=6500`, reintentos y comprobación de servicio/SOCKS 9050 antes de activar la emergencia.
 * **Snort unificado:** 55 reglas afinadas (`1000103` y `1000110`–`1000112` rev:2), rotación de logs NSSM, mutex watchdog/`Snort_Health`, `verify_snort.ps1` y `snort-manager.ps1` alineados con `jpscalero/snort-fortress` v1.1.0.

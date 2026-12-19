@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-Em seguida, verifique cada capa **de fora** seguindo estes testes **8** reais:
+Em seguida, verifique cada capa **de fora**seguindo estes testes**8** reais:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. Verifique se o navegador não salta com seu próprio DoH
 
-* Abrir **`chrome://policy`**, **`edge://policy`** ou **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* Abrir **`chrome://policy`**,**`edge://policy`**ou**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * No Firefox (`about:config`): `network.trr.mode` em `0` ou `5`.
 
 ---

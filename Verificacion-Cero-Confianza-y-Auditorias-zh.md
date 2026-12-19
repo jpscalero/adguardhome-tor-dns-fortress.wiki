@@ -2,7 +2,7 @@
 
 [Español](Verificacion-Cero-Confianza-y-Auditorias) · [English](Verificacion-Cero-Confianza-y-Auditorias-en) · [Français](Verificacion-Cero-Confianza-y-Auditorias-fr) · [Deutsch](Verificacion-Cero-Confianza-y-Auditorias-de) · [Português](Verificacion-Cero-Confianza-y-Auditorias-pt) · [Italiano](Verificacion-Cero-Confianza-y-Auditorias-it) · [Polski](Verificacion-Cero-Confianza-y-Auditorias-pl) · [Русский](Verificacion-Cero-Confianza-y-Auditorias-ru) · [中文](Verificacion-Cero-Confianza-y-Auditorias-zh) · [العربية](Verificacion-Cero-Confianza-y-Auditorias-ar) · [Ελληνικά](Verificacion-Cero-Confianza-y-Auditorias-el) · [Svenska](Verificacion-Cero-Confianza-y-Auditorias-sv)
 
-> **更新 v2.2.10(2026-12-18):** `npm test` (35次无网络统一试验),BOM/AST,47次 `.ps1`, PSSA 有 0 封堵通知, 链接验证器(0 破), i18N(21 / 21 个家庭用 12 种语言), 一致版本 2.2. 10, `test_fortress.ps1` 28 / 28, `integrity-check.ps1 -Verify` 49 / 49, `snort -T` OK,还有 `verify_snort.ps1` 28 确定/0 错误。 [语文](Idiomas-zh) [更改日志](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **更新 v2.2.10(2026-12-18):** `npm test` (35次无网络统一试验),BOM/AST,47次 `.ps1`, PSSA 有 0 封堵通知, 链接验证器(0 破), i18N(21 / 21 个家庭用 12 种语言), 一致版本 2.2.10, `test_fortress.ps1` 28 / 28, `integrity-check.ps1 -Verify` 49 / 49, `snort -T` OK,还有 `verify_snort.ps1` 28 确定/0 错误。 [语文](Idiomas-zh) [更改日志](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 > **如何用外部的,负的和破坏性的测试证明堡垒的每一层都保护实际的包,而不返回假的"OK".**
@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-然后检查每个 **从外面披风** 之后 **8个实际** 测试:
+然后检查每个 **从外面披风**之后**8个实际** 测试:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. 检查浏览器没有跳动自己的 DoH
 
-* 开门 **`chrome://policy`**, **`edge://policy`** 或 **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* 开门 **`chrome://policy`**,**`edge://policy`**或**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * 在Firefox(`about:config`)中: `network.trr.mode`位于`0`或`5`.
 
 ---

@@ -31,13 +31,13 @@
 8. [Performance and Caché Optimist](#8-الأداء-والتحسين-الأمثل-للمحاسبة)
 9. [Vivo Verification and Diagnosis Suite](#9-موقع-التحقق-والتشخيص)
 10. [maintenance, Security Copies and Recovery](#10-لوازم-الصيانة-والأمن-والإنعاش)
-11. [Problem Resolution Matrix (Troublehooting)](#11-مشكلة-مصفوفة-القرار-الضرب-الرهيب)
+11. [Problem Resolution Matrix (Troubleshooting)](#11-مشكلة-مصفوفة-القرار-الضرب-الرهيب)
 
 ---
 
 ## 1 رؤية عامة وفلسفة التصميم
 
-النظام **AdGuard Home + Tor DNS Privacy Fortress** هو محطة دفاعية محلية مصممة لتحويل أي محطة عمل من طراز Windows إلى عقد مع **الحصانة من المراقبة الجماعية**, **عدم تسرب أي قياس عن بعد**, **ملء الرقابة الكلية من قبل الرابطة** و **الحماية الاستباقية من التهديدات من خلال الاستخبارات الاصطناعية**.
+النظام **AdGuard Home + Tor DNS Privacy Fortress**هو محطة دفاعية محلية مصممة لتحويل أي محطة عمل من طراز Windows إلى عقد مع**الحصانة من المراقبة الجماعية**,**عدم تسرب أي قياس عن بعد**,**ملء الرقابة الكلية من قبل الرابطة**و**الحماية الاستباقية من التهديدات من خلال الاستخبارات الاصطناعية**.
 
 وخلافاً للأوضاع التقليدية لنظم الأمن السلبية التي تفوض فيها الطلبات بشكل أعمى إلى صانعي القرارات العامة من الشركات الكبرى (كلودفلور، غوغل) أو إلى مشغل الاتصالات السلكية واللاسلكية نفسه:
 * **الصندوق الصفري للمشغل:** The IAPA only looks at TCP / UDP traffic indistinguishable and encrypted to the Tor network. لا أستطيع قراءة ما هي مشاورات أسماء النطاقات، أي وقت وكم مرة.
@@ -51,13 +51,13 @@
 
 | مصدر التهديد | آلية الهجوم التقليدي | Mitigation implemented at the fort |
 | :--- | :--- | :--- |
-| **IAPA Spieling /** الاحتفاظ بالبيانات | (د) التسجيل السلبي للمشاورات المتعلقة بالآلية العالمية لسواتل الملاحة (الوارد 53) والبيانات الفوقية للملاحة. | **Tunnel Tor SOCKS5**: The DoH consultations travel through 3 Ionized leaps. بالنسبة لوكالة الشرطة الدولية، لا وجود لحركة المرور المحلية لدائرة الأمن الوطني. |
+| **IAPA Spieling /**الاحتفاظ بالبيانات | (د) التسجيل السلبي للمشاورات المتعلقة بالآلية العالمية لسواتل الملاحة (الوارد 53) والبيانات الفوقية للملاحة. |**Tunnel Tor SOCKS5**: The DoH consultations travel through 3 Ionized leaps. بالنسبة لوكالة الشرطة الدولية، لا وجود لحركة المرور المحلية لدائرة الأمن الوطني. |
 | **Deep Package Inspection (DPI)** | State or ISP analysis of SNI*اسم الموظف*وسرقة سيارة (آر إس) | **GoodbyeDPI + WinDivert**: TCP fragmentation at kernel level, tipping of SYN / ACKpackets and host headgery. |
-| **Fitted by** Traffic Correlation | نماذج إحصائية للتوقيت التي تربط نشاط الشبكة بالهوية الشخصية. | **Decoy DNS Whitewashing**: Asymptomatic continuous DNS noise generation to academic sources with *jitter* randomized from 20 to 55 seconds. |
-| **Malware DGA and bad DNS Tunes** | طروادة تولد مناطق عشوائية عالية الطلب لقفز قوائم سوداء. | **سيد (شانون)**: الكشف الدوري لمجالات الـ ديغا بـ 3.8 دولار ووقف فوري للوقاية `NXDOMAIN`. |
+| **Fitted by**Traffic Correlation | نماذج إحصائية للتوقيت التي تربط نشاط الشبكة بالهوية الشخصية. |**Decoy DNS Whitewashing**: Asymptomatic continuous DNS noise generation to academic sources with *jitter* randomized from 20 to 55 seconds. |
+| **Malware DGA and bad DNS Tunes**| طروادة تولد مناطق عشوائية عالية الطلب لقفز قوائم سوداء. |**سيد (شانون)**: الكشف الدوري لمجالات الـ ديغا بـ 3.8 دولار ووقف فوري للوقاية `NXDOMAIN`. |
 | **Balizas C2 (Command)** | برمجيات البرمجيات الخبيثة *المنارات العادية* في فترات منتظمة | **Sentinel AI (Temporary Variance Analysis)**: (ب) حساب الانحراف المعياري (بدولارات الولايات المتحدة) |
-| **Port 53 hijacking by Windows 11** | The `SharedAccess` service (ICS / Hyper-V) blocks port 53 for AdGuard Home. | **Injection into `IcsDnsEnabled = 0`** Record: DNS proxy deactivation at `ipnathlp.dll` and explicit socket assignment. |
-| **Faking and Faking** | Fraudulent DNS responses (DNS Spoofing / man-in-Middle). | **DNSSEC مغلقة + Parallel DoH**: Cryptographic Validation of RRSIG and Multijurisdictional Competitive Resolution |
+| **Port 53 hijacking by Windows 11**| The `SharedAccess` service (ICS / Hyper-V) blocks port 53 for AdGuard Home. |**Injection into `IcsDnsEnabled = 0`** Record: DNS proxy deactivation at `ipnathlp.dll` and explicit socket assignment. |
+| **Faking and Faking**| Fraudulent DNS responses (DNS Spoofing / man-in-Middle). |**DNSSEC مغلقة + Parallel DoH**: Cryptographic Validation of RRSIG and Multijurisdictional Competitive Resolution |
 
 ---
 
@@ -65,49 +65,50 @@
 
 ```mermaid
 flowchart TD
-    subgraph Host ["💻 Host Local (Windows 11)"]
-        Browser["🌐 Navegador (Brave / Chrome / Firefox)"]
-        Decoy["🎲 Decoy DNS Noise (decoy_dns.js)"]
-        Apps["📦 Aplicaciones del Sistema Operativo"]
-        
-        Browser -->|Petición UDP/TCP 0ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
-        Decoy -->|Tráfico Señuelo Jitter 20-55s| AGH
-        Apps -->|Petición UDP/TCP 0ms| AGH
+    subgraph Host ["💻 المضيف المحلي (Windows 11)"]
+        Browser["🌐 المتصفح (Brave / Chrome / Firefox)"]
+        Decoy["🎲 ضوضاء DNS الخادعة (decoy_dns.js)"]
+        Apps["📦 تطبيقات النظام"]
 
-        subgraph LocalDefense ["🧠 Módulos de Defensa Local"]
-            Centinela["🤖 Centinela AI (ai_dns_guard.js)<br/>• Entropía de Shannon DGA<br/>• Detección de Balizas C2<br/>• Inyección de Reglas NXDOMAIN"]
-            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Escaneos Nmap, SSH, RDP<br/>• Fugas DNS/DoT, WPAD, mDNS"]
-            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI, SnortIDS)<br/>• Arbitraje Puerto 53"]
-            Cache["⚡ RAM Optimistic Cache<br/>• 32 MB de RAM (~100k registros)<br/>• TTL Optimista 1m - 24h"]
+        Browser -->|طلب UDP/TCP 0 مللي ثانية| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
+        Decoy -->|تذبذب حركة الطُعم 20-55 ثانية| AGH
+        Apps -->|طلب UDP/TCP 0 مللي ثانية| AGH
+
+        subgraph LocalDefense ["🧠 وحدات الدفاع المحلية"]
+            Centinela["🤖 حارس الذكاء الاصطناعي (ai_dns_guard.js)<br/>• إنتروبيا DGA لشانون<br/>• كشف إشارات C2<br/>• حقن قواعد NXDOMAIN"]
+            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• فحوصات Nmap وSSH وRDP<br/>• تسريبات DNS/DoT وWPAD وmDNS"]
+            Watchdog["🐕 مراقب ذاتي الإصلاح (watchdog.ps1)<br/>• مراقبة الخدمات (Tor وAGH وGDPI وSnortIDS)<br/>• تحكيم المنفذ 53"]
+            Cache["⚡ ذاكرة RAM التخزينية المتفائلة<br/>• 32 ميجابايت RAM (نحو 100 ألف سجل)<br/>• TTL متفائل 1 دقيقة - 24 ساعة"]
         end
 
         AGH <--> Centinela
         AGH <--> Cache
-        Watchdog -.->|Supervisa y Auto-Repara| AGH
-        Watchdog -.->|Supervisa y Auto-Repara| TorProxy
-        Watchdog -.->|Supervisa y Auto-Repara| GDPI
-        Watchdog -.->|Supervisa y Auto-Repara| Snort
-        Snort -->|Alertas DPAPI vía SOCKS5| TorProxy
+        Watchdog -.->|يراقب ويصلح تلقائياً| AGH
+        Watchdog -.->|يراقب ويصلح تلقائياً| TorProxy
+        Watchdog -.->|يراقب ويصلح تلقائياً| GDPI
+        Watchdog -.->|يراقب ويصلح تلقائياً| Snort
+        Snort -->|تنبيهات DPAPI عبر SOCKS5| TorProxy
     end
 
-    subgraph EvasionLayer ["🛡️ Capa Anti-Inspección (Kernel Space)"]
-        GDPI["⚡ GoodbyeDPI (WinDivert.sys)<br/>• Segmentación TCP de paquetes SNI<br/>• Inyección de cabeceras HTTP desfasadas<br/>• Evasión de Bloqueos Regionales"]
+    subgraph EvasionLayer ["🛡️ طبقة مكافحة الفحص (مساحة النواة)"]
+        GDPI["⚡ GoodbyeDPI (WinDivert64.sys)<br/>• تقسيم TCP لحزم SNI<br/>• ترويسة Host مزيفة<br/>• تشويش SNI"]
     end
 
-    subgraph AnonymityLayer ["🧅 Capa de Anonimización (Tor Network)"]
-        TorProxy["🧅 Tor SOCKS5 Gateway (127.0.0.1:9050)"]
-        OnionDNS["🧅 Tor Native DNS Resolver (127.0.0.1:5350)"]
+    subgraph AnonymityLayer ["🧅 طبقة إخفاء الهوية (شبكة Tor)"]
+        DoHBridge["🔌 جسر DoH/Tor (127.0.0.1:5336)"]
+        TorProxy["🧅 بوابة Tor SOCKS5 (127.0.0.1:9050)"]
+        OnionDNS["🧅 محلل DNS الأصلي لـ Tor (127.0.0.1:5350)"]
     end
 
-    subgraph Internet ["🌍 Red Externa (DNS-over-HTTPS)"]
-        Resolvers["🔒 Quad9 primario + Cloudflare respaldo vía Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare fallback)<br/>• EDNS0 Padding + DNSSEC validado"]
-        OnionNet["🧅 Servicios Ocultos (.onion Hidden Services)"]
+    subgraph Internet ["🌍 الشبكة الخارجية (DNS-over-HTTPS)"]
+        Resolvers["🔒 Quad9 أساسي + Cloudflare احتياطي عبر Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare)<br/>• EDNS0 Padding + DNSSEC موثق"]
+        OnionNet["🧅 شبكة Tor (خدمات مخفية .onion)"]
     end
 
-    AGH -->|Puente local 5336| TorProxy
-    AGH -->|Consultas específicas .onion| OnionDNS
-    TorProxy --> GDPI
-    GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
+    AGH -->|استرجاع DNS 5336| DoHBridge
+    DoHBridge -->|SOCKS5 9050| TorProxy
+    AGH -->|استعلامات .onion| OnionDNS
+    TorProxy -->|نفق مشفر من 3 قفزات| Resolvers
     OnionDNS --> OnionNet
 ```
 
@@ -123,7 +124,7 @@ flowchart TD
 * **High risk TLDS blocking:** they are automatically refused by `$deny` domains completed at `.zip` and `.mov` to prevent *autograph phishing* and performing malicious files.
 
 ### 4-2 جسر DoH فوق تور (SOCKS5 + DNS.ion)
-*  **لم لا؟ `http_proxy` مباشرة لـ DNS:** In AdGuard Home `http_proxy: socks5://127.0.0.1:9050` (أ) لا يشمل سوى عميل إدارة برنامج نقل الأسلحة البشرية (التحميل التدريجي للقوائم/التحديثات)؛ `dnsproxy` لا يمكن الوقوف `socks5://` كـ "دي إن إس" هذا هو السبب في كل الاستفسارات القياسية السفر من قبل **`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** مع التناوب `IsolateSOCKSAuth`.
+*  **لم لا؟ `http_proxy` مباشرة لـ DNS:**In AdGuard Home `http_proxy: socks5://127.0.0.1:9050` (أ) لا يشمل سوى عميل إدارة برنامج نقل الأسلحة البشرية (التحميل التدريجي للقوائم/التحديثات)؛ `dnsproxy` لا يمكن الوقوف `socks5://` كـ "دي إن إس" هذا هو السبب في كل الاستفسارات القياسية السفر من قبل**`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** مع التناوب `IsolateSOCKSAuth`.
 * **Native Domain Resolution `.onion`:**
   ```yaml
   - '[/onion/]127.0.0.1:5350'
@@ -135,12 +136,12 @@ GoodbyeDPI تشغيل على مستوى الكينل باستخدام `WinDivert
 1. **SSI Package Segmentation:** غطّي حزمة (تي إل إس) الأولى إلى جزأين في الحدّ الدقيق الذي يبدأ فيه رئيس مؤشر اسم السيرفر. وتأمل جدران الحماية العميقة للرصد في رؤية اسم النطاق في حزمة واحدة متقاربة. عندما يُصبحونَ مجزّئينَ، المحللون السلبيون يَخْفقونَ في إعادة بناء التدفقِ ويَسْمحونَ للارتباطِ بدون كبحهم.
 2. **Injection of Host False Head at flat HTTP: وتضيف شركة** رأساً له حيز إضافي يشير إلى قوائم الحجب الخاصة بمقدمي خدمات الإنترنت.
 
-### 4.4. ري)ري(`ai_dns_guard.js`)
-An independent intelligence and response agent written at Node.js that monitors the registration of events in real time:
-* **كشف (دي جي) (الجيل الرئيسي) باستخدام نسخة (شانون)**
-حساب مستوى عدم التيقن من المعلومات
-h (X) = -/ sum   {i = 1} {n} P (x   i)/ log   2 P (x i) $
-عندما يكون سعر الصرف (xx) &apos; 1` هو تواتر الحرف (xx) دولار - أي على علامة النطاق. وإذا تجاوز النسيج العتبة الحرجة (H(X) > $3.8) وطولها أكثر من 12 شخصية (مثالية أسر الفدية مثل لوكي أو كريبتو لوكر أو نيوكورز)، فإن البرلمان يشرع على الفور في تطبيق قاعدة حجب دينامية:
+### 4.4. حارس الذكاء الاصطناعي (`ai_dns_guard.js`)
+وكيل استخبارات واستجابة مستقل مكتوب بـ Node.js يراقب سجل الأحداث في الوقت الفعلي:
+* **اكتشاف DGA (خوارزميات توليد النطاقات) عبر إنتروبيا شانون:**
+  يحسب مستوى عدم اليقين المعلوماتي لاسم النطاق:
+  $$H(X) = -\sum_{i=1}^{n} P(x_i) \log_2 P(x_i)$$
+  حيث $P(x_i)$ هو تكرار ظهور الحرف $x_i$ في تسمية النطاق. إذا تجاوزت الإنتروبيا العتبة الحرجة ($H(X) > 3.8$) وكان الطول أكثر من 12 حرفًا (وهو نمط شائع لعائلات الفدية مثل Locky أو CryptoLocker أو Necurs)، يضيف الحارس فورًا قاعدة حجب ديناميكية:
   ```text
   ||dominio-sospechoso.com^$dnsrewrite=NXDOMAIN
   ```
@@ -159,16 +160,16 @@ h (X) = -/ sum   {i = 1} {n} P (x   i)/ log   2 P (x i) $
 4. إنها تبقي `GoodbyeDPI`, `Centinela AI`, `Decoy Traffic` و، إذا تم تركيب (سنورت)، يُراقب الأمن القومي `SnortIDS` الخدمة `C:\Snort\log\alert.ids`النمو/الوجود `Snort_Notify_Watcher`الساعة
 
 ### 4.7. IRS Liabilities and Security alerts (`Snort 2.9.x Win64 + Npcap`)
-*  **الشراكة الوطنية:** `scripts/setup-snort.ps1` النشرات **Snort 2.9.x Win64** في وضع سلبي حول المكيّف المادي للشبكة المحلية **Npcap** (`LoopbackSupport=1`, `checksum_mode: none` تتعايش بدون تعارض `WinDivert64.sys` (`GoodbyeDPI` وبانحراف تلقائي من وينبشاب X86 إلى `legacy-x86-winpcap-bak\`.
+*  **الشراكة الوطنية:**`scripts/setup-snort.ps1` النشرات**Snort 2.9.x Win64**في وضع سلبي حول المكيّف المادي للشبكة المحلية**Npcap** (`LoopbackSupport=1`, `checksum_mode: none` تتعايش بدون تعارض `WinDivert64.sys` (`GoodbyeDPI` وبانحراف تلقائي من وينبشاب X86 إلى `legacy-x86-winpcap-bak\`.
 *  **55 قاعدة محلية `config/local.rules`):** They detect access to monitored domains, CRI pings at LAN, Nmap scans (SYN / FIN / XMAS / NUL / Payload), SSH attempts (SSH `:22` and RDP (`:3389` - تسرب الحمض النووي (DNS) `:53`) / DoT (`:853` المرور `mDNS` / `LLMNR` / `NBT-NS` والهجمات `WPAD`.
-* **الإخطارات `ntfy` DPAPI عن طريق البر`scripts/snort-notify.ps1`والتناوب ()`scripts/snort-logrotate.ps1`):** Vigila `alert.ids` بموجب الحد الأدنى من الامتيازات`S-1-5-19`() الرقم /الموضوع مع DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`يُحرّكُ الأصابع الداخلية ويُدوّنُ الشعارَ المُضغّلَ في `C:\Snort\log\archive\`. دليل كامل [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11-ar).
+* **إشعارات `ntfy` عبر DPAPI ومن خلال Tor (`scripts/snort-notify.ps1`) والتدوير (`scripts/snort-logrotate.ps1`):** يراقب `alert.ids` بأقل الامتيازات (`S-1-5-19`)، ويشفّر عنوان URL/الموضوع عبر DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`)، وينقّي عناوين IP الداخلية.
 
 ---
 
 ## 5 The Retirement of Port 53 at Windows 11 (`ipnathlp.dll`)
 
 ### التشخيص الشرعي
-On Windows 11 and Windows 10, while enabling components such as **Hyper-V**, **WSL2** و **منطقة التغطية المتنقلة اللاسلكية**:: يولد نظام التشغيل مكيفات شبكية افتراضية (مثلاً `vEthernet (Default Switch)`).
+On Windows 11 and Windows 10, while enabling components such as **Hyper-V**,**WSL2**و**منطقة التغطية المتنقلة اللاسلكية**:: يولد نظام التشغيل مكيفات شبكية افتراضية (مثلاً `vEthernet (Default Switch)`).
 
 لربط هذه المكيفات الافتراضية، ويندوز تبدأ **`SharedAccess` (**الخدمة - المكتبة المسؤولة)`C:\Windows\System32\ipnathlp.dll`"يحتوي على خادم "دي إن إس" المحترف الذي يربط `0.0.0.0:53 UDP` استخدام `SO_EXCLUSIVEADDRUSE` علم الجوارب
 
@@ -239,7 +240,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\install_fortress.ps1
 1. **Avoid DoH Internal Forced onto Numeric IPS:**
 ويصدق الكروم بصرامة على شهادات SSL عند استخدام DNS-Over-HTTPS مباشرة. لإستعمال أفضل خط أنابيب القلعة عند 0 ms:
    * الذهاب إلى: `Configuración`. `Privacidad y Seguridad`. `Seguridad`.
-   * In **using** secure DNS Section, select **"with your current service provider"** (or remove it for clear use of `127.0.0.1` OS).
+   * In **using**secure DNS Section, select**"with your current service provider"** (or remove it for clear use of `127.0.0.1` OS).
 2. **Encrypted Customerello (ECH):**
 شجاعة و كروم لديهم دعم كيميائي ما يلي: AdGuard Homeحلّ طلبات (HTTPS) (Type 65) مع بارامترات الخادم في أعلى المجرى، سيتفاوض المصفح تلقائياً مع (ECH) مع المواقع المدعومة (مثل (كلاود فلار وجيت هوب)
 3. **إعادة إطلاق الحشد:**

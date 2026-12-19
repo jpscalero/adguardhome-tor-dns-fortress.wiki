@@ -11,7 +11,7 @@ Esse artigo documenta o procedimento técnico de baixo nível para resolver a co
 
 ## Descrição do problema 🔍
 
-No Windows 11, o serviço de sistema `SharedAccess` (Internet Sharing) é consistentemente iniciado pelo **Host Network Service (`hns`)** ou pelo **Default Switch de Hyper-V** (`vEthernet (Default Switch)`).
+No Windows 11, o serviço de sistema `SharedAccess` (Internet Sharing) é consistentemente iniciado pelo **Host Network Service (`hns`)**ou pelo**Default Switch de Hyper-V** (`vEthernet (Default Switch)`).
 
 A biblioteca `C:\Windows\System32\ipnathlp.dll` inicia um servidor DNS proxy no `0.0.0.0:53 UDP` com a diretiva `SO_EXCLUSIVEADDRUSE`.
 

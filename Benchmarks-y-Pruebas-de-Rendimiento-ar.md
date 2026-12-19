@@ -5,7 +5,7 @@
 > **Updated v2.2.10 (2026-12-18):** جناح وحدة بـ 32 اختبارا بدون شبكة `npm test` جناح حي بـ 28 شيك `test_fortress.ps1`); `snort-notify.ps1` يستشهد بكل محاولة من طراز Tor في 8 s ويطبق التخلف من 60 s. · [اللغات](Idiomas-ar) · [التغيير](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md) 
 
 
-غالباً ما يكون مُذهلًا أنّ توجيه الـ "دي إن إس" عبر شبكة "تور" يُحطّم من الخبرة على الإنترنت **Gaple and Asynchronous** التكنولوجيات التي يمكن أن تحصل على ردود **0 ms**.
+غالباً ما يكون مُذهلًا أنّ توجيه الـ "دي إن إس" عبر شبكة "تور" يُحطّم من الخبرة على الإنترنت **Gaple and Asynchronous**التكنولوجيات التي يمكن أن تحصل على ردود**0 ms**.
 
 ---
 
@@ -17,8 +17,8 @@
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 نيل (Spiado) | سريع لكن معترض ومراقب |
 | **DNS Public Corporate (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | الجنوب 🟡 (DoH) | بسرعة، لكن شركتك سجلت مع (كلاودفلور) |
-| **فورتاليزا: مقهى الجنيات (موقع الوصول الأول عبر تور)** | 160 ms - 290 ms | 🟢 **Maximum** | تأخير طفيف قدره 0.2 في أول لوح |
-| **Fortaleza:** | **0 ms - 2 ms** | 🟢 **Maximum** | **مذهل** أسرع من الـ دي إن أي أي أي أي إس أي. |
+| **فورتاليزا: مقهى الجنيات (موقع الوصول الأول عبر تور)**| 160 ms - 290 ms | 🟢**Maximum** | تأخير طفيف قدره 0.2 في أول لوح |
+| **Fortaleza:**|**0 ms - 2 ms**| 🟢**Maximum**|**مذهل** أسرع من الـ دي إن أي أي أي أي إس أي. |
 
 ---
 
@@ -33,25 +33,25 @@ At **Fortaleza AdGuard Home + Tor**:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
-    participant Upstream as 🌍 Servidor DoH
+    participant Browser as 🌐 المتصفح (Brave / Chrome / Firefox)
+    participant RAM as ⚡ ذاكرة RAM (AdGuard Home)
+    participant Tor as 🧅 شبكة Tor (3 قفزات)
+    participant Upstream as 🌍 خادم DoH
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: استعلام 'wikipedia.org' (انتهى TTL)
+    RAM-->>Browser: 🚀 يعيد السجل من الذاكرة (0 مللي ثانية)
+    Note over Browser: تبدأ صفحة الويب بالتحميل فوراً
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: عملية في الخلفية (غير متزامنة)
+    RAM->>Tor: استعلام تحديث متوازٍ
+    Tor->>Upstream: طلب DoH مشفر
+    Upstream-->>Tor: TTL جديد وتوقيع DNSSEC
+    Tor-->>RAM: يحدّث السجل في RAM
     end
 ```
 
-**النتيجة:** مستخدم **أبداً لا يُخبرُ Tor**التأخير في المجالات التي تزورها عادة الشعور بالمرض يومياً **0 ملليجوند**.
+**النتيجة:**مستخدم**أبداً لا يُخبرُ Tor**التأخير في المجالات التي تزورها عادة الشعور بالمرض يومياً**0 ملليجوند**.
 
 ---
 
@@ -69,7 +69,7 @@ sequenceDiagram
 | **Seat Traffic (`decoy_dns.js`)** | 20 MB - 28 MB | 0.0% | 0.1% |
 | **Watchdog + Analyzer (`watchdog.ps1`)** | 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Watcher (optional)** | 25 MB - 45 MB | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINAD** | **: 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINAD**|**: 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > الاستهلاك الكلي للذاكرة لجهة الدفاع بأكملها يساوي تقريبا استهلاك **(أ)** على شبكة الإنترنت، مما يجعل الموقع مجدياً تماماً حتى مع معدات متواضعة (4 GB أو 8 GB RAM).

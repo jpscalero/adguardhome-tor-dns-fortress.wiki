@@ -5,7 +5,7 @@
 > **Actualizado v2.2.10 (2026-12-18):** Suíte unitária com 32 testes sem rede (`npm test`) e suíte ao vivo com 28 verificações (`test_fortress.ps1`); `snort-notify.ps1` cita cada tentativa de Tor em 8 s e aplicando retrocesso de 60 s. · [Línguas](Idiomas-pt) · [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
-Muitas vezes é desacreditado que rotear DNS através da rede Tor degrada a experiência de navegação na web. O artigo apresenta as métricas de desempenho reais, o consumo de recursos de hardware e as tecnologias **Gaple e Assíncrona** que podem obter respostas no **0 ms**.
+Muitas vezes é desacreditado que rotear DNS através da rede Tor degrada a experiência de navegação na web. O artigo apresenta as métricas de desempenho reais, o consumo de recursos de hardware e as tecnologias **Gaple e Assíncrona**que podem obter respostas no**0 ms**.
 
 ---
 
@@ -17,8 +17,8 @@ As seguintes medidas foram registradas com uma conexão padrão de fibra óptica
 | :--- | :---: | :---: | :--- |
 | **DNS IAPA Plane (Movistar / Vodafone)** | 12 ms - 28 ms | 🔴 Nil (Spiado) | Rápido, mas interceptado e censurado. |
 | **DNS Corporativo Público (CloudFlare 1.1.1.1)** | 14 ms - 35 ms | 🟡 Sul (DoH) | Rápido, mas o teu IP está registado na Cloudflare. |
-| **Fortaleza: Cache de fadas (primeiro acesso via Tor)** | 160 ms - 290 ms | 🟢 **Máximo** | Um ligeiro atraso de ~ 0.2s apenas no primeiro login. |
-| **Fortaleza:** | **0 ms - 2 ms** | 🟢 **Máximo** | **Instant.** mais rápido que o próprio DNS da IAPA. |
+| **Fortaleza: Cache de fadas (primeiro acesso via Tor)**| 160 ms - 290 ms | 🟢**Máximo** | Um ligeiro atraso de ~ 0.2s apenas no primeiro login. |
+| **Fortaleza:**|**0 ms - 2 ms**| 🟢**Máximo**|**Instant.** mais rápido que o próprio DNS da IAPA. |
 
 ---
 
@@ -33,25 +33,25 @@ Na **Fortaleza AdGuard Home + Tor**:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Browser as 🌐 Navegador
-    participant RAM as ⚡ RAM Cache (AdGuard Home)
-    participant Tor as 🧅 Red Tor (3 Saltos)
+    participant Browser as 🌐 Navegador (Brave / Chrome / Firefox)
+    participant RAM as ⚡ Cache RAM (AdGuard Home)
+    participant Tor as 🧅 Rede Tor (3 saltos)
     participant Upstream as 🌍 Servidor DoH
 
-    Browser->>RAM: Consulta 'wikipedia.org' (TTL expirado)
-    RAM-->>Browser: 🚀 Entrega Registro en Memoria (0 ms)
-    Note over Browser: La página web comienza a cargar de inmediato
-    
+    Browser->>RAM: Pedido 'wikipedia.org' (TTL expirado)
+    RAM-->>Browser: 🚀 Devolve registo em memória (0 ms)
+    Note over Browser: A página web começa a carregar de imediato
+
     rect rgb(30, 45, 60)
-    Note over RAM,Upstream: Proceso en Segundo Plano (Asíncrono)
-    RAM->>Tor: Consulta de Refresco en Paralelo
-    Tor->>Upstream: Petición DoH cifrada
-    Upstream-->>Tor: Nuevo TTL y Firma DNSSEC
-    Tor-->>RAM: Actualiza Registro en RAM
+    Note over RAM,Upstream: Processo em segundo plano (assíncrono)
+    RAM->>Tor: Pedido de atualização paralelo
+    Tor->>Upstream: Pedido DoH encriptado
+    Upstream-->>Tor: Novo TTL e assinatura DNSSEC
+    Tor-->>RAM: Atualiza registo na RAM
     end
 ```
 
-Resultado do **:** Usuário **nunca experimenta o atraso de Tor** nos domínios que você normalmente visita. A latência sentida diariamente é **0 miliegonds**.
+**Resultado:**Usuário**nunca experimenta o atraso de Tor**nos domínios que você normalmente visita. A latência sentida diariamente é**0 miliegonds**.
 
 ---
 
@@ -69,7 +69,7 @@ A arquitetura é projetada para ter uma operação de fundo imperceptível com q
 | **Seat Traffic (`decoy_dns.js`)** | ~ 20 MB - 28 MB | 0.0% | 0.1% |
 | **Watchdog + Analisador (`watchdog.ps1`)** | ~ 28 MB - 35 MB | 0.0% | 0.2% |
 | **Snort 2.9.x IDS + Watcher (opcional)** | ~ 25 MB - 45 MB | 0.1% | 0.5% |
-| **TOO FORTALEZA COMBINADA** | **~ 185 MB - 275 MB** | **< 0.3%** | **< 3.0%** |
+| **TOO FORTALEZA COMBINADA**|**~ 185 MB - 275 MB**|**< 0.3%**|**< 3.0%** |
 
 > [!TIP]
 > O consumo total de memória de toda a suíte de defesa equivale aproximadamente ao consumo de **uma única guia de navegador**, tornando a Suite perfeitamente viável mesmo com hardware modesto (4 GB ou 8 GB de RAM).

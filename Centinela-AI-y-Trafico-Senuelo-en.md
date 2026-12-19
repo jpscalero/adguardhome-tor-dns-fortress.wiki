@@ -35,7 +35,7 @@ $$\ sigma =\ sqrt {\ frac {1} {N}\ sum _ {i = 1} {N} (\ Delta t _ i -\ bar {t}) 
 
 ### C Contextual Arbitration with Gemini AI
 When a domain is listed as suspected by high entropy or periodic beacon:
-1. **Unblocked**: The domain and its metrics are sent to the **Gemini AI** API (routed through Tor SOCKS5 when `AI_USE_TOR=1` with DPAPI's `config/.env` encryption key API) using a threat forensic analyst prompt.
+1. **Unblocked**: The domain and its metrics are sent to the**Gemini AI** API (routed through Tor SOCKS5 when `AI_USE_TOR=1` with DPAPI's `config/.env` encryption key API) using a threat forensic analyst prompt.
 2. **Cloud Infrastructure Consciousness**: The model distinguishes between legitimate cloud pits (Cloud Run, Azure, AWS, CDNs) and genuine malware domains.
 3. **Surgical blockade**: Only if the model confirms the verdict as `MALICIOUS`, the hot blocking rule (`||dominio^`) will be injected into AdGuard Home using its API.
 4. **Red Tor (`.onion`)** exclusion: The Tor v3 domains (56 character random pits) are omitted by design to avoid false positive while browsing the Dark Web.
@@ -50,7 +50,7 @@ Even using DNS encrypted onto Tor, a network observer with access to telecommuni
 
 ### How He Operates Decoy
 1. **Catalogue of Benign Domains:** Contains more than 50 respected and best reputable destinations (international universities, free software projects, space agencies such as NASA / ESA, museums and standard consortia such as IETF and W3C).
-2. **Jitter Dynamic Anti-Finger:** Inquiries are not broadcast at regular intervals. Each request program the following with a consistent randomized delay between **20 and 55 seconds**.
+2. **Jitter Dynamic Anti-Finger:**Inquiries are not broadcast at regular intervals. Each request program the following with a consistent randomized delay between**20 and 55 seconds**.
 3. **Presence gain:** The synthetic noise interminates with actual requests and keeps them from browsing and preventing them from inferring as soon as they face the computer.
 
 ---

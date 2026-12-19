@@ -6,10 +6,10 @@
 
 
 > **τεχνικός οδηγός αναφοράς και λειτουργίας**
-> Έργο **:** `adguardhome-tor-dns-fortress`
+> **Έργο:** `adguardhome-tor-dns-fortress`
 > **Συγγραφέας:** [Jpscalero](https://github.com/jpscalero)
-> Περιβάλλον αναφοράς **:** Windows 11 / 10 Pro / Enterprise (x64)
-> Άδεια **:** ΜΙΤ
+> **Περιβάλλον αναφοράς:** Windows 11 / 10 Pro / Enterprise (x64)
+> **Άδεια:** ΜΙΤ
 
 ---
 
@@ -31,13 +31,13 @@
 8. [Performance και Caché Optimist](#8-απόδοση-και-caché-βελτιστοποίηση)
 9. [Vivo επαλήθευση και διάγνωση σουίτα](#9-σουίτα-επαλήθευσης-και-διάγνωσης-δονήσεων)
 10. Συντήρηση [, αντίγραφα ασφαλείας και ανάκτηση](#10-αντίγραφα-συντήρησης-ασφάλειας-και-ανάκτησης)
-11. [Matrix επίλυσης προβλημάτων (Troublehooting)](#11-μάτριξ-επίλυσης-προβλημάτων-troublehooting)
+11. [Matrix επίλυσης προβλημάτων (Troubleshooting)](#11-μάτριξ-επίλυσης-προβλημάτων-troublehooting)
 
 ---
 
 ## 1. Γενικό όραμα και φιλοσοφία του σχεδιασμού
 
-Το σύστημα **AdGuard Home + Tor DNS Privacy Fortress** είναι ένας τοπικός περιμετρικός αμυντικός σταθμός σχεδιασμένος για τη μετατροπή οποιουδήποτε σταθμού εργασίας των Windows σε κόμβο με ανοσία **από τη μαζική επιτήρηση**, **μηδενική τηλεμετρία διέρρευσε**, **Πλήρωση της συνολικής λογοκρισίας από IAPA** και **προληπτική προστασία από απειλές μέσω τεχνητής νοημοσύνης**.
+Το σύστημα **AdGuard Home + Tor DNS Privacy Fortress**είναι ένας τοπικός περιμετρικός αμυντικός σταθμός σχεδιασμένος για τη μετατροπή οποιουδήποτε σταθμού εργασίας των Windows σε κόμβο με ανοσία**από τη μαζική επιτήρηση**,**μηδενική τηλεμετρία διέρρευσε**,**Πλήρωση της συνολικής λογοκρισίας από IAPA**και**προληπτική προστασία από απειλές μέσω τεχνητής νοημοσύνης**.
 
 Σε αντίθεση με τις παραδοσιακές ρυθμίσεις DNS όπου τα αιτήματα μεταβιβάζονται τυφλά σε δημόσιους φορείς λήψης αποφάσεων από μεγάλες εταιρείες (Cloudflare, Google) ή στον ίδιο τον τηλεπικοινωνιακό φορέα (IAPA):
 * **Zero Trust στον Operator:** Το IAPA εξετάζει μόνο την κυκλοφορία TCP / UDP δυσδιάκριτη και κρυπτογραφημένη στο δίκτυο Tor. Δεν μπορώ να διαβάσω ποιες συμβουλές ονομάτων τομέα, τι ώρα και πόσο συχνά.
@@ -51,13 +51,13 @@
 
 | Διάνυσμα απειλής | Παραδοσιακός μηχανισμός επίθεσης | Μείωση που εφαρμόζεται στο φρούριο |
 | :--- | :--- | :--- |
-| Διατήρηση δεδομένων **IAPA/** | Παθητική καταχώριση του DNS UDP διαβουλεύσεις επίπεδο κείμενο (λιμάνι 53) και μεταδεδομένα πλοήγησης. | Σήραγγα **Tor SOCKS5**: Οι διαβουλεύσεις DoH ταξιδεύουν μέσω 3 ιονισμένων πηδημάτων. Για το IAPA, η τοπική κίνηση DNS δεν υπάρχει. |
+| Διατήρηση δεδομένων **IAPA/**| Παθητική καταχώριση του DNS UDP διαβουλεύσεις επίπεδο κείμενο (λιμάνι 53) και μεταδεδομένα πλοήγησης. | Σήραγγα**Tor SOCKS5**: Οι διαβουλεύσεις DoH ταξιδεύουν μέσω 3 ιονισμένων πηδημάτων. Για το IAPA, η τοπική κίνηση DNS δεν υπάρχει. |
 | **Βαθιά επιθεώρηση συσκευασίας (DPI)** | Ανάλυση SNI ή ISP (*Server Name Indiction*) και αεροπειρατεία RST. | **GoodbyeDPI + WinDivert**: Κατακερματισμός TCP σε επίπεδο πυρήνα, φιλοδώρημα πακέτων SYN/ACK και πλαστογραφία κεφαλίδας υπολογιστή. |
-| **Διασύνδεση κυκλοφορίας** | Στατιστικά μοντέλα συγχρονισμού που συνδέουν τη δραστηριότητα του δικτύου με μια προσωπική ταυτότητα. | **Decoy DNS Whitewashing**: Ασυμπτωματική συνεχής παραγωγή θορύβου DNS σε ακαδημαϊκές πηγές με *jitter* τυχαιοποιούνται από 20 έως 55 δευτερόλεπτα. |
-| **Κακόβουλο λογισμικό DGA και κακό DNS Tunes** | Troyans που παράγουν υψηλής τάξης τυχαία πεδία για να άλμα μαύρες λίστες. | **Sentinel AI (Εισαγωγή του Shannon)**: Εριστική ανίχνευση των τομέων DGA με $H (X) > $ 3,8 και άμεση προληπτική εξορία με `NXDOMAIN`. |
+| **Διασύνδεση κυκλοφορίας**| Στατιστικά μοντέλα συγχρονισμού που συνδέουν τη δραστηριότητα του δικτύου με μια προσωπική ταυτότητα. |**Decoy DNS Whitewashing**: Ασυμπτωματική συνεχής παραγωγή θορύβου DNS σε ακαδημαϊκές πηγές με *jitter* τυχαιοποιούνται από 20 έως 55 δευτερόλεπτα. |
+| **Κακόβουλο λογισμικό DGA και κακό DNS Tunes**| Troyans που παράγουν υψηλής τάξης τυχαία πεδία για να άλμα μαύρες λίστες. |**Sentinel AI (Εισαγωγή του Shannon)**: Εριστική ανίχνευση των τομέων DGA με $H (X) > $ 3,8 και άμεση προληπτική εξορία με `NXDOMAIN`. |
 | **Balizas C2 (χειρισμός και έλεγχος)** | εμφυτεύματα κακόβουλου λογισμικού που εκπέμπουν *φάροι κανονικοί* σε τακτά χρονικά διαστήματα. | **Sentinel AI (Προσωρινή Ανάλυση Μεταβολής)**: Τυπικός υπολογισμός απόκλισης ($\ sigma < 400\ κείμενο {ms} $) σε διαστήματα διαβούλευσης. |
-| **Λιμάνι 53 αεροπειρατεία από τα Windows 11** | Η υπηρεσία `SharedAccess` (ICS / Hyper-V) μπλοκάρει τη θύρα 53 για AdGuard Home. | **ένεση σε `IcsDnsEnabled = 0`** εγγραφή: Απενεργοποίηση διαμεσολαβητή DNS σε `ipnathlp.dll` και ρητή ανάθεση υποδοχή. |
-| **Faking και Faking** | Απάτη απαντήσεις DNS (DNS Spoofing / άνθρωπος στο μέσο). | **DNSSEC Κλειστό + Παράλληλο DoH**: Κρυπτογραφική επικύρωση της απόφασης RRSIG και πολυδικαστικής ανταγωνιστικής |
+| **Λιμάνι 53 αεροπειρατεία από τα Windows 11**| Η υπηρεσία `SharedAccess` (ICS / Hyper-V) μπλοκάρει τη θύρα 53 για AdGuard Home. |**ένεση σε `IcsDnsEnabled = 0`** εγγραφή: Απενεργοποίηση διαμεσολαβητή DNS σε `ipnathlp.dll` και ρητή ανάθεση υποδοχή. |
+| **Faking και Faking**| Απάτη απαντήσεις DNS (DNS Spoofing / άνθρωπος στο μέσο). |**DNSSEC Κλειστό + Παράλληλο DoH**: Κρυπτογραφική επικύρωση της απόφασης RRSIG και πολυδικαστικής ανταγωνιστικής |
 
 ---
 
@@ -65,49 +65,50 @@
 
 ```mermaid
 flowchart TD
-    subgraph Host ["💻 Host Local (Windows 11)"]
-        Browser["🌐 Navegador (Brave / Chrome / Firefox)"]
-        Decoy["🎲 Decoy DNS Noise (decoy_dns.js)"]
-        Apps["📦 Aplicaciones del Sistema Operativo"]
-        
-        Browser -->|Petición UDP/TCP 0ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
-        Decoy -->|Tráfico Señuelo Jitter 20-55s| AGH
-        Apps -->|Petición UDP/TCP 0ms| AGH
+    subgraph Host ["💻 Τοπικός κεντρικός υπολογιστής (Windows 11)"]
+        Browser["🌐 Πρόγραμμα περιήγησης (Brave / Chrome / Firefox)"]
+        Decoy["🎲 Θόρυβος δολώματος DNS (decoy_dns.js)"]
+        Apps["📦 Εφαρμογές συστήματος"]
 
-        subgraph LocalDefense ["🧠 Módulos de Defensa Local"]
-            Centinela["🤖 Centinela AI (ai_dns_guard.js)<br/>• Entropía de Shannon DGA<br/>• Detección de Balizas C2<br/>• Inyección de Reglas NXDOMAIN"]
-            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Escaneos Nmap, SSH, RDP<br/>• Fugas DNS/DoT, WPAD, mDNS"]
-            Watchdog["🐕 Self-Healing Watchdog (watchdog.ps1)<br/>• Monitor de Servicios (Tor, AGH, GDPI, SnortIDS)<br/>• Arbitraje Puerto 53"]
-            Cache["⚡ RAM Optimistic Cache<br/>• 32 MB de RAM (~100k registros)<br/>• TTL Optimista 1m - 24h"]
+        Browser -->|Αίτημα UDP/TCP 0 ms| AGH["🛡️ AdGuard Home (127.0.0.1:53)"]
+        Decoy -->|Jitter κίνησης δολώματος 20-55 s| AGH
+        Apps -->|Αίτημα UDP/TCP 0 ms| AGH
+
+        subgraph LocalDefense ["🧠 Τοπικές μονάδες άμυνας"]
+            Centinela["🤖 Φύλακας AI (ai_dns_guard.js)<br/>• Εντροπία DGA Shannon<br/>• Ανίχνευση σημάτων C2<br/>• Έγχυση κανόνων NXDOMAIN"]
+            Snort["🔎 Snort 2.9.x IDS (Npcap)<br/>• Σαρώσεις Nmap, SSH, RDP<br/>• Διαρροές DNS/DoT, WPAD, mDNS"]
+            Watchdog["🐕 Αυτοθεραπευόμενος watchdog (watchdog.ps1)<br/>• Παρακολούθηση υπηρεσιών (Tor, AGH, GDPI, SnortIDS)<br/>• Διαιτησία θύρας 53"]
+            Cache["⚡ Αισιόδοξη μνήμη cache RAM<br/>• 32 MB RAM (~100k εγγραφές)<br/>• Αισιόδοξο TTL 1 min - 24 h"]
         end
 
         AGH <--> Centinela
         AGH <--> Cache
-        Watchdog -.->|Supervisa y Auto-Repara| AGH
-        Watchdog -.->|Supervisa y Auto-Repara| TorProxy
-        Watchdog -.->|Supervisa y Auto-Repara| GDPI
-        Watchdog -.->|Supervisa y Auto-Repara| Snort
-        Snort -->|Alertas DPAPI vía SOCKS5| TorProxy
+        Watchdog -.->|Παρακολουθεί και επισκευάζει αυτόματα| AGH
+        Watchdog -.->|Παρακολουθεί και επισκευάζει αυτόματα| TorProxy
+        Watchdog -.->|Παρακολουθεί και επισκευάζει αυτόματα| GDPI
+        Watchdog -.->|Παρακολουθεί και επισκευάζει αυτόματα| Snort
+        Snort -->|Ειδοποιήσεις DPAPI μέσω SOCKS5| TorProxy
     end
 
-    subgraph EvasionLayer ["🛡️ Capa Anti-Inspección (Kernel Space)"]
-        GDPI["⚡ GoodbyeDPI (WinDivert.sys)<br/>• Segmentación TCP de paquetes SNI<br/>• Inyección de cabeceras HTTP desfasadas<br/>• Evasión de Bloqueos Regionales"]
+    subgraph EvasionLayer ["🛡️ Επίπεδο κατά επιθεώρησης (χώρος πυρήνα)"]
+        GDPI["⚡ GoodbyeDPI (WinDivert64.sys)<br/>• Κατάτμηση TCP πακέτων SNI<br/>• Ψεύτικη κεφαλίδα Host<br/>• Συσκότιση SNI"]
     end
 
-    subgraph AnonymityLayer ["🧅 Capa de Anonimización (Tor Network)"]
-        TorProxy["🧅 Tor SOCKS5 Gateway (127.0.0.1:9050)"]
-        OnionDNS["🧅 Tor Native DNS Resolver (127.0.0.1:5350)"]
+    subgraph AnonymityLayer ["🧅 Επίπεδο ανωνυμοποίησης (δίκτυο Tor)"]
+        DoHBridge["🔌 Γέφυρα DoH/Tor (127.0.0.1:5336)"]
+        TorProxy["🧅 Πύλη Tor SOCKS5 (127.0.0.1:9050)"]
+        OnionDNS["🧅 Εγγενής resolver DNS Tor (127.0.0.1:5350)"]
     end
 
-    subgraph Internet ["🌍 Red Externa (DNS-over-HTTPS)"]
-        Resolvers["🔒 Quad9 primario + Cloudflare respaldo vía Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare fallback)<br/>• EDNS0 Padding + DNSSEC validado"]
-        OnionNet["🧅 Servicios Ocultos (.onion Hidden Services)"]
+    subgraph Internet ["🌍 Εξωτερικό δίκτυο (DNS-over-HTTPS)"]
+        Resolvers["🔒 Quad9 κύριο + Cloudflare εφεδρικό μέσω Tor<br/>• 9.9.9.9 / 149.112.112.112 (Quad9)<br/>• 1.1.1.1 / 1.0.0.1 (Cloudflare)<br/>• EDNS0 Padding + επικυρωμένο DNSSEC"]
+        OnionNet["🧅 Δίκτυο Tor (κρυφές υπηρεσίες .onion)"]
     end
 
-    AGH -->|Puente local 5336| TorProxy
-    AGH -->|Consultas específicas .onion| OnionDNS
-    TorProxy --> GDPI
-    GDPI -->|Circuito Criptográfico 3 Saltos| Resolvers
+    AGH -->|Βρόχος DNS 5336| DoHBridge
+    DoHBridge -->|SOCKS5 9050| TorProxy
+    AGH -->|Ερωτήματα .onion| OnionDNS
+    TorProxy -->|Κρυπτογραφημένη σήραγγα 3 αλμάτων| Resolvers
     OnionDNS --> OnionNet
 ```
 
@@ -123,7 +124,7 @@ AdGuard Home λειτουργεί ως ο συντονιστικός εγκέφ�
 * **Μπλοκάρισμα TLDS υψηλού κινδύνου:** Τους αρνούνται αυτόματα οι τομείς `$deny` που ολοκληρώθηκαν στις `.zip` και `.mov` για να αποτρέψουν το αυτόγραφο *phishing* και την εκτέλεση κακόβουλων αρχείων.
 
 ### 4.2. Γέφυρα DoH πάνω από Tor (SOCKS5 + DNS.ion)
-*  **Γιατί όχι; `http_proxy` απευθείας για DNS:** Μέσα AdGuard Home `http_proxy: socks5://127.0.0.1:9050` καλύπτει μόνο τον πελάτη διαχείρισης HTTP (κατεβάστε λίστες / ενημερώσεις)· `dnsproxy` Δεν μπορώ να σταθώ `socks5://` Αυτός είναι ο λόγος για τον οποίο όλες οι τυπικές ερωτήσεις ταξιδεύουν από **`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** με περιστροφή `IsolateSOCKSAuth`.
+*  **Γιατί όχι; `http_proxy` απευθείας για DNS:**Μέσα AdGuard Home `http_proxy: socks5://127.0.0.1:9050` καλύπτει μόνο τον πελάτη διαχείρισης HTTP (κατεβάστε λίστες / ενημερώσεις)· `dnsproxy` Δεν μπορώ να σταθώ `socks5://` Αυτός είναι ο λόγος για τον οποίο όλες οι τυπικές ερωτήσεις ταξιδεύουν από**`doh-tor-bridge.js` (`127.0.0.1:5336` -> `127.0.0.1:9050`)** με περιστροφή `IsolateSOCKSAuth`.
 * **Ανάλυση Ιθαγενών Τομέα `.onion`:**
   ```yaml
   - '[/onion/]127.0.0.1:5350'
@@ -159,7 +160,7 @@ $H (X) = - \ άθροισμα   {i = 1} ↑ {n} P (x   i) \ log   2 P (x   i) $
 4. Διατηρεί το `GoodbyeDPI`, `Centinela AI`, `Decoy Traffic` και, αν είναι εγκατεστημένο ο Snort, παρακολουθεί την υπηρεσία NSSM `SnortIDS`, την ανάπτυξη / ύπαρξη του `C:\Snort\log\alert.ids` και το ρολόι `Snort_Notify_Watcher`.
 
 ### 4.7. Συναγερμοί Εφορίας και Ασφάλειας (`Snort 2.9.x Win64 + Npcap`)
-* **μητρική συνεργασία:** `scripts/setup-snort.ps1` αναπτύσσει **Snort 2.9.x Win64** σε παθητική λειτουργία για το φυσικό προσαρμογέα LAN από **Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), συνυπάρχουν χωρίς σύγκρουση με `WinDivert64.sys` (`GoodbyeDPI`) και με αυτόματη απόκλιση από Winpchap x86 σε `legacy-x86-winpcap-bak\`.
+* **μητρική συνεργασία:**`scripts/setup-snort.ps1` αναπτύσσει**Snort 2.9.x Win64**σε παθητική λειτουργία για το φυσικό προσαρμογέα LAN από**Npcap** (`LoopbackSupport=1`, `checksum_mode: none`), συνυπάρχουν χωρίς σύγκρουση με `WinDivert64.sys` (`GoodbyeDPI`) και με αυτόματη απόκλιση από Winpchap x86 σε `legacy-x86-winpcap-bak\`.
 * **55 τοπικούς κανόνες (`config/local.rules`):** Εντοπίζουν πρόσβαση σε παρακολουθούνται τομείς, CRI pings σε LAN, Nmap scans (SYN / FIN / XMAS / NULL / Payload), SSH προσπάθειες (`:22`) και RDP (`:3389`), DNS διαρροή (`:53`) / DoT (`:853`), κίνηση `mDNS` / `LLMNR` / `NBT-NS` και επιθέσεις `WPAD`.
 * **Ειδοποιήσεις `ntfy` DPAPI μέσω Tor (`scripts/snort-notify.ps1`) και Περιστροφή (`scripts/snort-logrotate.ps1`):** Vigila `alert.ids` κάτω από τα ελάχιστα προνόμια (`S-1-5-19`), εικόνα του URL / θέμα με DPAPI `LocalMachine` (`C:\Snort\etc\notify.env`), απολυμαίνει το εσωτερικό ips και περιστρέφεται η συμπιεσμένη σύνδεση στο `C:\Snort\log\archive\`. Ένας πλήρης οδηγός για [`Snort-IDS-Nativo-Windows-11`](Snort-IDS-Nativo-Windows-11-el).
 
@@ -168,7 +169,7 @@ $H (X) = - \ άθροισμα   {i = 1} ↑ {n} P (x   i) \ log   2 P (x   i) $
 ## 5. Η συνταξιοδότηση της θύρας 53 στα Windows 11 (`ipnathlp.dll`)
 
 ### Εγκληματική διάγνωση
-Στα Windows 11 και Windows 10, ενώ επιτρέπουν εξαρτήματα όπως **Hyper-V**, **WSL2** και **Mobile Wireless Coverage**, το λειτουργικό σύστημα παράγει εικονικούς προσαρμογείς δικτύου (όπως `vEthernet (Default Switch)`).
+Στα Windows 11 και Windows 10, ενώ επιτρέπουν εξαρτήματα όπως **Hyper-V**,**WSL2**και**Mobile Wireless Coverage**, το λειτουργικό σύστημα παράγει εικονικούς προσαρμογείς δικτύου (όπως `vEthernet (Default Switch)`).
 
 Για την παροχή συνδεσιμότητας σε αυτούς τους εικονικούς προσαρμογείς, τα Windows ξεκινούν την υπηρεσία **`SharedAccess` (**). Η υπεύθυνη βιβλιοθήκη (`C:\Windows\System32\ipnathlp.dll`) περιέχει έναν αρχαϊκό διακομιστή DNS μεσολάβησης που συνδέει με το `0.0.0.0:53 UDP` χρησιμοποιώντας τη σημαία υποδοχής `SO_EXCLUSIVEADDRUSE`.
 
@@ -239,7 +240,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\install_fortress.ps1
 1. **Αποφύγετε DoH Εσωτερική δύναμη σε αριθμητικό IPS:**
 Το Chromium επικυρώνει αυστηρά τα πιστοποιητικά SSL κατά τη χρήση DNS-Over-HTTPS απευθείας. Για την καλύτερη χρήση του αγωγού Tor του φρουρίου σε 0 ms:
    * Πήγαινε στο: `Configuración` > `Privacidad y Seguridad` > `Seguridad`.
-   * Σε **χρησιμοποιώντας** ασφαλή DNS Section, επιλέξτε **"με τον τρέχοντα πάροχο υπηρεσιών σας"** (ή αφαιρέστε το για σαφή χρήση του `127.0.0.1` OS).
+   * Σε **χρησιμοποιώντας**ασφαλή DNS Section, επιλέξτε**"με τον τρέχοντα πάροχο υπηρεσιών σας"** (ή αφαιρέστε το για σαφή χρήση του `127.0.0.1` OS).
 2. **Κρυπτογραφημένος Πελάτης Γεια σας (ECH):** (στα Αγγλικά)
 Γενναίοι και Chrome έχουν υποστήριξη ECH. Μετά την ανάλυση των αιτήσεων του AdGuard Home για HTTPS (Type 65) με παραμέτρους του εξυπηρετητή upstream, ο περιηγητής θα διαπραγματευτεί αυτόματα την ECH με υποστηριζόμενους ιστότοπους (όπως το CloudFlare και το GitHub), κρυπτογραφώντας το SNI στη χειραψία TLS.
 3. **Επανεκκίνηση του περιηγητή:** (στα Αγγλικά)
@@ -251,7 +252,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\install_fortress.ps1
 
 Μια κοινή ανησυχία με τις διαβουλεύσεις DNS σε όλο το δίκτυο Tor είναι λανθάνουσα (150 ms - 400 ms ανά 3 falft κύκλωμα). Αυτή η αρχιτεκτονική επιλύει τον αντίκτυπο στην πλοήγηση χρησιμοποιώντας μια στρατηγική **cache σε δύο επίπεδα**:
 
-1. Μέγεθος λανθάνουσας λανθάνουσας μνήμης **:** `cache_size: 33554432` (32 Megabytes σε RAM, επαρκής για να διατηρήσει περισσότερα από 100.000 ονόματα τομέα).
+1. **Μέγεθος λανθάνουσας λανθάνουσας μνήμης:** `cache_size: 33554432` (32 Megabytes σε RAM, επαρκής για να διατηρήσει περισσότερα από 100.000 ονόματα τομέα).
 2. **Κασέ Όπτιμμα (`cache_optimistic: true`):**
 Όταν το TTL λήξει από έναν ήδη συμβουλευόμενο τομέα, το AdGuard Home **παρέχει την άμεση απάντηση στα 0 m** στο πρόγραμμα περιήγησης από τη μνήμη και, στο παρασκήνιο, στέλνει το ερώτημα μέσω Tor για να ανανεώσει το μητρώο. Ο χρήστης δεν αντιλαμβάνεται ποτέ την καθυστέρηση του κυκλώματος Tor.
 3. **Ελάχιστη δύναμη TTL (`cache_ttl_min: 300`):**
@@ -323,7 +324,7 @@ Copy-Item "C:\AdGuardHome\AdGuardHome.yaml" "C:\AdGuardHome\AdGuardHome.backup.$
 
 ---
 
-## 11. Μάτριξ επίλυσης προβλημάτων (Troublehooting)
+## 11. Μάτριξ επίλυσης προβλημάτων (Troubleshooting)
 
 | Παρατηρηθέντα συμπτώματα | πιθανή ριζική αιτία | Άμεσο διάλυμα |
 | :--- | :--- | :--- |

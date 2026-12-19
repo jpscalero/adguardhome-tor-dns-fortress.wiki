@@ -2,7 +2,7 @@
 
 [Español](Verificacion-Cero-Confianza-y-Auditorias) · [English](Verificacion-Cero-Confianza-y-Auditorias-en) · [Français](Verificacion-Cero-Confianza-y-Auditorias-fr) · [Deutsch](Verificacion-Cero-Confianza-y-Auditorias-de) · [Português](Verificacion-Cero-Confianza-y-Auditorias-pt) · [Italiano](Verificacion-Cero-Confianza-y-Auditorias-it) · [Polski](Verificacion-Cero-Confianza-y-Auditorias-pl) · [Русский](Verificacion-Cero-Confianza-y-Auditorias-ru) · [中文](Verificacion-Cero-Confianza-y-Auditorias-zh) · [العربية](Verificacion-Cero-Confianza-y-Auditorias-ar) · [Ελληνικά](Verificacion-Cero-Confianza-y-Auditorias-el) · [Svenska](Verificacion-Cero-Confianza-y-Auditorias-sv)
 
-> **Mise à jour v2.2.10 (2026-12-18):** `npm test` (35 tests unitaires sans réseau), BOM / AST du 47 `.ps1`, PSSA avec 0 avis de blocage, validateur de lien (0 cassé), i18N (21 / 21 familles en 12 langues), version cohérente 2.2.10, `test_fortress.ps1` 28 / 28, `integrity-check.ps1 -Verify` 49 / 49, `snort -T` OK et `verify_snort.ps1` 28 OK / 0 erreurs. Langues [](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
+> **Mise à jour v2.2.10 (2026-12-18):** `npm test` (35 tests unitaires sans réseau), BOM / AST du 47 `.ps1`, PSSA avec 0 avis de blocage, validateur de lien (0 cassé), i18N (21 / 21 familles en 12 langues), version cohérente 2.2.10, `test_fortress.ps1` 28 / 28, `integrity-check.ps1 -Verify` 49 / 49, `snort -T` OK et `verify_snort.ps1` 28 OK / 0 erreurs. Langues [Langues](Idiomas-fr) [Changelog](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/CHANGELOG.md)
 
 
 > **Comment prouver avec des tests externes, négatifs et destructeurs que chaque couche de La Forteresse protège les paquets réels et ne renvoie pas faux "OK."**
@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-Ensuite, vérifiez chaque cape **de l'extérieur** après ces tests **8 réels**:
+Ensuite, vérifiez chaque cape **de l'extérieur**après ces tests**8 réels**:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. Vérifiez que le navigateur ne saute pas avec son propre DoH
 
-* Ouvrez **`chrome://policy`**, **`edge://policy`** ou **`brave://policy`** -> `DnsOverHttpsMode = off`.
+* Ouvrez **`chrome://policy`**,**`edge://policy`**ou**`brave://policy`** -> `DnsOverHttpsMode = off`.
 * Dans Firefox (`about:config`): `network.trr.mode` à `0` ou `5`.
 
 ---
@@ -134,4 +134,4 @@ Get-Content C:\AdGuardHome\watchdog.log -Tail 10 -Wait
 * En moins de **30-40 secondes**, `watchdog.log` devrait refléter une réinitialisation automatique (`SNORT_RESTART`) sans intervention humaine (`Ctrl+C` pour quitter `-Wait`). Voir également [docs/VERIFICACION-CERO-CONFIANZA.md](https://github.com/jpscalero/adguardhome-tor-dns-fortress/blob/main/docs/VERIFICACION-CERO-CONFIANZA.md).
 
 ---
-*Documentation mise à jour à v2.2.10 Vérifier les langues [](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*
+*Documentation mise à jour à v2.2.10 Vérifier les langues [Langues](Idiomas-fr) pour les 12 portes et les documents de dépôt traduits.*

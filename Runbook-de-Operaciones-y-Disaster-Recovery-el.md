@@ -69,7 +69,7 @@ Start-Service AdGuardHome
 
 ### Σενάριο Α: Φορολογικό ή διεφθαρμένο σφάλμα YAML
 **Συμπτώματα:** AdGuard Home δεν ξεκινά και η υπηρεσία δίνει κακό χρόνο αναμονής.
-Διάγνωση **:** (στα Αγγλικά)
+**Διάγνωση:** (στα Αγγλικά)
 ```powershell
 & "C:\AdGuardHome\AdGuardHome.exe" --check-config -c "C:\AdGuardHome\AdGuardHome.yaml"
 ```
@@ -84,7 +84,7 @@ Restart-Service AdGuardHome -Force
 
 ### Σενάριο Β: Ένα Windows Updating Reanudó `SharedAccess` στη θύρα 53
 **Συμπτώματα:** Μετά από ένα έμπλαστρο συσσώρευσης ή την επαναφορά ενημέρωσης των Windows, το πρόγραμμα περιήγησης ρίχνει `DNS_PROBE_POSSIBLE`.
-Διάγνωση **:** (στα Αγγλικά)
+**Διάγνωση:** (στα Αγγλικά)
 ```powershell
 Get-NetUDPEndpoint -LocalPort 53 | Format-Table
 ```
@@ -115,7 +115,7 @@ Clear-DnsClientCache
 **ανάκτηση:** (στα Αγγλικά)
 Το Watchdog (`watchdog.ps1`) και `fortress-analyzer.ps1` re-start υπηρεσίες και μετατόπιση στη ρυθμισμένη επιστροφή αν είναι απαραίτητο. Για χειροκίνητη παρέμβαση:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# Διάγνωση εξόδου Tor και υποβοηθούμενη ενεργοποίηση γεφυρών obfs4/snowflake όταν ο ISP μπλοκάρει το Tor
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -130,7 +130,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 **Συμπτώματα:** `ERR_ADDRESS_INVALID` εμφανίζεται ενώ άλλες τοποθεσίες κανονικά φορτώνουν και η υπηρεσία `SnortIDS` ενεργοποιείται.
 **Διάγνωση και λύση:** (στα Αγγλικά)
 Το **Snort λειτουργεί σε παθητική λειτουργία IDS και ποτέ δεν εμποδίζει την κυκλοφορία ιστού.** Αυτό το σφάλμα συμβαίνει όταν AdGuard Home ανταποκρίνεται `0.0.0.0` επειδή η υπηρεσία είναι μπλοκαρισμένη σε `filtering.blocked_services.ids` ή έναν προσαρμοσμένο κανόνα `C:\AdGuardHome\AdGuardHome.yaml`:
-1. Ελέγξτε `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) ή `http://127.0.0.1` web panel > **Filters** > **Κλειστές Υπηρεσίες**.
+1. Ελέγξτε `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) ή `http://127.0.0.1` web panel > **Filters**>**Κλειστές Υπηρεσίες**.
 2. Διπλώστε την υπηρεσία ή προσθέστε εξαίρεση σε **προσαρμοσμένους κανόνες** και εκτελέστε `Clear-DnsClientCache`.
 
 ---
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. μηδενικός έλεγχος εμπιστοσύνης (έλεγχος ότι τίποτα δεν είναι ψευδές)
 
-Για να επικυρώσετε έξω από τις εσωτερικές σουίτες ότι κάθε μπλοκ, anonymiza, ανιχνεύει σε `alert.ids` και autorectimatates με πραγματικές δυσλειτουργίες, ελέγξτε με τις 8 εμπειρικές και καταστροφικές δοκιμές σε **[Verificaciones -Jero-Consuanza -και -](Verificacion-Cero-Confianza-y-Auditorias-el)** Audits.
+Για να επικυρώσετε εκτός των εσωτερικών δοκιμών ότι όλα μπλοκάρονται, ανωνυμοποιούνται, εντοπίζονται στο `alert.ids` και αυτοαποκαθίστανται μετά από πραγματικές αστοχίες, δείτε τις 8 εμπειρικές και καταστροφικές δοκιμές στην **[Επαλήθευση Zero Trust και έλεγχοι](Verificacion-Cero-Confianza-y-Auditorias-el)**.
 
 ---
 *Ενημέρωση τεκμηρίωσης στο v2.2.10 Ελέγξτε [Γλώσσες](Idiomas-el) για τις 12 πύλες και μεταφράζονται έγγραφα αποθετηρίου.*

@@ -115,7 +115,7 @@ Clear-DnsClientCache
 **Wiederfindung:**
 Der Watchdog (`watchdog.ps1`) und `fortress-analyzer.ps1` starten die Dienste neu und wechseln bei Bedarf zum konfigurierten Fallback. Für manuelle Eingriffe:
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# Tor-Ausgang diagnostizieren und obfs4/snowflake-Brücken bei ISP-Blockade von Tor geführt aktivieren
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -130,13 +130,13 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 **Symptome:** `ERR_ADDRESS_INVALID` wird angezeigt, während andere Websites normalerweise geladen werden und der `SnortIDS`-Dienst aktiviert ist.
 **Diagnose und Lösung:**
 **Snort arbeitet im passiven IDS-Modus und blockiert niemals den Webverkehr.** Dieser Fehler tritt auf, wenn AdGuard Home auf `0.0.0.0` antwortet, weil der Dienst in `filtering.blocked_services.ids` oder einer benutzerdefinierten `C:\AdGuardHome\AdGuardHome.yaml`-Regel blockiert ist:
-1. Überprüfen Sie `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) oder `http://127.0.0.1` Web-Panel > **Filter** > **Closed Services**.
+1. Überprüfen Sie `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`) oder `http://127.0.0.1` Web-Panel > **Filter**>**Closed Services**.
 2. Falten Sie den Dienst oder fügen Sie eine Ausnahme zu **benutzerdefinierten Regeln** hinzu und führen Sie `Clear-DnsClientCache` aus.
 
 ---
 
 ### Szenario E: Internet-Cut an der Universität, verursacht Portal oder mit VPN + DNS
-Wenn der Laptop sein Netzwerk an einer Universität verliert (*eduroam*, Captive Portal, Firewall Blocking Tor) oder während er ein VPN aktiviert (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *PrononVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` erzwingt `127.0.0.1` an der VPN-Schnittstelle und WFP-Regeln Block `:53` / NRPT oder `HaGeZi filter_52` blockieren den VPN-Server, schauen Sie sich das komplette Playbook der Koexistenz und klare Zeitpause an **[Rees-Universitary-VPN-und -Course-from -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-de)** an.
+Wenn der Laptop sein Netzwerk an einer Universität verliert (*eduroam*, Captive Portal, Firewall Blocking Tor) oder während er ein VPN aktiviert (*Cisco AnyConnect*, *GlobalProtect*, *WireGuard*, *ProtonVPN*, *Mullvad*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` erzwingt `127.0.0.1` an der VPN-Schnittstelle und WFP-Regeln Block `:53` / NRPT oder `HaGeZi filter_52` blockieren den VPN-Server, schauen Sie sich das komplette Playbook der Koexistenz und klare Zeitpause an **[Rees-Universitary-VPN-und -Course-from -Red](Redes-Universitarias-VPN-y-Cortes-de-Red-de)** an.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. Null-Vertrauensprüfung (überprüfen, ob nichts falsch ist)
 
-Um von externen internen Suiten zu validieren, die jeder Block, anonymiza, bei `alert.ids` erkennt und mit tatsächlichen Fehlfunktionen autorisiert, überprüfen Sie mit den 8 empirischen und destruktiven Tests bei **[Verificaciones -Jero-Consuanza - und -](Verificacion-Cero-Confianza-y-Auditorias-de)** Audits.
+Um außerhalb der internen Testsuiten zu prüfen, dass alles blockiert, anonymisiert, in `alert.ids` erkennt und sich nach echten Ausfällen selbst heilt, siehe die 8 empirischen und destruktiven Tests in **[Zero-Trust-Prüfung und Audits](Verificacion-Cero-Confianza-y-Auditorias-de)**.
 
 ---
 *Aktualisierte Dokumentation unter v2.2.10 Check [Sprachen](Idiomas-de) für die 12 Gates und übersetzten Repository-Dokumente.*

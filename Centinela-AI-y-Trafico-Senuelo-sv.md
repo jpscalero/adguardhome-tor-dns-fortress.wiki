@@ -35,7 +35,7 @@ $$\ sigma aught sqrt {\ frac {1} {Nß sum   {i = 1} {N} (\ Delta t   i -\ bar {t
 
 ### C Contextual Arbitration med Gemini AI
 När en domän listas som misstänkt av hög entropi eller periodisk beacon:
-1. **Unblocked**: Domänen och dess mätvärden skickas till **Gemini AI** API (routed through Tor SOCKS5 when `AI_USE_TOR=1` with DPAPI's `config/.env` krypteringsnyckel API) med hjälp av ett hot forensic analytiker snabb.
+1. **Unblocked**: Domänen och dess mätvärden skickas till**Gemini AI** API (routed through Tor SOCKS5 when `AI_USE_TOR=1` with DPAPI's `config/.env` krypteringsnyckel API) med hjälp av ett hot forensic analytiker snabb.
 2. **Cloud Infrastructure Consciousness**: Modellen skiljer mellan legitima moln gropar (Cloud Run, Azure, AWS, CDN) och äkta malware domäner.
 3. **Kirurgisk blockad**: Endast om modellen bekräftar domen som `MALICIOUS`, kommer den heta blockeringsregeln (`||dominio^`) att injiceras i AdGuard Home med dess API.
 4. **Red Tor (`.onion`)**-uteslutning: Tor v3-domänerna (56-karaktärs slumpmässiga gropar) utelämnas av design för att undvika falskt positivt medan du surfar på den mörka webben.
@@ -50,7 +50,7 @@ När en domän listas som misstänkt av hög entropi eller periodisk beacon:
 
 ### Hur han driver Decoy
 1. **Catalogue från Benign Domains:** innehåller mer än 50 respekterade och bästa ansedda destinationer (internationella universitet, fria programvaruprojekt, rymdorganisationer som NASA / ESA, museer och standardkonsortier som IETF och W3C).
-2. **Jitter Dynamic Anti-Finger:** Förfrågningar sänds inte regelbundet. Varje förfrågan program följande med en konsekvent randomiserad fördröjning mellan **20 och 55 sekunder**.
+2. **Jitter Dynamic Anti-Finger:**Förfrågningar sänds inte regelbundet. Varje förfrågan program följande med en konsekvent randomiserad fördröjning mellan**20 och 55 sekunder**.
 3. **närvaro vinst:** Det syntetiska ljudet påverkar faktiska förfrågningar och hindrar dem från att bläddra så snart de möter datorn.
 
 ---

@@ -115,7 +115,7 @@ Clear-DnsClientCache
 **恢复:**
 观察者`watchdog.ps1`和 `fortress-analyzer.ps1` 重新启动服务,并在必要时转向已配置的倒计时。
 ```powershell
-# Diagnóstico de salida Tor y activación asistida de puentes obfs4/snowflake si el ISP bloquea Tor
+# 诊断 Tor 出口，并在 ISP 封锁 Tor 时辅助启用 obfs4/snowflake 网桥
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -Check
 powershell.exe -ExecutionPolicy Bypass -File scripts\tor-bridges.ps1 -VerifyConfig
 
@@ -130,13 +130,13 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 **症状:** `ERR_ADDRESS_INVALID`出现时,其他站点正常加载,`SnortIDS`服务启动.
 **诊断和解决办法:**
 **Snort以被动的IDS模式运行,从不屏蔽网络流量.** 该错误发生在AdGuard Home响应`0.0.0.0`时,因为服务在`filtering.blocked_services.ids`或自定义的`C:\AdGuardHome\AdGuardHome.yaml`规则中被屏蔽:
-1. 请检查access-date=中的日期值 (帮助) `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`)或 `http://127.0.0.1`网络面板 > **过滤器** > **闭合服务**.
+1. 请检查access-date=中的日期值 (帮助) `C:\AdGuardHome\AdGuardHome.yaml` (`filtering.blocked_services.ids`)或 `http://127.0.0.1`网络面板 > **过滤器**>**闭合服务**.
 2. 取消服务或添加例外 **自定义规则** 运行 `Clear-DnsClientCache`.
 
 ---
 
 ### 设想E: 大学的互联网断路、制造门户或使用VPN + DNS
-如果笔记本电脑在大学失去网络(*埃杜兰*,封存的门户,防火墙屏蔽 Tor)或同时激活 VPN(*Cisco AnyConnect 游戏*, *全球保护组织*, *线导*, *PrononVPN 计划*, *穆尔瓦德*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` 部队 `127.0.0.1` 在虚拟网络接口和粮食计划署规则块 `:53` / NRPT 或 `HaGeZi filter_52` 屏蔽 VPN 服务器,检查共存的完整游戏本,并清空暂停时间 。 **[Rees-Universitary-VPN-和 -Course- from -Red (中文(简体)).](Redes-Universitarias-VPN-y-Cortes-de-Red-zh)**.
+如果笔记本电脑在大学失去网络(*埃杜兰*,封存的门户,防火墙屏蔽 Tor)或同时激活 VPN(*Cisco AnyConnect 游戏*, *全球保护组织*, *线导*, *ProtonVPN 计划*, *穆尔瓦德*) `failsafe-dns.ps1` / `fortress-analyzer.ps1` 部队 `127.0.0.1` 在虚拟网络接口和粮食计划署规则块 `:53` / NRPT 或 `HaGeZi filter_52` 屏蔽 VPN 服务器,检查共存的完整游戏本,并清空暂停时间 。 **[Rees-Universitary-VPN-和 -Course- from -Red (中文(简体)).](Redes-Universitarias-VPN-y-Cortes-de-Red-zh)**.
 
 ---
 
@@ -178,7 +178,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\revert_snort.ps1
 
 ## 🔍 5. (英语). 零信任度检查(请检查无任何错误)
 
-从外部的内部套房中验证每个区块、匿名、在`alert.ids`检测并自动估计实际故障,检查**[Verificaciones - Jero-Consuanza - 和](Verificacion-Cero-Confianza-y-Auditorias-zh)**审计的8个经验测试和破坏性测试。
+如需从内部测试套件之外验证一切均能拦截、匿名化、在 `alert.ids` 中检测并在真实故障后自动恢复，请参阅 **[零信任验证与审计](Verificacion-Cero-Confianza-y-Auditorias-zh)** 中的 8 项实证与破坏性测试。
 
 ---
 *v2.2.10 更新的文件检查 [语文](Idiomas-zh) 用于12个门和翻译寄存器文件。*

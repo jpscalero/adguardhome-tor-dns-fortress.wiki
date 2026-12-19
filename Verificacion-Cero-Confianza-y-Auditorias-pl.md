@@ -18,7 +18,7 @@ powershell.exe -ExecutionPolicy Bypass -File scripts\test_fortress.ps1
 powershell.exe -ExecutionPolicy Bypass -File verify_snort.ps1 -TestRecovery
 ```
 
-Następnie sprawdzić każdy **peleryna z zewnątrz** ich następstwa **8** badania:
+Następnie sprawdzić każdy **peleryna z zewnątrz**ich następstwa**8** badania:
 
 ---
 
@@ -85,7 +85,7 @@ Resolve-DnsName ("test-" + (Get-Random) + ".example.org") -Server 127.0.0.1 -Dns
 
 ## 5. Sprawdź, czy przeglądarka nie skacze własnym DoH
 
-* Otwórz **`chrome://policy`**, **`edge://policy`** lub **`brave://policy`** - > `DnsOverHttpsMode = off`.
+* Otwórz **`chrome://policy`**,**`edge://policy`**lub**`brave://policy`** - > `DnsOverHttpsMode = off`.
 * W Firefox (`about:config`): `network.trr.mode` w `0` lub `5`.
 
 ---
